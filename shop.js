@@ -82,7 +82,7 @@ const works = {
   glaze: {
     name:'고임잔', title:'Goim', kind:'컵', sizes:{Basic:31000, Mini:23000},
     photo:pieces[0].photo, life:pieces[0].life,
-    intro:'가마 안에서 유약이 흐르다 고인 자리에 무늬가 남아요. 같은 모양으로 빚어도 두 번 나오지 않는 무늬라, 잔마다 번호를 붙였어요.',
+    intro:'가마 안에서 유약이 흐르다 고인 자리에 무늬가 남아요. 같은 모양으로 빚어도 무늬는 하나씩 달라요. 고른 번호의 잔이 장바구니에 담겨요.',
     heading:'유약이 고인 자리',
     story:'겉면을 타고 흐른 색이 안쪽에선 어떻게 모였는지 보세요. 이제 여기에 좋아하는 차를 담을 차례예요.',
     alt:'피스타치오 베리 시유 잔', scene:'시유 잔 안쪽의 유약'
@@ -148,7 +148,7 @@ for (const [id, work] of Object.entries(works)) {
   if (id==='glaze') {
     for (const piece of pieces) {
       options[piece.number] = {
-        name:work.name, label:piece.number+' · '+piece.finish+' · '+piece.size,
+        name:work.name, label:piece.finish+' '+piece.number.slice(-2)+' · '+piece.size,
         price:work.sizes[piece.size], photo:piece.photo, unique:true
       }
     }
@@ -306,6 +306,62 @@ const categories = [
   ['다기','Tea','M2 12Q4 25 16 25T30 12 M2 12a14 4 0 1 0 28 0a14 4 0 1 0-28 0 M10 25v3h12v-3'],
   ['오브제','Objects','M16 2Q17 15 29 16Q17 17 16 30Q15 17 3 16Q15 15 16 2Z M25 3v6m-3-3h6']
 ]
+// Keep the two neighbouring works visible at both ends of a collection.
+function showRail(viewer, images, index, direction=0) {
+  let track=viewer.querySelector('.track')
+  if (!track) {
+    const center=viewer.querySelector('img')
+    track=document.createElement('div')
+    track.className='track'
+    center.before(track)
+    track.append(new Image(),center,new Image())
+    viewer.classList.add('carousel')
+  }
+  for (const side of [-1,1]) {
+    const neighbour=track.children[side+1]
+    neighbour.alt=''
+    neighbour.src=images[(index+side+images.length)%images.length]
+  }
+  if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    track.getAnimations().forEach(animation=>animation.cancel())
+    track.animate([{transform:'translateX('+direction*81+'%)'},{transform:'translateX(0)'}],
+      {duration:340,easing:'cubic-bezier(.2,.7,.25,1)'})
+  }
+}
+
+function cupSeries(id,edition,preview,thumbs,angle,direction) {
+  const group=works[id].kind==='컵' ? ['red','white','snow'] : ['berry','cherry']
+  const index=group.indexOf(id)
+  const controls=document.createElement('div')
+  controls.className='series'
+  controls.innerHTML=`<strong aria-live="polite">${works[id].name}</strong>
+    <div>${group.map(key=>`<button aria-label="${works[key].name}" aria-pressed="${key===id}"><img src="${works[key].photo}" alt=""></button>`).join('')}</div>`
+  preview.after(controls)
+  const render=(i,step)=>showRail(preview,group.map(key=>{
+    const work=works[key]
+    return [work.photo,work.life,work.base||key+'-base.webp'][i]
+  }),index,step)
+  thumbs.forEach((thumb,i)=>thumb.addEventListener('click',()=>render(i,0)))
+  if (angle) thumbs[angle].click()
+  render(angle,direction)
+  function changeProduct(step) {
+    const next=group[(index+step+group.length)%group.length]
+    const focusIndex=[...preview.querySelectorAll('button')].indexOf(document.activeElement)
+    const focusDot=controls.contains(document.activeElement)
+    const currentAngle=[...thumbs].findIndex(thumb=>thumb.getAttribute('aria-pressed')==='true')
+    const url=works[next].sizes ? cupUrl(next,edition) : '?product='+next
+    history.replaceState(history.state,'',url)
+    detail(next,currentAngle,step)
+    if (focusIndex>=0) main.querySelectorAll('.preview button')[focusIndex].focus({preventScroll:true})
+    if (focusDot) main.querySelector('.series [aria-pressed=true]').focus({preventScroll:true})
+  }
+  controls.querySelectorAll('button').forEach((button,i)=>{
+    button.onclick=()=>{if (index!==i) changeProduct((index+1)%group.length===i?1:-1)}
+  })
+  preview.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-label',i?'다음 상품':'이전 상품'))
+  return changeProduct
+}
+
 function palette() {
   const area=main.querySelector('.palette')
   area.innerHTML=`<div class="preview">
@@ -322,11 +378,13 @@ function palette() {
   let index=0
   const dots=area.querySelectorAll('.swatches button')
   function select(i) {
+    const direction=Math.sign(i-index)
     index=(i+pieces.length)%pieces.length
     const piece=pieces[index]
-    const image=area.querySelector('.preview img')
+    const image=area.querySelector('.track img:nth-child(2), .preview>img')
     image.src=piece.photo
     image.alt=options[piece.number].label
+    showRail(area.querySelector('.preview'),pieces.map(p=>p.photo),index,direction)
     area.querySelector('strong').textContent=image.alt
     area.querySelector('strong + p').textContent=piece.description
     area.querySelector('a').href='?product=glaze&piece='+piece.number
@@ -458,19 +516,30 @@ function updatePieceButton() {
   const add = main.querySelector('#add[data-piece]')
   if (!add) return
   const key = add.dataset.piece
-  add.textContent = cart[key] ? key+' · 장바구니에서 보기' : key+' · 한 점 담기'
+  const name=options[key].label.split(' · ')[0]
+  add.textContent = name + (cart[key] ? ' · 장바구니에서 보기' : ' · 한 점 담기')
   add.onclick = () => cart[key] ? basket() : change(key,1)
 }
 function selectPiece(views,thumbs,edition) {
   const available=pieces.filter(piece=>piece.size===edition)
   const box = main.querySelector('#configure')
-  box.innerHTML = `<fieldset class="pieces"><legend>무늬 고르기　·　번호마다 한 점</legend>
+  box.innerHTML = `<div class="selection" aria-live="polite"></div><fieldset class="pieces"><legend>마음에 드는 한 점을 고르세요</legend>
     ${available.map(piece=>`<label>
       <input type="radio" name="piece" value="${piece.number}" aria-label="${options[piece.number].label}">
-      <span><img src="${piece.photo}" alt="">${piece.number}</span>
-    </label>`).join('')}</fieldset>
-    <div class="selection" aria-live="polite"></div>`
+      <span><img src="${piece.photo}" alt=""></span>
+    </label>`).join('')}</fieldset>`
+  let active=-1
+  let direction=0
+  const preview=main.querySelector('.product .preview')
+  function paint(angle) {
+    showRail(preview,available.map(piece=>angle ? piece.life : piece.photo),active,direction)
+    direction=0
+  }
+  thumbs.forEach((button,i)=>button.addEventListener('click',()=>paint(i)))
   function choose(piece) {
+    const index=available.indexOf(piece)
+    if (!direction && active>=0) direction=Math.sign(index-active)
+    active=index
     const key = piece.number
     const choice = options[key]
     const description = choice.label+' · 단품 1점'
@@ -511,11 +580,12 @@ function selectPiece(views,thumbs,edition) {
   const inputs=[...box.querySelectorAll('input')]
   return step=>{
     const at=inputs.findIndex(input=>input.checked)
+    direction=step
     inputs[(at+step+inputs.length)%inputs.length].click()
   }
 }
 
-function detail(id) {
+function detail(id,angle=0,direction=0) {
   const item = works[id]
   const params=new URLSearchParams(location.search)
   const linked=id==='glaze' && pieces.find(piece=>piece.number===params.get('piece'))
@@ -604,6 +674,9 @@ function detail(id) {
     configure(id,item,edition)
   }
   else document.querySelector('#add').onclick = () => change(id,1)
+  if (id!=='glaze' && ['컵','머그'].includes(item.kind)) {
+    move=cupSeries(id,edition,preview,thumbs,angle,direction)
+  }
 }
 const product = new URLSearchParams(location.search).get('product')
 if (product==='palette') location.replace('./#collection')
