@@ -29,7 +29,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'형태 실험',season:'계절의 도자기'}
+  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 형태 실험',season:'계절의 도자기'}
   show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
     <p>쓰고 나서도 곁에 두고 싶은 모양</p><button class="find-menu" onclick="findWork()">상품 검색 <span>↗</span></button>
     <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
@@ -53,7 +53,7 @@ function findWork(){
     const ids=q?Object.values(lines).flat().filter(id=>{
       const w=works[id]
       return normalize([w.name,w.kind,w.title,lineName(id),...Object.values(colorsFor(id)||{})].join(' ')).includes(q)
-    }):['pair','snow','puffmug','plate','tulip']
+    }):['pair','pairmini','snow','puffmug','plate','tulip']
     list.innerHTML=`<p>${q?'검색 결과 '+ids.length+'개':'추천 상품'}</p>`+ids.map(id=>{
       const w=works[id]
       const tone=Object.entries(colorsFor(id)||{}).find(([,label])=>q&&normalize(label).includes(q))?.[0]
@@ -618,21 +618,24 @@ const impressions={
   "swell": "아래로 갈수록 커지는 파문이 꽃 한 송이를 받쳐요.",
   "fold": "잎이 겹치듯 접힌 입구에 빛과 그늘이 나뉘어요."
 }
-// Keep the original pieces first unless the shopper selects a sort.
-const lines={
-  bogri:['puffplate','puffbowl','puffmug','puffcup','bogripitcher','bogrisoup','bogrisugar','bird','leaf','twins','pot','cloud'],
-  standard:['plate','mug','rice','tumbler','oval','square'],
-  lab:[...Object.keys(pairs),'matcha','post','moon',...Object.keys(drops),...Object.keys(experiments),...Object.keys(vases),'beak','peanut','arch','dimplecup','dimplebowl','dimplemug'],
-  glaze:['tulip','low','coupe','flute','duo','petal','tri','fan'],
-  season:['snow','snowmini','incense',...Object.keys(holiday)]
+// Keep originals in their established order, then follow the release order below.
+const originals={
+  bogri:['puffplate','puffbowl','puffmug','puffcup'],
+  standard:['plate','mug','rice','tumbler'],
+  lab:[...Object.keys(pairs),'matcha','post','moon'],
+  glaze:['tulip','low'],
+  season:['snow','snowmini','incense']
 }
 const newest={
   bogri:Object.keys(signatureLine),
   standard:Object.keys(standard),
-  lab:[...Object.keys(additions),...Object.keys(vases),...Object.keys(pairs),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  lab:[...Object.keys(pairs),...Object.keys(additions),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
   glaze:Object.keys(glazed),
   season:[...Object.keys(holiday),'snow','snowmini','incense']
 }
+const lines=Object.fromEntries(Object.entries(newest).map(([line,ids])=>
+  [line,[...originals[line],...ids.filter(id=>!originals[line].includes(id))]]
+))
 const lineOf=id=>Object.keys(lines).find(line=>lines[line].includes(id))
 const lineName=id=>lineLabels[lineOf(id)]
 
@@ -955,7 +958,7 @@ function home() {
     const ids=sort.value==='new'?newest[line]:lines[line]
     nav.classList.toggle('many',line==='lab'||line==='bogri')
     nav.setAttribute('aria-label','품목')
-    const types=line==='glaze'?['전체','접시','머그','볼','컵']:['전체',...new Set(ids.map(id=>works[id].kind))]
+    const types=line==='glaze'?['전체','접시','머그','볼','컵']:['전체',...new Set(lines[line].map(id=>works[id].kind))]
     if (!types.includes(kind)) kind='전체'
     section.querySelectorAll('[data-line]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.line===line))
     section.querySelector(".line-copy").textContent=lineCopy[line]
@@ -985,6 +988,7 @@ function home() {
     sort.value='base'
     kind='전체'
     update()
+    if(section.getBoundingClientRect().top<0) section.scrollIntoView()
   })
   nav.onclick=e=>{
     if(e.target.tagName!=='BUTTON') return
