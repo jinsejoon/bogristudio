@@ -29,7 +29,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'무늬별 한 점',lab:'형태 실험',season:'계절의 도자기'}
+  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'형태 실험',season:'계절의 도자기'}
   show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
     <p>쓰고 나서도 곁에 두고 싶은 모양</p><button class="find-menu" onclick="findWork()">상품 검색 <span>↗</span></button>
     <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
@@ -69,7 +69,7 @@ function about() {
   const collections={
     bogri:'손바닥에 차는 둥근 그릇과 작은 오브제',
     standard:'은빛 선으로 가장자리를 마무리한 기본 식기',
-    glaze:'유약이 번진 자리를 보고 고르는 한 점',
+    glaze:'같은 색에서도 저마다 다르게 번지는 유약',
     lab:'포개고, 끼우고, 나눠 쓰는 모양 실험',
     season:'해마다 이맘때 다시 꺼내는 도자기'
   }
@@ -134,43 +134,26 @@ function payment(total, item) {
 // Old bud-cup URLs return to the current collection. Preserve saved bag entries for removal.
 const archivedCups=['PB-01','PB-02','CC-01','CC-02','PB-03','PB-04','CC-03','CC-04']
 const glazed={}
-function addGlaze(id,form,number,price,intro,photo,life,size=''){
-  const name=form+' '+String(number).padStart(2,'0')
-  glazed[id]={name,title:name,unique:true,kind:form,price,photo,life,intro,size,
-    alt:name+' 정면',scene:name+' 안쪽',spec:name+' · '+(size?size+' · ':'')+'단품 1개',
-    heading:'같은 모양, 다른 무늬',story:intro}
+const formerGlaze={}
+for(const [id,name,kind,title,price,intro,legacy,selected] of [
+ ['duo','두마디 컵','컵','쪽빛',35000,'흰 바탕에 쪽빛이 두 번 부풀어 올라요.','duo',1],
+ ['petal','꽃잎 접시','접시','산딸기',37000,'가운데 맺힌 진분홍이 여섯 갈래로 번져요.','petal',1],
+ ['tri','세모 볼','볼','물빛',32000,'세 모서리 사이에 푸른 물빛이 차올라요.','tri',1],
+ ['fan','부채 머그','머그','비취',39000,'부채꼴 몸통을 따라 비취색 아래로 짙은 청록빛이 번져요.','fan',3],
+ ['coupe','높은 굽잔','컵','캐러멜',38000,'캐러멜빛이 넓은 잔 아래에 맺혀요.','coupe',4],
+ ['flute','꽃결 컵','컵','연보라',33000,'분홍빛이 세로로 번지고 안쪽은 연보라색으로 물들어요.','flute',3],
+ ['tulip','튤립 머그','머그','살구',36000,'살구색 위로 호박빛 유약이 방울져 흘러요.','tulip',3],
+ ['low','낮은 머그','머그','올리브',32000,'넓은 올리브색 띠 한가운데로 숲빛 선이 지나가요.','low',3]
+]){
+  const image=legacy+selected
+  glazed[id]={name,kind,title,price,intro,photo:image+'.webp',life:image+'-life.webp',
+    alt:name+' · '+title,scene:name+' 위에서 본 모습',spec:name+' · '+title+' · 단품 1개'}
+  for(let n=1;n<=4;n++){
+    const key=n===1&&id==='tulip'?'berry':n===1&&id==='low'?'cherry':legacy+n
+    formerGlaze[key]={id,name:name+' 0'+n,photo:({berry:'0',cherry:'2'}[key]||key)+'.webp',
+      label:'번호별 판매 종료 · 다시 선택해 주세요',price:0,retired:true}
+  }
 }
-const blooms=[
-  ['duo','두마디 컵',35000,['흰 바탕에 쪽빛이 두 번 부풀어 올라요.','잘록한 허리를 따라 꿀빛과 옥빛이 만나요.','자두색과 복숭앗빛이 아랫마디까지 흘러요.','우윳빛 사이로 짙은 갈색 물결이 돌아요.']],
-  ['petal','꽃잎 접시',37000,['가운데 맺힌 진분홍이 여섯 갈래로 번져요.','코발트빛 중심에서 끝으로 갈수록 푸른빛이 옅어져요.','꽃술 같은 호박빛 둘레로 노란색이 퍼져요.','연둣빛 가장자리와 짙은 이끼색 중심이 만나요.']],
-  ['tri','세모 볼',32000,['세 모서리 사이에 푸른 물빛이 차올라요.','살구빛 바탕을 따라 붉은색이 세 갈래로 퍼져요.','자줏빛 중심에서 연보라색이 모서리로 번져요.','청록빛 위로 연둣빛이 스며들어요.']],
-  ['fan','부채 머그',39000,['부채꼴 몸통에 분홍과 귤빛이 겹쳐요.','남빛 물결이 안쪽까지 이어져요.','옅은 비취색 아래로 짙은 청록빛이 번져요.','주황과 다홍이 둥근 손잡이까지 물들였어요.']]
-]
-for(let i=0;i<4;i++) for(const [prefix,form,price,texts] of blooms){
-  const key=prefix+(i+1)
-  addGlaze(key,form,i+1,price,texts[i],key+'.webp',key+'-life.webp')
-}
-const finishes=[
-  ['우윳빛 굽 위로 산딸기빛 유약이 짧게 흘렀어요.','꽃잎처럼 굽은 입구를 따라 코발트색이 길게 내려와요.'],
-  ['이끼색 아래로 옅은 청자빛이 비쳐요.','노란 꿀빛이 골 사이에 모여 짙은 호박색이 됐어요.'],
-  ['짙은 남색과 흐린 하늘색이 굽에서 한 번 더 만나요.','분홍빛이 세로로 번지고 안쪽은 연보라색으로 물들었어요.'],
-  ['캐러멜빛이 넓은 잔 아래에 맺혀요.','올리브빛 유약이 크림색 몸통 위로 길고 짧은 선을 만들어요.']
-]
-finishes.forEach(([a,b],i)=>{
-  const n=i+1
-  addGlaze('coupe'+n,'높은 굽잔',n,38000,a,'coupe'+n+'.webp','coupe'+n+'-life.webp')
-  addGlaze('flute'+n,'꽃결 컵',n,33000,b,'flute'+n+'.webp','flute'+n+'-life.webp')
-})
-const mugs=[
- ['berry','cherry','녹빛 유약 아래로 붉은색이 번지고 안쪽에는 주홍빛이 돌아요.','크림색 바탕 위에 진분홍 띠가 번지고 안쪽은 짙은 갈색이에요.'],
- ['tulip2','low2','우윳빛 사이로 파란 물길이 굽까지 이어져요.','짙은 파란 띠 위로 옅은 하늘색이 겹쳐요.'],
- ['tulip3','low3','살구색 위로 호박빛 유약이 방울져 흘러요.','넓은 올리브색 띠 한가운데로 숲빛 선이 지나가요.'],
- ['tulip4','low4','자줏빛이 연보라와 섞이며 세 갈래로 갈라져요.','꿀빛과 갈색이 겹쳐 테두리 아래로 짧게 흘러요.']
-]
-mugs.forEach(([a,b,textA,textB],i)=>{
-  addGlaze(a,'튤립 머그',i+1,36000,textA,i?a+'.webp':'0.webp',i?a+'-life.webp':'1.webp')
-  addGlaze(b,'낮은 머그',i+1,32000,textB,i?b+'.webp':'2.webp',i?b+'-life.webp':'3.webp')
-})
 const pairs={}
 for(const [color,label] of [['white','밀크 화이트'],['red','체리 레드']]){
   for(const size of ['Basic','Mini']){
@@ -476,11 +459,11 @@ const signatureLine={
   }
 }
 const signatureTones={mist:'안개 하늘',butter:'버터',sage:'세이지'}
-const standardTones={ivory:'오프화이트',celadon:'청자빛',navy:'잉크 네이비'}
+const standardTones={ivory:'오프화이트',celadon:'청자빛',navy:'잉크 네이비',ink:'먹빛',haze:'안개 블루',clay:'테라코타'}
 const colorsFor=id=>standard[id]?standardTones:signatureLine[id]?signatureTones:null
 // Keep the original off-white cart keys for returning customers.
 const variantKey=(id,tone)=>tone==='ivory'?id:id+'-'+tone
-const lineCopy={bogri:'둥근 손잡이와 흙빛 굽',standard:'얇은 은빛 선을 두른 식기',glaze:'유약이 번지고 겹친 무늬, 한 점씩 골라 보세요',lab:'형태와 쓰임을 실험하는 그릇',season:'계절마다 꺼내는 작은 장면'}
+const lineCopy={bogri:'둥근 손잡이와 흙빛 굽',standard:'얇은 은빛 선을 두른 식기',glaze:'같은 색으로 빚어도, 번지는 무늬는 저마다 달라요.',lab:'형태와 쓰임을 실험하는 그릇',season:'계절마다 꺼내는 작은 장면'}
 function visits(key){
   try {return Number(localStorage.getItem('bogri.views.'+key))||0} catch {return 0}
 }
@@ -540,7 +523,7 @@ for (const [id, work] of Object.entries(works)) {
     continue
   }
   if (!work.sizes) {
-    options[id] = {...work, label:work.pair?'2개 한 세트':work.unique?(work.size?work.size+' · ':'')+'단품 1개':''}
+    options[id] = {...work, label:work.pair?'2개 한 세트':glazed[id]?work.title:''}
     continue
   }
   for (const [size,price] of Object.entries(work.sizes)) {
@@ -550,12 +533,14 @@ for (const [id, work] of Object.entries(works)) {
 }
 
 const cart = Object.fromEntries(Object.keys(options).map(key => [key,0]))
+Object.assign(options,formerGlaze)
+for(const key of Object.keys(formerGlaze)) cart[key]=0
 const storageKey = 'bogri.bag.v4'
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem('bogri.bag.v3') || localStorage.getItem('bogri.bag.v2') || 'null')
   if (saved) {
     for (const key in cart) {
-      if (Number.isInteger(saved[key]) && saved[key] >= 0 && saved[key] <= 99) cart[key] = options[key].unique ? Math.min(1,saved[key]) : saved[key]
+      if (Number.isInteger(saved[key]) && saved[key] >= 0 && saved[key] <= 99) cart[key] = saved[key]
     }
     // Each former pairing contained one Mini above one Basic.
     for (const [key,n] of Object.entries(saved)) {
@@ -602,7 +587,7 @@ function countItems() {
   document.querySelector('#count').textContent = Object.values(cart).reduce((sum,n) => sum+n,0)
 }
 function change(key,delta) {
-  cart[key] = Math.max(0, Math.min(options[key].unique ? 1 : 99,cart[key]+delta))
+  cart[key] = Math.max(0, Math.min(99,cart[key]+delta))
   try {localStorage.setItem(storageKey,JSON.stringify(cart))} catch {}
   countItems()
   const add=main.querySelector("#add")
@@ -615,14 +600,14 @@ function basket() {
   const total = keys.reduce((sum,key) => sum + options[key].price * cart[key],0)
   const rows = keys.map(key => {
     const item = options[key]
-    const label = item.unique ? `<a href="?product=${key}">${item.label} ↗</a>` : item.label
+    const label = formerGlaze[key] ? `<a href="?product=${item.id}">${item.label} ↗</a>` : item.label
     return `<div class="line"><img src="${item.photo}" alt=""><div>${item.name}<br>
       <small>${label}</small><br>${money(item.price*cart[key])}</div>
       <button aria-label="수량 줄이기" onclick="change('${key}',-1)">−</button>${cart[key]}
-      <button aria-label="수량 늘리기" onclick="change('${key}',1)" ${item.unique || cart[key]===99 || item.retired?'disabled':''}>+</button></div>`
+      <button aria-label="수량 늘리기" onclick="change('${key}',1)" ${cart[key]===99 || item.retired?'disabled':''}>+</button></div>`
   }).join('')
   if (keys.some(key => options[key].retired)) {
-    return show('장바구니', rows+'<p>이전 옵션을 빼고 진행해 주세요. </p><p><a href="./#lab">상품 다시 보기 ↗</a></p>')
+    return show('장바구니', rows+'<p>이전 옵션을 빼고 진행해 주세요. </p><p><a href="./#catalog" onclick="panel.close()">상품 다시 보기 ↗</a></p>')
   }
   show('장바구니',rows+`<div class="checkout-total">상품 합계 <strong>${money(total)}</strong></div><button class="action" onclick="payment(${total})">결제 수단 선택</button>`)
 }
@@ -635,10 +620,10 @@ function cupUrl(id,size) {
 function card(id) {
   const item=works[id]
   const tones=colorsFor(id)
-  const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'celadon',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
+  const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'ink',plate:'clay',mug:'haze',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const choice=tones && options[variantKey(id,first)]
   const href=item.sizes?cupUrl(id,'Basic'):'?product='+id+(tones?'&tone='+first:'')
-  const description=choice?.label || (item.unique?'한 점 한정':item.pair?'2개 한 세트':item.title)
+  const description=choice?.label || (item.pair?'2개 한 세트':item.title)
   const photo=choice?.photo||item.photo
   const chips=tones?`<div class="chips" role="group" aria-label="${item.name} 색상">
     ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i></i></button>`).join('')}</div>`:''
@@ -802,9 +787,8 @@ function home() {
   function render() {
     const ids=sort.value==='new'&&line==='lab'?latestLab:lines[line]
     nav.classList.toggle('many',line==='lab'||line==='bogri')
-    nav.classList.toggle('forms',line==='glaze')
-    nav.setAttribute('aria-label',line==='glaze'?'제품 이름':'품목')
-    const types=['전체',...new Set(ids.map(id=>works[id].kind))]
+    nav.setAttribute('aria-label','품목')
+    const types=line==='glaze'?['전체','접시','머그','볼','컵']:['전체',...new Set(ids.map(id=>works[id].kind))]
     if (!types.includes(kind)) kind='전체'
     section.querySelectorAll('[data-line]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.line===line))
     section.querySelector(".line-copy").textContent=lineCopy[line]
@@ -885,47 +869,9 @@ function configure(id,item,edition) {
 function bindPurchase(key) {
   const item=options[key]
   const add=main.querySelector('#add')
-  const inBag=item.unique && cart[key]>0
   add.dataset.key=key
-  add.textContent=inBag?'장바구니 보기':'장바구니에 추가'
-  add.onclick=()=>inBag ? basket() : change(key,1)
+  add.onclick=()=>change(key,1)
   main.querySelector('#buy').onclick=()=>payment(item.price,item)
-}
-function glazeGallery(id,thumbs,preview,step){
-  const item=glazed[id]
-  const group=lines.glaze.filter(key=>glazed[key].kind===item.kind&&glazed[key].size===item.size)
-  const index=group.indexOf(id)
-  const box=main.querySelector('#configure')
-  box.innerHTML=`<fieldset class="pieces" aria-label="무늬 선택">${group.map(key=>`<label>
-      <input type="radio" name="piece" value="${key}" aria-label="${glazed[key].name}" ${key===id?'checked':''}>
-      <span><img src="${glazed[key].photo}" alt=""></span></label>`).join('')}</fieldset>
-    <div class="selection"><span>${item.intro}</span></div>`
-  function choose(key,direction){
-    const url=new URL(location.href)
-    url.searchParams.set('product',key)
-    history.replaceState(null,'',url)
-    const focus=main.contains(document.activeElement)&&document.activeElement.getAttribute('aria-label')
-    detail(key,0,direction)
-    if(focus) main.querySelector('[aria-label="'+focus+'"]')?.focus({preventScroll:true})
-  }
-  box.onchange=e=>choose(e.target.value,Math.sign(group.indexOf(e.target.value)-index))
-  thumbs.forEach((button,i)=>{
-    const text=item.kind==='꽃잎 접시'?(i?'위에서':'옆에서'):(i?'안쪽':'정면')
-    button.setAttribute('aria-label',text)
-    button.append(text)
-    button.addEventListener('click',()=>{
-      showRail(preview,group.map(k=>i?glazed[k].life:glazed[k].photo),index,step)
-      step=0
-      const url=new URL(location.href)
-      if(i) url.searchParams.set('view','inside')
-      else url.searchParams.delete('view')
-      history.replaceState(null,'',url)
-    })
-  })
-  thumbs[Number(new URLSearchParams(location.search).get('view')==='inside')].click()
-  preview.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',i?'다음 무늬':'이전 무늬'))
-  bindPurchase(id)
-  return dir=>choose(group[(index+dir+group.length)%group.length],dir)
 }
 function sizeGuide(id,edition){
   const item=works[id]
@@ -957,9 +903,9 @@ function detail(id,angle=0,direction=0) {
   const decorative=item.kind==='화병'||['quill','arch','cottage','twins','incense','post','moon'].includes(id)
   const material=standard[id]?'도자기 · 얇은 은빛 테두리와 눌러 찍은 로고. 테두리의 금속 성분은 아직 확정되지 않았어요.':
     signatureLine[id]?'도자기 · 잔점이 비치는 유약과 흙빛 굽. 보그리 도장을 눌러 찍은 자리는 유약이 살짝 더 진해 보여요.':
-    item.unique?'도자기 · 두 색의 유약이 겹쳐 흐르는 시유 방식이에요. 겉과 안의 색이 달라서 두 방향을 모두 볼 수 있어요.':'도자기 · 손으로 다듬은 가장자리와 유약이 고인 부분은 빛에 따라 색과 광택이 달라 보여요.'
+    glazed[id]?'도자기 · 겹쳐 바른 유약이 굴곡을 따라 흐르면서 색이 짙어지거나 옅어져요.':'도자기 · 손으로 다듬은 가장자리와 유약이 고인 부분은 빛에 따라 색과 광택이 달라 보여요.'
   const usage=item.usage|| (item.pair?'수량 1은 잔 2개, 수량 2는 잔 4개예요. 두 잔의 입구를 맞대어 포갤 수 있어요.':
-    item.unique?'선택한 사진의 번호로 한 개씩만 담을 수 있어요. 두 사진 모두 같은 제품을 다른 각도에서 보여 줘요.':{
+    glazed[id]?'한 개씩 판매해요. 여러 개를 주문하시면 같은 색 안에서 서로 다른 무늬를 만나실 수 있어요.':{
     pedestal:'지름은 바깥 테두리까지 잰 값이에요. 무게가 한쪽에 쏠리지 않게 음식을 가운데 놓아 주세요.',
     pot:'높이는 뚜껑을 포함해요. 물을 따를 때는 뚜껑을 잡고 천천히 기울여 주세요.',
     cloud:'가장 넓은 두 곳을 기준으로 잡은 길이예요. 가장자리 굴곡만큼 안쪽은 작아요.',
@@ -1013,7 +959,7 @@ function detail(id,angle=0,direction=0) {
     bogrisoup:'지름 13 × 높이 7 cm',matcha:'볼 지름 12 × 높이 8 cm',incense:'폭 7 × 높이 11 cm',post:'폭 5 × 높이 6 cm',moon:'지름 11 × 높이 6 cm'
   }
   const glazeSizes={'두마디 컵':'지름 8 × 높이 11 cm · 260 mL','부채 머그':'지름 11 × 높이 8 cm · 240 mL','세모 볼':'폭 12 × 높이 7 cm · 310 mL','꽃잎 접시':'지름 17 × 높이 2.5 cm','높은 굽잔':'지름 11 × 높이 10 cm · 160 mL','꽃결 컵':'지름 7 × 높이 12 cm · 290 mL','튤립 머그':planned.berry,'낮은 머그':planned.cherry}
-  const measures=glazeSizes[item.kind]||planned[id]
+  const measures=glazeSizes[item.name]||planned[id]
   const designNote={
     '꽃잎 접시':'완만하게 접어 올린 여섯 갈래가 과일이나 한입 디저트를 받쳐 줘요.',
     '세모 볼':'세 모서리를 부드럽게 눌러, 손바닥에 닿는 면을 넓혔어요.',
@@ -1023,7 +969,7 @@ function detail(id,angle=0,direction=0) {
     '낮은 머그':'낮고 넓은 몸통을 따라 유약이 한 바퀴 돌아요.',
     '높은 굽잔':'잔 아래를 잘록하게 빚어 아이스크림 한 스쿱을 눈높이 가까이 올렸어요.',
     '꽃결 컵':'길게 이어진 세로 골이 손에 닿고, 위에서 보면 잔의 입구가 꽃처럼 보여요.'
-  }[item.kind]
+  }[item.name]
   const views = [
     {src:item.photo, alt:item.alt || item.name+' 옆면'},
     {src:item.life, alt:item.scene || item.name+' 안쪽'}
@@ -1041,7 +987,8 @@ function detail(id,angle=0,direction=0) {
       <div class="info${item.pair?" pair-info":""}">
         <h1>${item.name}</h1>
         <div class="row"><h2>${item.pair?"2개 한 세트":item.title}</h2><span id="price" aria-live="polite">${item.sizes ? "" : money(item.price)}</span></div>
-        ${item.unique||item.pair?'':`<p>${item.intro}</p>`}
+        ${item.pair?'':`<p>${item.intro}</p>`}
+        ${glazed[id]?'<div class="glaze-note"><strong>같은 색, 저마다 다른 무늬</strong><p>가마 안에서 유약이 흐르는 길은 매번 조금씩 달라요. 사진은 대표 예시로, 받아보실 제품은 색의 농도와 번진 자리가 다를 수 있어요.</p><p>나란히 놓으면 둘 중 내 것을 금방 알아볼 수 있을 거예요.</p></div>':''}
         <div id="configure"></div>
         ${sizeGuide(id,edition)}
         <div class="purchase">
@@ -1064,14 +1011,14 @@ function detail(id,angle=0,direction=0) {
       </div>
     </section>
     <section class="story">
-      <div><h2>${designNote?item.kind:item.heading}</h2><p id="story">${designNote||item.story}</p>${id==='snow'?rotationDemo():''}</div>
+      <div><h2>${designNote?item.name:item.heading}</h2><p id="story">${designNote||item.story}</p>${id==='snow'?rotationDemo():''}</div>
       <img id="scene" src="${item.life}" alt="${views[1].alt}">
     </section>
     ${item.mark ? `<section class="signature">
       <img src="${views[2].src}" alt="${views[2].alt}">
       <div><h2>바닥에 남긴 작은 서명</h2><p>${item.mark}</p></div>
     </section>` : ''}
-    <section class="related"><h2>${item.unique?"다른 무늬 보기":"함께 쓰기 좋은 작품"}</h2>
+    <section class="related"><h2>${glazed[id]?"같은 유약 라인의 다른 모양":"함께 쓰기 좋은 작품"}</h2>
       <div class="grid">${lines[lineOf(id)].filter(key=>key!==id)
         .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
         .slice(0,4).map(card).join('')}</div></section>
@@ -1093,21 +1040,12 @@ function detail(id,angle=0,direction=0) {
       thumbs.forEach(other=>other.setAttribute('aria-pressed',button===other))
     }
   })
-  if(!item.unique) thumbs.forEach((button,i)=>{
+  thumbs.forEach((button,i)=>{
     button.querySelector('img').alt=''
-    button.append(['제품','사용 모습','바닥'][i])
+    button.append(glazed[id]?['옆에서','위에서'][i]:['제품','사용 모습','바닥'][i])
   })
   if (id==='snow') bindRotation()
-  if (item.unique) {
-    main.querySelector('article').classList.add('goim')
-    const info=main.querySelector('.info')
-    const title=info.querySelector('h1')
-    title.textContent=item.name
-    info.querySelector('h2').textContent='한 점 한정'
-    info.querySelector('.row').prepend(title)
-    move=glazeGallery(id,thumbs,preview,direction)
-  }
-  else if (colorsFor(id)) move=tonePicker(id,preview,thumbs,views)
+  if (colorsFor(id)) move=tonePicker(id,preview,thumbs,views)
   else if (item.sizes) {
     configure(id,item,edition)
   }
@@ -1129,13 +1067,14 @@ let product=route.searchParams.get('product')
 if(product==='glaze'||(['red','white'].includes(product)&&route.searchParams.has('size'))){
   const mini=route.searchParams.get('size')==='Mini'
   const piece=route.searchParams.get('piece')
-  product=product==='glaze'?(Object.hasOwn(glazed,piece)?piece:'palette'):product+(mini?'mini':'')
+  product=product==='glaze'?(Object.hasOwn(formerGlaze,piece)?piece:'palette'):product+(mini?'mini':'')
   route.searchParams.delete('piece')
   route.searchParams.delete('size')
   route.searchParams.set('product',product)
   history.replaceState(null,'',route)
 }
-if (product==='palette'||archivedCups.includes(product)) location.replace('./#glaze')
+if(Object.hasOwn(formerGlaze,product)) location.replace('?product='+formerGlaze[product].id)
+else if (product==='palette'||archivedCups.includes(product)) location.replace('./#glaze')
 else if (Object.hasOwn(works,product)) detail(product)
 else if (route.searchParams.has('about')) about()
 else home()
