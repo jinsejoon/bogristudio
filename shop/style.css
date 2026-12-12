@@ -514,11 +514,6 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 .color-card a {display:block}
 .color-card a:hover {opacity:1}
 .line-copy {text-align:center;font-size:14px;color:#56635c;margin:21px 0 0}
-.identity img {height:180px;object-fit:cover;border-radius:9px;margin:0 0 20px}
-.identity p {margin:14px 0 22px;line-height:1.85}
-.identity a {border-top:1px solid #d5dcd8;padding:13px 0;display:flex;align-items:center;font-size:13px}
-.identity b {min-width:34%;font-size:16px}
-.product-guide #spec {font-size:14px;line-height:1.8;color:var(--ink);margin:0 0 20px;text-wrap:pretty}
 .preview span {white-space:nowrap}
 @media(min-width:701px) {
  .hero:has([data-collection=standard].active) .hero-copy {left:3%;width:36%}
@@ -558,4 +553,30 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 @media(max-width:414px) {
  .catalog-tools nav.many {display:grid;grid-template-columns:repeat(4,1fr)}
  .catalog-tools nav.many button {min-height:36px}
+}
+
+/* Studio story */
+.identity {max-width:1160px;margin:auto;padding:clamp(20px,5vw,72px) 5% 44px}
+.identity section {display:grid;align-items:center;gap:7%;grid-template-columns:1fr 1fr;margin-bottom:clamp(56px,9vw,114px)}
+.identity img {border-radius:14px;aspect-ratio:1;object-fit:cover}
+.identity small {display:block;font:650 15px DM;color:#b42d36;margin-bottom:16px}
+.identity h1,.identity h2 {font:650 clamp(24px,2.3vw,32px)/1.32 Pretendard,sans-serif;letter-spacing:-.045em}
+.identity h1 {font-size:clamp(30px,3.4vw,48px)}
+.identity section p {font-size:clamp(15px,1.35vw,17px);line-height:1.85;margin-top:18px;letter-spacing:-.02em;text-wrap:pretty}
+.identity .gesture {grid-template-columns:40% 1fr}
+.diptych {display:flex;gap:10px;grid-column:2;grid-row:1}
+.diptych img {width:calc(50% - 5px);aspect-ratio:3/4}
+.diptych img+img {margin-top:12%}
+.identity .collections {display:block;margin:0 auto 28px;border-bottom:1px solid #ccd3ce}
+.collections h2 {margin-bottom:26px}
+.collections a {display:grid;grid-template-columns:25% 1fr auto;align-items:center;gap:8px;padding:20px 0;border-top:1px solid #ccd3ce}
+.collections b {font:600 clamp(17px,2vw,24px) DM}
+.collections a:hover {color:#b42d36}
+@media(max-width:760px){
+ .identity section,.identity .gesture {grid-template-columns:1fr;gap:25px}
+ .diptych {grid-column:auto}
+ .identity .opening img {aspect-ratio:1.24}
+ .identity .collections a {font-size:13px;grid-template-columns:28% 1fr auto}
+ .identity .collections h2 {font-size:22px}
+ .identity section p {margin-top:14px}
 }

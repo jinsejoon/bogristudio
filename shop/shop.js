@@ -29,19 +29,53 @@ function openMenu() {
     <a href="./#glaze">Glaze <small>무늬별 한 점</small></a>
     <a href="./#lab">Lab <small>실험실</small></a>
     <a href="./#season">Season <small>계절의 도자기</small></a>
-    <button onclick="about()">보그리 소개</button><button onclick="guide()">이용 안내</button>
+    <a href="./?about">보그리 소개</a><button onclick="guide()">이용 안내</button>
     <button onclick="login()">로그인</button><a href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
   </nav>`)
   panel.querySelectorAll('a').forEach(link=>link.onclick=()=>{panel.close(); if(link.href===location.href) main.querySelector('#catalog')?.scrollIntoView()})
 }
 function about() {
-  show('보그리 스튜디오', `<div class="identity">
-    <img src="bird-life.webp" alt="버터 접시 옆에 내려놓은 새 손잡이 뚜껑">
-    <h3>손이 가는 자리를 둥글게.</h3>
-    <p>보그리는 매일 쓰는 그릇과 작은 오브제를 빚어요. 머그를 쥐는 손가락, 뚜껑을 여는 손끝, 숟가락을 잠시 내려놓는 순간부터 생각해요.</p>
-    <p>새 한 마리는 버터 접시의 손잡이가 되고, 살짝 말린 잎은 숟가락을 받아 줘요. 마지막엔 흙이 부드러울 때 보그리 도장을 꾹 눌러요.</p>
-    ${Object.keys(lines).map(key=>`<a href="./#${key}" onclick="panel.close()"><b>${lineLabels[key]}</b>${lineCopy[key]} ↗</a>`).join('')}
-  </div>`)
+  document.title='보그리 이야기 · bogri'
+  const collections={
+    bogri:'손바닥에 차는 둥근 그릇과 작은 오브제',
+    standard:'은빛 선으로 가장자리를 마무리한 기본 식기',
+    glaze:'유약이 흐른 자리를 보고 고르는 잔',
+    lab:'포개고, 끼우고, 나눠 쓰는 모양 실험',
+    season:'해마다 이맘때 다시 꺼내는 도자기'
+  }
+  main.innerHTML=`<div class="identity">
+    <section class="opening">
+      <img src="white-life.webp" alt="오후 햇빛이 드는 나무 선반에 포갠 흰 잔 두 개">
+      <div>
+        <small>bogri studio</small>
+        <h1>쓰고 나서도<br>곁에 두고 싶은 모양</h1>
+        <p>설거지를 마치고도 찬장에 넣지 않는 그릇이 있어요.</p>
+        <p>휴일 아침, 둘이 마주 앉아 커피를 마셔요. 잔을 씻어 말린 뒤엔 두 개를 포개요. 입구끼리 맞닿는 순간, 창가에 작은 조각 하나가 생겨요.</p>
+        <p>보그리는 매일 쓰는 그릇과 집 안에 두고 보는 오브제를 손으로 빚어요. 가끔은 한 가지가 두 가지 일을 다 해요.</p>
+      </div>
+    </section>
+    <section class="gesture">
+      <div class="diptych"><img src="bird-life.webp" alt="버터 접시 뚜껑의 작은 새 손잡이"><img src="leaf-life.webp" alt="잎사귀의 오목한 자리에 놓인 나무 숟가락"></div>
+      <div>
+        <h2>손이 가는 자리를 둥글게</h2>
+        <p>버터 접시를 열 때 손끝으로 새 한 마리를 살짝 들어 올려요. 차를 젓고 난 숟가락은 살짝 말린 잎 위에 쉬어 가고요.</p>
+        <p>보그리가 좋아하는 귀여움은 이런 거예요. 손잡이를 쥐거나 숟가락을 내려놓을 때 문득 알아차리는 작은 재미.</p>
+      </div>
+    </section>
+    <section class="present">
+      <img src="twins-life.webp" alt="높이가 다른 두 입구에 나란히 꽂은 흰 꽃과 연보라 꽃">
+      <div>
+        <h2>누구의 집에 놓일까요?</h2>
+        <p>꽃을 한 송이씩 사 오는 친구에게는 긴 줄기도 짧은 줄기도 꽂을 수 있는 화병을. 아침마다 커피를 내려 마시는 나에게는 손가락이 편히 걸리는 머그를.</p>
+        <p>그 사람의 평소 모습이 떠오르면, 선물 고르기가 한결 쉬워져요.</p>
+      </div>
+    </section>
+    <section class="collections">
+      <h2>보그리의 다섯 컬렉션</h2>
+      ${Object.keys(lines).map(key=>`<a href="./#${key}"><b>${lineLabels[key]}</b><span>${collections[key]}</span>↗</a>`).join('')}
+    </section>
+    <p class="note">제품 사진은 디자인 시안을 바탕으로 한 AI 연출 이미지입니다.</p>
+  </div>`
 }
 function guide() {
   show('이용 안내', `
@@ -1046,4 +1080,5 @@ if(product==='glaze'||(['red','white'].includes(product)&&route.searchParams.has
 }
 if (product==='palette') location.replace('./#glaze')
 else if (Object.hasOwn(works,product)) detail(product)
+else if (route.searchParams.has('about')) about()
 else home()
