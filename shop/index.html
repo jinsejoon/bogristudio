@@ -4,96 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>보그리 스튜디오 · bogri</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#faf9f5;color:#372f25;font:14px/1.6 Arial,"Noto Sans CJK KR",sans-serif}
-button,a {color:inherit;text-decoration:none;cursor:pointer;font:inherit}
-button {border:none;background:none;padding:0}
-a:hover,button:hover {opacity:.76}
-header,nav,.row,.tools,.line {display:flex;align-items:center;gap:26px}
-header,.row,.line {justify-content:space-between}
-header {height:82px;padding:0 5%;position:relative}
- .logo {position:absolute;left:50%;transform:translateX(-50%);width:104px}
-canvas {display:block;width:100%}
-body {background:#fffdf8;color:#442e26}
-.hero {display:grid;grid-template-columns:37% 63%;background:#f7ebda;align-items:center}
-.hero img {height:100%;object-fit:cover}
-.intro {padding:9% 7%;text-align:center}
-small {font:italic 20px Georgia;color:#8c582c}
-h1,h2 {font:normal 30px Georgia,"Noto Serif CJK KR",serif;margin:0}
-h1 {font:600 clamp(20px,2.75vw,65px)/1.45 "Noto Sans CJK KR",sans-serif;letter-spacing:-.065em;margin:16px 0 30px}
-.hero a {display:inline-block;border-radius:50px;color:white;background:#873748;padding:12px 22px}
-.hero span {margin-left:18px}
-
-footer {display:flex;flex-wrap:wrap;gap:16px}
-summary {cursor:pointer;padding:14px 0;border-top:1px solid #ded8ce}
-details p {margin:0 0 20px}
-#collection {padding:54px 5% 75px}
-.note {font-size:12px;color:#786850}
-#products {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
-.card {text-align:left;font-size:16px}
-.pair {display:flex;gap:4px;border-radius:16px;overflow:hidden;margin-bottom:16px}
-.pair img {width:calc(50% - 2px);object-fit:cover}
-.card em {display:block;color:#873748;font:italic 18px Georgia;margin-bottom:5px}
-.views {display:flex;gap:20px;justify-content:center;margin:12px auto}
-.views button {padding:6px;color:#726357}
-.views [aria-pressed=true] {color:#873748;border-bottom:1px solid}
-img {width:100%;display:block}
-
-.price {display:block;color:#786850;margin-top:5px}
-footer {border-top:1px solid #ded8ce;padding:24px 5%;font-size:12px;color:#786850}
-dialog {width:min(420px,94vw);padding:26px;background:#faf9f5;color:inherit;border:0}
-dialog::backdrop {background:#21170d73}
-dialog h2 {font-size:23px}
-dialog .row {margin-bottom:18px}
-.close {font-size:25px}
-.detail {height:32vh;object-fit:contain;background:#eee7dc}
-.action {display:block;width:100%;padding:14px;margin-top:12px;background:#433c31;color:white}
-.naver {background:#03c75a;color:#102812}
-.kakao {background:#fee500;color:#301f18}
-.google {background:white;color:#38342c;border:1px solid #ddd}
-.line {border-bottom:1px solid #ded8ce;padding:14px 0;gap:10px}
-.line img {width:60px}
-.line div {flex:1}
-.line button {padding:5px;font-size:18px}
-#feedback {margin:14px 0 0}
-@media(max-width:700px){
- header nav button {display:none}
- header {height:66px;font-size:12px}
- .tools {gap:12px}
- .logo {width:74px;left:40%}
- .hero {display:flex;flex-direction:column-reverse}
- .hero img {aspect-ratio:1.70;height:auto}
- .intro {padding:22px 0 28px}
- h1 {font-size:26px;margin:8px 0 18px}
- h1 br {display:block}
- small {font-size:16px}
- .hero a {padding:9px 17px;font-size:13px}
- #collection {padding-top:32px}
- #products {grid-template-columns:1fr;gap:32px;margin-top:18px}
- #collection .row {align-items:flex-start;flex-direction:column;gap:12px}
- h2 {font-size:28px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
+<script defer src="shop.js"></script>
 </head>
 <body>
 <header>
-<nav><a href="#collection">작품 보기</a><button onclick="guide()">이용 안내</button></nav>
-<a href="#" class="logo" aria-label="보그리 홈"><canvas width="800" height="384"></canvas></a>
-<div class="tools"><button onclick="login()">로그인</button><button onclick="basket()">장바구니 (<span id="count">0</span>)</button></div>
+<nav><a href="./#collection">Shop</a><button onclick="about()">About</button></nav>
+<a href="./" class="logo" aria-label="보그리 홈"><canvas width="800" height="384"></canvas></a>
+<div class="tools"><button onclick="login()">Login</button><button onclick="basket()">Bag (<span id="count">0</span>)</button></div>
 </header>
-<main>
-<section class="hero">
-<div class="intro"><small>1st winter collection ✳</small>
-<h1>좋아하는 것을 담으면,<br> 행복이 보글보글 .ᐟ</h1>
-<a href="#collection">겨울 머그 보러 가기 <span>→</span></a></div>
-<img src="studio.webp" alt="겨울 햇살 속 피스타치오 베리와 체리 쿠키 머그">
-</section>
-<section id="collection">
-<div class="row"><h2>Winter mugs</h2><span class="note">사진은 AI 재구성 이미지이며 가격은 예시입니다.</span></div>
-<div id="products"></div>
-</section>
-</main>
+<main></main>
 <footer>
 <button onclick="about()">보그리 소개</button>
 <button onclick="guide()">이용 안내</button>
@@ -104,118 +24,5 @@ dialog .row {margin-bottom:18px}
 <div class="row"><h2 id="title"></h2><button class="close" aria-label="닫기" onclick="panel.close()">×</button></div>
 <div id="body"></div><p id="feedback" role="status"></p>
 </dialog>
-<script>
-// Hand-drawn approximation of the supplied wordmark.
-const ink = document.querySelector('canvas').getContext('2d')
-ink.scale(2.9,2.9)
-ink.translate(9,10)
-ink.strokeStyle = '#36221f'
-ink.lineWidth = 14
-ink.lineJoin = ink.lineCap = 'round'
-ink.stroke(new Path2D(`
-  M7 5 Q5 75 29 80 C71 87 46 38 18 51 Q7 56 17 72
-  M85 49 C63 46 57 81 82 80 C108 80 102 51 85 49
-  M151 53 C133 36 114 59 123 74 Q135 88 152 72
-  M151 54 Q171 127 116 104
-  M184 47 L190 76 M185 57 Q201 50 222 48
-  M251 47 L248 76 M255 25 L254 27
-`))
-const items = [
-  {
-    image:'0.webp', inside:'1.webp', name:'피스타치오 베리', english:'pistachio berry', price:36000,
-    description:'눈 덮인 가지에 맺힌 빨간 열매처럼, 크리스마스를 닮은 머그. 부드러운 초록빛 사이로 붉은 유약이 흘러내리고, 잔 안쪽에는 주홍빛이 겹겹이 돌아요.'
-  },
-  {
-    image:'2.webp', inside:'3.webp', name:'체리 쿠키', english:'cherry cookie', price:32000,
-    description:'크림색 바탕에 콕콕 박힌 갈색 점과 그 위로 번지는 체리빛 띠. 잔을 기울이면 안쪽의 짙은 갈색과 가장자리의 캐러멜빛이 함께 보여요.'
-  }
-]
-const panel = document.querySelector('dialog')
-const money = value => value.toLocaleString('ko-KR') + '원'
-const cart = items.map(() => 0)
-try {
-  const saved = JSON.parse(localStorage.getItem('bogri.winter.cart'))
-  cart.forEach((_, i) => {
-    if (Number.isSafeInteger(saved?.[i]) && saved[i] >= 0 && saved[i] <= 99) cart[i] = saved[i]
-  })
-} catch {}
-function updateCount() {
-  document.querySelector('#count').textContent = cart.reduce((total,n) => total+n,0)
-}
-updateCount()
-function show(title, content) {
-  document.querySelector('#title').textContent = title
-  document.querySelector('#body').innerHTML = content
-  document.querySelector('#feedback').textContent = ''
-  if (!panel.open) panel.showModal()
-  panel.scrollTop = 0
-}
-function about() {
-  show('안녕, 보그리예요.', '좋아하는 것을 담으면, 행복이 보글보글 .ᐟ 보그리는 손으로 도자기와 작은 오브제를 만들어요. 첫 겨울에는 눈 덮인 가지와 붉은 열매에서 가져온 색을 머그에 담았어요.')
-}
-function guide() {
-  show('이용 안내', `
-    <details open><summary>회원과 비회원</summary><p>로그인 없이 작품을 둘러보고 이 기기의 장바구니에 담을 수 있어요.</p></details>
-    <details><summary>주문과 결제</summary><p>장바구니에서 수량과 상품 합계를 확인하고 간편결제 화면을 체험해 보세요. 이 시안에서는 주문이 접수되지 않아요.</p></details>
-    <details><summary>배송과 교환·반품</summary><p>배송비와 발송 일정, 교환·반품 신청 방법은 정식 판매 전에 안내할 예정이에요.</p></details>
-    <details><summary>도자기 관리</summary><p>부드러운 수세미로 씻어 주세요. 급격한 온도 변화와 충격은 피해주세요.</p></details>`)
-}
-document.querySelector('#products').innerHTML = items.map((item,i) => `
-  <button class="card" onclick="detail(${i})">
-    <span class="pair">
-      <img src="${item.image}" alt="${item.name} 옆면">
-      <img src="${item.inside}" alt="${item.name} 안쪽">
-    </span>
-    <em>${item.english}</em>${item.name} 머그
-    <span class="price">${money(item.price)}</span>
-  </button>`).join('')
-
-function detail(i) {
-  const item = items[i]
-  show(item.name + ' 머그',`
-    <img class="detail" src="${item.image}" alt="${item.name} 옆면">
-    <div class="views">
-      <button aria-pressed="true">옆면</button>
-      <button aria-pressed="false">안쪽</button>
-    </div>
-    <p>${item.description}</p>
-    <span class="note">AI 재구성 이미지 · 예시 가격 ${money(item.price)}</span>
-    <button class="action" onclick="change(${i},1)">장바구니 담기</button>`)
-  const photo = panel.querySelector('.detail')
-  const buttons = panel.querySelectorAll('.views button')
-  buttons.forEach((button,index) => {
-    button.onclick = () => {
-      photo.src = index === 0 ? item.image : item.inside
-      photo.alt = item.name + ' ' + button.textContent
-      buttons.forEach(view => view.setAttribute('aria-pressed',view === button))
-    }
-  })
-}
-function change(i, delta) {
-  cart[i] = Math.min(99,Math.max(0,cart[i]+delta))
-  try { localStorage.setItem('bogri.winter.cart',JSON.stringify(cart)) } catch {}
-  updateCount()
-  basket()
-}
-function basket() {
-  if (!cart.some(Boolean)) return show('장바구니','담은 작품이 없습니다.')
-  const rows = items.map((item,i) => cart[i] ?
-    `<div class="line"><img src="${item.image}" alt=""><div>${item.name}<br>${money(item.price*cart[i])}</div>
-    <button aria-label="${item.name} 수량 줄이기" onclick="change(${i},-1)">−</button>${cart[i]}
-    <button aria-label="${item.name} 수량 늘리기" onclick="change(${i},1)" ${cart[i]===99?'disabled':''}>+</button></div>` : '').join('')
-  const total = items.reduce((sum,item,i) => sum+cart[i]*item.price,0)
-  show('장바구니', rows + `<p>상품 합계　${money(total)}</p>
-    <button class="action" onclick="payment(${total})">결제 수단 선택</button>`)
-}
-function provider(style, name) {
-  return `<button class="action ${style}" onclick="document.querySelector('#feedback').textContent='${name} 선택 · 체험용 화면입니다.'">${name}</button>`
-}
-function login() {
-  show('간편 로그인','시안에서는 계정에 연결되지 않습니다.' + provider('naver','네이버로 로그인') + provider('kakao','카카오로 로그인') + provider('google','Google로 로그인'))
-}
-function payment(total) {
-  show('결제 수단 선택',`상품 합계 ${money(total)}<p>체험용 화면으로 실제 청구되지 않습니다.</p>` + provider('naver','네이버페이') + provider('kakao','카카오페이') + '<button class="action" onclick="basket()">장바구니로 돌아가기</button>')
-}
-</script>
 </body>
 </html>
