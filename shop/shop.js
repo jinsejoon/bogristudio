@@ -67,6 +67,22 @@ function about() {
         <p>보그리는 매일 쓰는 그릇과 집 안에 두고 보는 오브제를 손으로 빚어요. 가끔은 한 가지가 두 가지 일을 다 해요.</p>
       </div>
     </section>
+    <section class="wordmarks" id="wordmarks" aria-labelledby="marks-title">
+      <h2 id="marks-title">보그리의 두 가지 서명</h2>
+      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
+      <div class="marks">
+        <figure>
+          <div><img src="bogri.svg?v=studio24" alt="글자마다 높이와 기울기가 다른 보그리 손글씨 로고"></div>
+          <figcaption><h3>손글씨</h3>
+          <p>흙을 손으로 꾹 눌렀을 때처럼 획의 끝을 둥글게 남겼어요. 조금씩 다른 높이로 옹기종기 모인 다섯 글자는 보그리의 첫인사예요.</p></figcaption>
+        </figure>
+        <figure>
+          <div><img src="bogri-standard.svg" alt="둥근 곡선과 반듯한 획을 살린 보그리 스탠다드 로고"></div>
+          <figcaption><h3>Standard</h3>
+          <p>선반에 잔을 나란히 세우듯 다섯 글자의 아래쪽을 가지런히 맞췄어요. 매일 쓰는 스탠다드 식기의 부드러운 곡선은 b와 o에 담았어요.</p></figcaption>
+        </figure>
+      </div>
+    </section>
     <section class="gesture">
       <div class="diptych"><img src="bird-life.webp" alt="버터 접시 뚜껑의 작은 새 손잡이"><img src="leaf-life.webp" alt="잎사귀의 오목한 자리에 놓인 나무 숟가락"></div>
       <div>
@@ -89,6 +105,7 @@ function about() {
     </section>
     <p class="note">제품 사진은 디자인 시안을 바탕으로 한 AI 연출 이미지입니다.</p>
   </div>`
+  if(location.hash==='#wordmarks') document.getElementById('wordmarks').scrollIntoView()
 }
 function guide() {
   show('이용 안내', `
@@ -1013,6 +1030,11 @@ function showRail(viewer, images, index, direction=0) {
   }
 }
 
+function setWordmark(line) {
+  const isStandard=line==='standard'
+  document.body.classList.toggle('standard-line',isStandard)
+  document.querySelector('header .logo img').src=isStandard?'bogri-standard.svg':'bogri.svg?v=studio24'
+}
 function home() {
   document.body.classList.add('home')
   main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
@@ -1026,7 +1048,7 @@ function home() {
     </div>
     <div class="hero-copy">
       <div class="brand"><h1 aria-label="bogri"></h1></div>
-      <p>손에 닿는 곡선, 식탁에 남는 온기</p>
+      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
       <a href="#bogri">Shop Bogri　↓</a>
     </div>
     <div class="slidebar">
@@ -1065,6 +1087,7 @@ function home() {
   const sort=section.querySelector('select')
   let line,kind
   function render() {
+    setWordmark(line)
     const ids=sort.value==='new'?newest[line]:lines[line]
     nav.classList.toggle('many',line==='lab'||line==='bogri')
     nav.setAttribute('aria-label','품목')
@@ -1255,6 +1278,7 @@ const sampleQuotes={
 }
 
 function detail(id,angle=0,direction=0) {
+  setWordmark(lineOf(id))
   try {localStorage.setItem('bogri.views.'+id,visits(id)+1)} catch {}
   const item = works[id]
   const edition=item.size

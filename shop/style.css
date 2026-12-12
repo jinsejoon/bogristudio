@@ -131,7 +131,7 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 .hero h1 {
   width:clamp(220px,29vw,510px);aspect-ratio:800/384;margin:0 auto;
   background:var(--ink);
-  -webkit-mask:url(bogri.svg?v=studio23) center/contain no-repeat;mask:url(bogri.svg?v=studio23) center/contain no-repeat
+  -webkit-mask:url(bogri.svg?v=studio24) center/contain no-repeat;mask:url(bogri.svg?v=studio24) center/contain no-repeat
 }
 @keyframes glow {to{background-position:100% 50%}}
 .paused h1 {animation-play-state:paused}
@@ -581,7 +581,7 @@ dialog:has(.drawer) {
  overscroll-behavior:contain;scrollbar-width:thin
 }
 dialog:has(.drawer)>.row {margin:0}
-dialog:has(.drawer) #title {background:currentColor;mask:url(bogri.svg?v=studio23) center/contain no-repeat;width:104px;height:50px}
+dialog:has(.drawer) #title {background:currentColor;mask:url(bogri.svg?v=studio24) center/contain no-repeat;width:104px;height:50px}
 dialog:has(.drawer) .close {width:44px;height:44px;margin-right:-9px;font:300 34px/1 DM}
 dialog:has(.drawer) #feedback {display:none}
 .drawer {display:block}
@@ -620,7 +620,7 @@ header .hamburger {justify-content:flex-start}
 header .tools {gap:4px}
 #count {font:550 13px DM}
 footer {padding:48px 5%;background:var(--soft);color:var(--ink);font-size:14px}
-.footer-logo {mask:url(bogri.svg?v=studio23) center/contain no-repeat;background:currentColor;width:90px;height:44px}
+.footer-logo {mask:url(bogri.svg?v=studio24) center/contain no-repeat;background:currentColor;width:90px;height:44px}
 footer span {color:#646d68;font-size:12px}
 dialog {border-radius:18px;max-height:90dvh;background:var(--paper);padding:24px}
 dialog::backdrop {background:#19251f77;backdrop-filter:blur(4px)}
@@ -855,3 +855,24 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .story,.signature,.sample-list blockquote,.product-guide .glaze-note{border-radius:5px}
 @media(max-width:700px){.logo,.solid .logo{width:78px}.product .info h1{font-size:22px}.product .info #price{font-size:16px}}
 @media(max-width:360px){.logo,.solid .logo{width:64px}}
+
+/* Keep the slide identity independent of the collection open below it. */
+.hero:has([data-collection=standard].active) .brand {transform:none}
+.hero:has([data-collection=standard].active) h1,
+.standard-line .footer-logo,
+.standard-line dialog:has(.drawer) #title {mask-image:url(bogri-standard.svg)}
+.identity .wordmarks {display:block;scroll-margin-top:90px}
+.identity .wordmarks>p {margin:9px 0 28px;color:#53605a}
+.marks {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px)}
+.marks figure {margin:0}
+.marks figure>div {display:grid;place-items:center;aspect-ratio:2;background:#f7ede0;border-radius:8px}
+.marks figure+figure>div {background:#e5edeb}
+.marks figure img {width:47%;aspect-ratio:2;object-fit:contain;border-radius:0}
+.marks h3 {margin-top:20px;font:550 20px/1.4 DM,Pretendard}
+.identity .marks p {margin:8px 0 0;line-height:1.75}
+@media(max-width:600px){
+ .marks {grid-template-columns:1fr;gap:28px}
+ .marks figure>div {aspect-ratio:2.5}
+ .marks figure img {width:42%}
+ .marks h3 {margin-top:14px;font-size:18px}
+}
