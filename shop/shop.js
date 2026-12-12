@@ -70,7 +70,7 @@ function about() {
     bogri:'손바닥에 차는 둥근 그릇과 작은 오브제',
     standard:'은빛 선으로 가장자리를 마무리한 기본 식기',
     glaze:'같은 색에서도 저마다 다르게 번지는 유약',
-    lab:'포개고, 끼우고, 나눠 쓰는 모양 실험',
+    lab:'손끝이 닿는 자리부터 새롭게 빚은 생활 도자기',
     season:'해마다 이맘때 다시 꺼내는 도자기'
   }
   main.innerHTML=`<div class="identity">
@@ -166,20 +166,23 @@ for(const [color,label] of [['white','밀크 화이트'],['red','체리 레드']
       care:'부드러운 수세미로 하나씩 씻어 주세요. 포갠 채로 옮기지 말고 한 잔씩 들어 주세요.'}
   }
 }
+const retiredLab=['hills','meadow','toast','herb','taco','quill']
 const additions={
-  hills:{name:'두 언덕 버터 접시',title:'Twin Hills',kind:'접시',price:49000,spec:'두 칸 받침 1개와 뚜껑 2개 · 가로 19 × 세로 9 × 높이 8 cm',
-    intro:'버터와 잼을 한 자리에 담고, 필요한 쪽만 열어요.',heading:'언덕을 하나씩 들어 올리면',story:'낮은 언덕 두 개가 나란히 놓인 풍경에서 시작했어요. 한쪽에는 버터 한 조각, 다른 쪽에는 오늘 먹을 만큼의 잼을 덜어 보세요.',scene:'노란 뚜껑 두 개와 버터와 잼을 담은 접시',usage:'양쪽 뚜껑은 따로 열려요. 밀폐 기능은 없어요.'},
-  meadow:{name:'다섯 칸 화병',title:'Five in a Row',kind:'화병',price:47000,spec:'일체형 화병 1개 · 가로 24 × 폭 5 × 높이 5 cm',
-    intro:'낮고 긴 푸른 화병에 꽃이 설 자리를 다섯 군데 만들었어요.',heading:'창가에 한 줄로',story:'첫 칸에는 짧은 꽃을, 다음 칸에는 긴 꽃을 꽂아 보세요. 가운데를 비워 두면 창밖 풍경이 그 사이로 보여요.',scene:'데이지 다섯 송이를 꽂은 코발트색 화병',usage:'구멍 다섯 개가 있는 화병 한 점이에요. 수밀성 검증 전에는 마른 꽃을 권해요.'},
-  toast:{name:'세 다리 토스트 랙',title:'Toast Bridge',kind:'접시',price:42000,spec:'일체형 토스트 랙 1개 · 가로 20 × 세로 11 × 높이 9 cm',
-    intro:'작은 다리 세 개 사이에 갓 구운 빵을 한 장씩 세워요.',heading:'빵 사이로 바람이 통해요',story:'토스트를 포개면 뜨거운 김이 사이에 머물러요. 빵 두 장이 서로 닿지 않게 아치 사이에 자리를 냈어요.',scene:'아치 사이에 토스트 두 장을 세운 모습',usage:'아치와 노란 받침이 붙어 있어요. 칸 사이 간격은 약 2 cm로 계획했어요.'},
-  herb:{name:'잎새 허브 볼',title:'Herb Halo',kind:'볼',price:29000,spec:'허브 볼 1개 · 지름 12 × 높이 7 cm',
-    intro:'넓은 테두리에 크기가 다른 구멍을 네 개 냈어요. 잎을 훑어 바로 가운데 담는 볼이에요.',heading:'줄기는 아래로, 잎은 그릇에',story:'로즈메리 줄기를 맞는 구멍에 넣고 아래로 살짝 당겨요. 가장자리에 모인 잎을 손끝으로 가운데에 쓸어 담아요.',scene:'테두리에 로즈메리를 끼운 연두색 볼',usage:'줄기가 걸리면 한 단계 큰 구멍을 사용해 주세요. 작은 솔로 구멍 안까지 씻어 주세요.'},
-  taco:{name:'두 물결 타코 접시',title:'Taco Tide',kind:'접시',price:36000,spec:'타원 접시 1개 · 가로 21 × 폭 13 × 높이 7 cm',
-    intro:'또띠아를 접은 채로 세울 수 있게 접시 가운데에 물결 두 개를 세웠어요.',heading:'두 손을 비우고',story:'타코를 세워 두고 한 손으로는 라임을 짜고 다른 손으로는 살사를 얹어요. 양옆은 곁들이는 채소 자리예요.',scene:'타코를 세워 놓은 하늘색 접시',usage:'타코 한 개용으로 설계한 일체형 접시예요. 옮길 때는 평평한 바닥을 받쳐 주세요.'},
-  quill:{name:'주름 펜 받침',title:'Paper Fan',kind:'오브제',price:21000,spec:'펜 받침 1개 · 가로 12 × 세로 7 × 높이 3 cm',
-    intro:'종이 부채 한 장을 반쯤 펼쳐 책상 위에 올렸어요.',heading:'다음 문장을 기다리는 자리',story:'바닥에 굴러다니던 펜을 주름 사이에 내려놓아 보세요. 낮은 골을 따라 빛과 그림자가 번갈아 생겨요.',scene:'크림색 주름 받침에 올린 펜',usage:'필기구 한 자루를 위한 받침이에요. 펜은 포함되지 않아요.'},
-
+  dimplecup:{name:'딤플 컵',title:'Dimple Cup',kind:'컵',price:29000,
+    spec:'블루 라일락 · 컵 1개 · 지름 8 × 높이 10 cm · 목표 용량 280 mL',
+    intro:'입구는 둥글게 두고 손가락이 닿는 한쪽만 얕게 눌렀어요.',
+    heading:'얼음을 띄운 오후',story:'차가운 커피를 따라 보세요. 손으로 잔을 조금씩 돌리면 세 개의 오목한 자리마다 빛이 머무는 곳이 달라져요.',
+    scene:'얼음과 커피가 담긴 연보랏빛 딤플 컵을 손으로 쥔 모습',usage:'지름은 윗부분의 바깥 폭이에요. 손잡이가 없어 차갑거나 미지근한 음료에 추천해요.'},
+  dimplebowl:{name:'딤플 파스타 볼',title:'Dimple Pasta Bowl',kind:'볼',price:42000,
+    spec:'밀크 화이트 · 볼 1개 · 가로 23 × 세로 19 × 높이 6 cm',
+    intro:'면을 돌돌 말기 좋게 안쪽은 매끈하게, 바깥은 한쪽에만 세 번 손끝을 눌렀어요.',
+    heading:'한쪽이 살짝 높은 타원',story:'넓은 쪽에 면을 감아 놓고 낮은 쪽에 소스를 조금 둘러 보세요. 주말엔 구운 채소와 달걀을 한데 담기에도 좋아요.',
+    scene:'딤플 볼에 얇게 썬 호박과 오일 파스타를 담은 모습',usage:'한 사람의 파스타나 둘이 나눌 샐러드를 담는 크기예요. 높이는 가장 높은 쪽 기준이에요.'},
+  dimplemug:{name:'딤플 머그',title:'Dimple Mug',kind:'머그',price:36000,
+    spec:'버건디 · 머그 1개 · 지름 9 × 높이 8 cm · 목표 용량 300 mL',
+    intro:'낮고 통통한 몸통에 큰 고리를 달고 그 옆에 손끝 자국을 남겼어요.',
+    heading:'라테 한 잔의 너비',story:'하얀 우유 거품이 잔 가장자리까지 넓게 펼쳐져요. 손잡이를 돌려 놓으면 매끈한 면과 골이 진 면을 번갈아 볼 수 있어요.',
+    scene:'버건디 딤플 머그에 하트 모양 우유 거품을 올린 라테',usage:'지름은 손잡이를 제외한 몸통 기준이에요. 우유 거품을 올릴 때는 윗부분을 조금 비워 주세요.'},
   beak:{name:'꼬리 소스병',title:'Little Beak',kind:'다기',price:27000,
     spec:'소스병 1개 · 가로 10 × 높이 6 cm · 목표 용량 65 mL',intro:'한쪽은 쏙 나온 부리로, 반대쪽은 손가락에 걸리는 짧은 꼬리로 빚었어요.',
     heading:'한 줄기씩',story:'간장이나 드레싱을 작은 종지에 덜어 보세요. 둥근 몸통을 감싸 쥐고 꼬리에 손끝을 가볍게 걸어요.',scene:'작은 소스병에서 간장을 따르는 모습'},
@@ -503,12 +506,9 @@ const impressions={
   "matcha": "연둣빛 말차 옆에 작은 눈사람이 앉아 있어요.",
   "post": "여행지 엽서 한 장이면 책상이 작은 우체국이 돼요.",
   "moon": "남색 밤하늘에 반지 하나가 달의 궤도를 그려요.",
-  "hills": "노란 언덕 두 개에 아침 식탁이 환해져요.",
-  "meadow": "푸른 수평선 위로 꽃 다섯 송이가 나란히 서요.",
-  "toast": "둥근 아치 사이로 노릇한 빵이 고개를 내밀어요.",
-  "herb": "연둣빛 테두리에 크고 작은 구멍이 리듬을 만들어요.",
-  "taco": "잔잔한 물결 두 줄이 타코를 살짝 받쳐 줘요.",
-  "quill": "종이를 접은 듯한 주름마다 옅은 그림자가 져요.",
+  "dimplecup": "세 개의 작은 보조개에 연보랏빛이 짙게 고여요.",
+  "dimplebowl": "하얀 타원 위로 손끝이 남긴 그림자가 살짝 보여요.",
+  "dimplemug": "잘 익은 포도처럼 깊은 붉은빛이 감도는 머그예요.",
   "beak": "쪼르르 따를 때마다 작은 새가 고개를 숙여요.",
   "peanut": "동글동글 이어진 두 자리에 간식 두 가지를 담아요.",
   "arch": "남색 아치 아래로 작은 해가 지는 책장이에요.",
@@ -566,7 +566,7 @@ const impressions={
 const lines={
   bogri:['puffplate','puffbowl','puffmug','puffcup','bogripitcher','bogrisoup','bogrisugar','bird','leaf','twins','pot','cloud'],
   standard:['plate','mug','rice','tumbler','oval','square'],
-  lab:[...Object.keys(pairs),'matcha','post','moon',...Object.keys(drops),...Object.keys(experiments),...Object.keys(vases),'beak','peanut','arch','hills','meadow','toast','herb','taco','quill'],
+  lab:[...Object.keys(pairs),'matcha','post','moon',...Object.keys(drops),...Object.keys(experiments),...Object.keys(vases),'beak','peanut','arch','dimplecup','dimplebowl','dimplemug'],
   glaze:['tulip','low','coupe','flute','duo','petal','tri','fan'],
   season:['snow','incense',...Object.keys(holiday)]
 }
@@ -614,6 +614,11 @@ try {
     if (['pedestal','pedestal-mist','pedestal-butter','pedestal-sage'].some(key=>saved[key]>0)){
       cart.pedestal=1
       options.pedestal={name:'이전 상품',label:'판매 종료 · 장바구니에서 삭제해 주세요',photo:'pedestal.webp',price:0,retired:true}
+    }
+    for(const key of retiredLab){
+      if(!Number.isInteger(saved[key])||saved[key]<1) continue
+      cart[key]=1
+      options[key]={name:'이전 Lab 상품',label:'판매 종료 · 장바구니에서 삭제해 주세요',photo:key+'.webp',price:0,retired:true}
     }
     // Each former pairing contained one Mini above one Basic.
     for (const [key,n] of Object.entries(saved)) {
@@ -689,6 +694,9 @@ countItems()
 const main = document.querySelector('main')
 function cupUrl(id,size) {
   return '?product='+id+'&size='+size
+}
+function otherPair(id){
+  return (pairs[id].color==='red'?'white':'red')+(pairs[id].size==='Mini'?'mini':'')
 }
 function card(id) {
   const item=works[id]
@@ -773,15 +781,69 @@ function startSlides() {
   schedule()
 }
 
+// Use the same horizontal gesture for touch, pen and mouse. Leave vertical scrolling to the browser.
 function swipe(element, move) {
-  let start
-  element.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true})
-  element.addEventListener('touchend',e=>{
-    if (!start) return
-    const end = e.changedTouches[0]
-    const dx = start.clientX-end.clientX
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(start.clientY-end.clientY)) move(Math.sign(dx))
+  let start=null, suppressClick=false
+  element.addEventListener('dragstart',event=>event.preventDefault())
+  element.addEventListener('pointerdown',e=>{
+    suppressClick=false
     start=null
+    if(!e.isPrimary || e.button!==0 || e.target.closest('[data-step],.pause,.preview button')) return
+    start={id:e.pointerId,x:e.clientX,y:e.clientY}
+    e.target.setPointerCapture(e.pointerId)
+  })
+  element.addEventListener('pointercancel',()=>{start=null})
+  element.addEventListener('pointerup',e=>{
+    if(!start || e.pointerId!==start.id) return
+    const dx=start.x-e.clientX, dy=start.y-e.clientY
+    start=null
+    if(Math.abs(dx)<Math.max(24,Math.min(44,element.clientWidth*.15)) || Math.abs(dx)<Math.abs(dy)*1.25) return
+    suppressClick=true
+    move(Math.sign(dx))
+  })
+  element.addEventListener('click',e=>{
+    if(!suppressClick || e.detail===0) return
+    suppressClick=false
+    e.preventDefault()
+    e.stopImmediatePropagation()
+  },true)
+}
+function bindCardSwipes(container){
+  container.querySelectorAll('.card').forEach(card=>{
+    if(pairs[card.dataset.id]){
+      const link=card.querySelector('.photos a')
+      link.classList.add('pair-link')
+      function setPair(target,id){
+        target.dataset.id=id
+        target.querySelectorAll('a').forEach(a=>a.href='?product='+id)
+        const [photo,scene]=target.querySelectorAll('.pair-link img')
+        photo.src=pairs[id].photo
+        photo.alt=pairs[id].alt
+        scene.src=pairs[id].life
+        target.querySelector('h3').textContent=pairs[id].name
+        target.querySelector('.feel').textContent=impressions[id]
+      }
+      swipe(link,()=>{
+        const current=card.dataset.id
+        const next=otherPair(current)
+        const sibling=container.querySelector(`.card[data-id="${next}"]`)
+        if(sibling) setPair(sibling,current)
+        setPair(card,next)
+      })
+      return
+    }
+    if(!card.classList.contains('color-card')) return
+    const link=card.querySelector('.photos a')
+    const buttons=[...card.querySelectorAll('[data-shade]')]
+    swipe(link,step=>{
+      const active=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+      buttons[(active+step+buttons.length)%buttons.length].click()
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const img=link.querySelector('img')
+        img.getAnimations().forEach(a=>a.cancel())
+        img.animate([{transform:'translateX('+step*18+'%)',opacity:.55},{transform:'none',opacity:1}],{duration:210})
+      }
+    })
   })
 }
 // Keep the two neighbouring works visible at both ends of a collection.
@@ -873,6 +935,7 @@ function home() {
     if(['low','high'].includes(sort.value)) list.sort((a,b)=>(price(a)-price(b))*(sort.value==='low'?1:-1))
     section.querySelector('.results').textContent=lineLabels[line]+' · '+list.length+'개'+(sort.value==='popular'?' · 이 기기 조회 기준':'')
     section.querySelector('.listing').innerHTML=list.map(card).join('')
+    bindCardSwipes(section)
   }
   function readRoute() {
     const [slug,type,order]=location.hash.slice(1).split('/')
@@ -970,12 +1033,9 @@ const sampleQuotes={
   matcha:["말차를 다 풀고 나서 차선을 어디 둘지 고민했는데 받침이 제일 반가웠어요.", "저는 가루가 남은 게 잘 보여서 밝은 안쪽이 마음에 들었어요."],
   post:["여행 가서 사 온 엽서를 한 달에 한 번씩 바꿔 꽂아요.", "책상 위에 두고 내일 꼭 부쳐야 할 편지를 꽂아 뒀어요."],
   moon:["현관에서 열쇠 내려놓듯이 밤에 반지를 빼면 여기부터 찾아요.", "귀걸이 한 쌍만 올려놔야 달 모양이 다 보여서 예뻐요."],
-  hills:["빵 두 장 굽는 동안 한쪽엔 버터, 한쪽엔 딸기잼을 덜어요.", "뚜껑이 두 개라 씻을 건 늘어요. 여유 있는 일요일에 주로 꺼내요."],
-  meadow:["짧게 남은 마른 꽃을 한 줄로 세웠더니 창틀에 작은 정원이 생겼어요.", "다섯 칸을 다 채우기보다 양 끝에만 꽂은 모양이 더 좋았어요."],
-  toast:["두 번째 식빵이 나올 때까지 첫 장을 세워 놓고 커피를 내려요.", "한 장만 먹는 날보다는 여럿이 빵 먹는 날에 손이 가요."],
-  herb:["파스타 만드는 날 바질 잎만 따서 가운데 모아 뒀어요.", "줄기 굵기마다 맞는 구멍을 찾는 데 처음엔 조금 헤맸어요."],
-  taco:["둘이서 타코를 하나씩 만들어 놓고 같이 먹기 시작했어요.", "작은 또르티야로 만들 때 가장 잘 어울려요. 큰 건 양옆으로 많이 나와요."],
-  quill:["일기 쓰다 잠깐 멈추면 펜을 주름 사이에 놓아요.", "필기구를 여러 개 두기엔 아까워서 좋아하는 만년필만 올려놨어요."],
+  dimplecup:["아침에 창가에서 보면 파란색인데 저녁 식탁에선 연보라로 보여요.","얼음 넣고 보리차 따라 마셔요. 컵 집을 때 엄지가 꼭 가운데 홈을 찾아가네요."],
+  dimplebowl:["냉파스타에 방울토마토를 얹으니까 흰 여백이 더 예뻐요.","타원이라 둥근 접시랑 나란히 놓기 좋아요. 찬장 깊이는 미리 재 봤어요."],
+  dimplemug:["라테 한 잔 따르고 나면 우유 거품이 유독 하얗게 보여요.","책상에 두고 마시다 볼 때마다 손잡이 옆에 진 그림자가 달라져요."],
   beak:["김밥 먹는 날 간장을 조금씩 따라서 먹으니 식탁이 한결 단정해 보여요.", "작은 꼬리가 뒤에서 봐야 보여서 손님 쪽으로 돌려놨어요."],
   peanut:["저는 아몬드, 짝꿍은 건포도. 각자 좋아하는 걸 양쪽에 조금씩 덜어요.", "영화 한 편 보는 동안 두 번은 더 채워 왔어요."],
   arch:["읽다 만 책 몇 권만 책상 위에 따로 세워 뒀어요.", "책을 빼고 나면 아치가 더 잘 보여서 일부러 옆을 비워 둬요."],
@@ -1040,7 +1100,7 @@ function detail(id,angle=0,direction=0) {
     '불이 붙은 향은 자리를 비우지 말고 환기해 주세요. 가연물과 어린이, 반려동물에게서 떨어진 평평한 곳에서 사용하고 재가 완전히 식은 뒤 치워 주세요.' :
     '부드러운 수세미로 하나씩 씻고 급격한 온도 변화를 피해주세요.' +
     (item.kind==='컵' && item.sizes ? ' 포갤 때는 물기를 닦고 평평한 곳에서 같은 크기끼리 맞대세요. 옮길 때는 한 점씩 들어주세요.' : ''))
-  const decorative=item.kind==='화병'||['quill','arch','cottage','twins','incense','post','moon'].includes(id)
+  const decorative=item.kind==='화병'||['arch','cottage','twins','incense','post','moon'].includes(id)
   const material=standard[id]?'도자기 · 얇은 은빛 테두리와 눌러 찍은 로고. 테두리의 금속 성분은 아직 확정되지 않았어요.':
     signatureLine[id]?'도자기 · 잔점이 비치는 유약과 흙빛 굽. 보그리 도장을 눌러 찍은 자리는 유약이 살짝 더 진해 보여요.':
     glazed[id]?'도자기 · 겹쳐 바른 유약이 굴곡을 따라 흐르면서 색이 짙어지거나 옅어져요.':'도자기 · 손으로 다듬은 가장자리와 유약이 고인 부분은 빛에 따라 색과 광택이 달라 보여요.'
@@ -1171,6 +1231,7 @@ function detail(id,angle=0,direction=0) {
         .slice(0,4).map(card).join('')}</div></section>
     <a class="back" href="./#${lineOf(id)}">←　다른 작품 보기</a>
   </article>`
+  bindCardSwipes(main.querySelector('.related'))
   const photo = main.querySelector('#photo')
   const thumbs = main.querySelectorAll('.thumbnails button')
   const preview=main.querySelector('.preview')
@@ -1193,6 +1254,24 @@ function detail(id,angle=0,direction=0) {
   })
   if (id==='snow') bindRotation()
   if (colorsFor(id)) move=tonePicker(id,preview,thumbs,views)
+  else if (item.pair) {
+    const other=otherPair(id)
+    const box=main.querySelector('#configure')
+    const keys=item.size==='Mini'?['whitemini','redmini']:['white','red']
+    box.innerHTML='<div class="tones">'+keys.map(key=>`<button data-pair="${pairs[key].color}" aria-pressed="${key===id}"><i></i>${pairs[key].color==='red'?'체리 레드':'밀크 화이트'}</button>`).join('')+'</div>'
+    move=step=>{
+      const url=new URL(location.href)
+      url.searchParams.set('product',other)
+      history.replaceState(null,'',url)
+      detail(other,current,step)
+    }
+    box.querySelector('[aria-pressed=false]').onclick=()=>move(keys.indexOf(id)===0?1:-1)
+    preview.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-label',i?'다음 색상':'이전 색상'))
+    bindPurchase(id)
+    if(angle) thumbs[angle].click()
+    if(direction && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      photo.animate([{transform:'translateX('+direction*22+'%)',opacity:.6},{transform:'none',opacity:1}],{duration:230})
+  }
   else if (item.sizes) {
     configure(id,item,edition)
   }
@@ -1200,6 +1279,14 @@ function detail(id,angle=0,direction=0) {
   function zoom(){
     show(photo.alt,`<button class="zoom-view" aria-label="사진 확대 또는 축소"><img src="${photo.getAttribute('src')}" alt="${photo.alt}"></button>`)
     const zoomer=panel.querySelector('.zoom-view')
+    swipe(zoomer,step=>{
+      if(zoomer.classList.contains('closer')) return
+      main.querySelectorAll('.preview button')[step>0?1:0].click()
+      const activePhoto=main.querySelector('#photo')
+      zoomer.firstChild.src=activePhoto.src
+      zoomer.firstChild.alt=activePhoto.alt
+      panel.querySelector('#title').textContent=activePhoto.alt
+    })
     zoomer.onclick=e=>{
       const rect=zoomer.getBoundingClientRect()
       zoomer.firstChild.style.transformOrigin=(100*(e.clientX-rect.left)/rect.width)+'% '+(100*(e.clientY-rect.top)/rect.height)+'%'
@@ -1220,7 +1307,8 @@ if(product==='glaze'||(['red','white'].includes(product)&&route.searchParams.has
   route.searchParams.set('product',product)
   history.replaceState(null,'',route)
 }
-if(product==='pedestal') location.replace('./#bogri')
+if(retiredLab.includes(product)) location.replace('./#lab')
+else if(product==='pedestal') location.replace('./#bogri')
 else if(Object.hasOwn(formerGlaze,product)) location.replace('?product='+formerGlaze[product].id)
 else if (product==='palette'||archivedCups.includes(product)) location.replace('./#glaze')
 else if (Object.hasOwn(works,product)) detail(product)
