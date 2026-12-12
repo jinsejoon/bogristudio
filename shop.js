@@ -23,7 +23,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function about() {
-  show('안녕, 보그리예요.', '좋아하는 것을 담으면, 행복이 보글보글 .ᐟ 보그리는 손으로 도자기와 작은 오브제를 만들어요. 첫 겨울에는 눈 덮인 가지와 붉은 열매에서 가져온 색을 머그에 담았어요.')
+  show('보그리 스튜디오', '보그리는 매일 쓰는 그릇과 작은 오브제를 손으로 빚어요. 손에 감기는 둥근 잔 두 개의 입구를 맞대면 작은 조각이 돼요. 잔을 내려놓은 뒤에도 식탁에 두고 싶은 모양을 생각하며 만들었어요.')
 }
 function guide() {
   show('이용 안내', `
@@ -80,11 +80,11 @@ const works = {
     alt:'눈사람 모양으로 맞댄 같은 크기의 두 잔', scene:'왼쪽 Mini와 오른쪽 Basic을 나란히 놓은 모습'
   },
   glaze: {
-    name:'시유', title:'One of a Kind', kind:'컵', sizes:{Basic:31000, Mini:23000},
+    name:'고임잔', title:'Goim', kind:'컵', sizes:{Basic:31000, Mini:23000},
     photo:pieces[0].photo, life:pieces[0].life,
-    intro:'같은 형태로 빚어도 가마 안에서 유약이 흐르는 길은 매번 달라요. 같은 무늬가 두 번 나오지 않는, 단 하나의 잔입니다. 사진을 보고 마음에 드는 한 점을 골라 주세요.',
-    heading:'나만의 무늬를 찾는 법',
-    story:'유약이 맺힌 자리부터 잔 안쪽의 빛깔까지 살펴보세요. 작품 번호 하나는 잔 한 점을 가리킵니다.',
+    intro:'가마 안에서 유약이 흐르다 고인 자리에 무늬가 남아요. 같은 모양으로 빚어도 두 번 나오지 않는 무늬라, 잔마다 번호를 붙였어요.',
+    heading:'유약이 고인 자리',
+    story:'겉면을 타고 흐른 색이 안쪽에선 어떻게 모였는지 보세요. 이제 여기에 좋아하는 차를 담을 차례예요.',
     alt:'피스타치오 베리 시유 잔', scene:'시유 잔 안쪽의 유약'
   },
   incense: {
@@ -148,7 +148,7 @@ for (const [id, work] of Object.entries(works)) {
   if (id==='glaze') {
     for (const piece of pieces) {
       options[piece.number] = {
-        name:'시유', label:piece.number+' · '+piece.finish+' · '+piece.size,
+        name:work.name, label:piece.number+' · '+piece.finish+' · '+piece.size,
         price:work.sizes[piece.size], photo:piece.photo, unique:true
       }
     }
@@ -256,6 +256,15 @@ function startSlides() {
       photo.classList.toggle('active',index===i)
       photo.setAttribute('aria-hidden',index!==i)
     })
+    const link=hero.querySelector('.feature')
+    const id=['white','moon','glaze'][index]
+    hero.querySelector('.hero-copy p').innerHTML=[
+      '한 잔씩 쓰고,<br>둘을 포개면 오브제.',
+      '반지를 걸어 두는<br>작은 초승달.',
+      '유약이 고인 자리에<br>저마다 다른 무늬.'
+    ][index]
+    link.href='?product='+id
+    link.textContent=works[id].name+'　↗'
     hero.querySelector('.slidebar span').textContent = String(index+1).padStart(2,'0')
   }
   hero.querySelectorAll('[data-step]').forEach(button => {
@@ -269,6 +278,7 @@ function startSlides() {
     schedule()
   }
   swipe(hero,step=>{advance(step); schedule()})
+  advance(0)
   motion.onchange = () => {
     paused = motion.matches
     schedule()
@@ -301,8 +311,8 @@ function palette() {
     <button aria-label="이전 작품">←</button><button aria-label="다음 작품">→</button>
     </div>
     <div class="pick">
-      <h2>Glaze Palette</h2>
-      <p>같은 모양에 하나뿐인 무늬. 마음에 드는 한 점을 골라보세요.</p>
+      <h2>고임잔</h2>
+      <p>유약이 고인 자리를 따라, 여덟 잔의 무늬를 살펴보세요.</p>
       <div class="swatches">${pieces.map(p=>`<button aria-label="${options[p.number].label}"><img src="${p.photo}" alt=""></button>`).join('')}</div>
       <div aria-live="polite"><strong></strong><p></p></div>
       <a>이 잔 자세히 보기　↗</a>
@@ -323,6 +333,10 @@ function palette() {
   dots.forEach((dot,i)=>dot.onclick=()=>select(i))
   area.querySelectorAll('.preview button').forEach((button,i)=>button.onclick=()=>select(index+(i?1:-1)))
   swipe(area.querySelector('.preview'),step=>select(index+step))
+  area.querySelector('.swatches').addEventListener('click',()=>{
+    const preview=area.querySelector('.preview')
+    if (preview.getBoundingClientRect().top<0) preview.scrollIntoView({block:'start'})
+  })
   select(0)
 }
 
@@ -330,23 +344,22 @@ function home() {
   document.body.classList.add('home')
   main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
     <div class="slides">
-      <picture><source media="(max-width:700px)" srcset="blue-m.webp">
-        <img class="active" src="blue.webp" alt="하늘색 바탕에 포개 놓은 빨빨과 하얀 잔, 체리"></picture>
-      <picture><source media="(max-width:700px)" srcset="pink-m.webp">
-        <img src="pink.webp" alt="분홍색 바탕의 시유 잔과 산딸기" aria-hidden="true"></picture>
+      <img class="active" src="white-life.webp" alt="같은 크기의 하하 두 점을 포갠 모습">
+      <img src="moon-life.webp" alt="반지를 걸어 둔 초승달 접시" aria-hidden="true">
+      <img src="pb1-basic-inside.webp" alt="고임잔 안쪽에 모인 호박빛 유약" aria-hidden="true">
     </div>
     <div class="hero-copy">
       <div class="brand"><h1 aria-label="bogri"></h1></div>
-      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
-      <a href="#collection">Shop all　↓</a>
+      <p>한 잔씩 쓰고,<br>둘을 포개면 오브제.</p>
+      <a href="#collection">작품 둘러보기　↓</a>
     </div>
     <div class="slidebar">
       <button data-step="-1" aria-label="이전 사진">←</button>
-      <span>01</span><i></i>02
+      <span>01</span><i></i>03
       <button data-step="1" aria-label="다음 사진">→</button>
       <button class="pause" aria-label="자동 재생 멈추기">Ⅱ</button>
     </div>
-    <a class="feature" href="?product=glaze">내 시유 잔 찾기　↗</a>
+    <a class="feature" href="?product=white">하하　↗</a>
   </section>
   <section id="collection">
     <div class="row"><h2>Shop</h2><button class="all">전체 보기 ↗</button></div>
@@ -354,7 +367,7 @@ function home() {
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg>${title}<small>${kind}</small></button>`).join('')}</nav>
     <div class="grid first"></div>
     <section class="palette" aria-label="시유 잔 고르기"></section>
-    <div class="more"><h2>More from bogri</h2><div class="grid"></div></div>
+    <div class="more"><h2>Studio Objects</h2><div class="grid"></div></div>
     <p class="note">AI 연출 이미지 · 가격은 예시입니다.</p>
   </section>`
   startSlides()
@@ -439,7 +452,7 @@ function updatePieceButton() {
 }
 function selectPiece(views,thumbs) {
   const box = main.querySelector('#configure')
-  box.innerHTML = `<fieldset class="pieces"><legend>작품 선택　·　번호별 한 점</legend>
+  box.innerHTML = `<fieldset class="pieces"><legend>무늬 고르기　·　번호마다 한 점</legend>
     ${pieces.map(piece=>`<label>
       <input type="radio" name="piece" value="${piece.number}" aria-label="${options[piece.number].label}">
       <span><img src="${piece.photo}" alt="">${piece.number}<small>${piece.size}</small></span>
@@ -460,7 +473,7 @@ function selectPiece(views,thumbs) {
       thumb.src = view.src
       thumb.alt = view.alt
     })
-    thumbs[0].click()
+    thumbs[Number(thumbs[1].getAttribute('aria-pressed')==='true')].click()
     const scene = main.querySelector('#scene')
     scene.src = piece.life
     scene.alt = views[1].alt
@@ -474,7 +487,12 @@ function selectPiece(views,thumbs) {
   const selected = pieces.find(piece => piece.number===requested) || pieces[0]
   box.querySelectorAll('input').forEach((input,i) => {
     input.checked = input.value===selected.number
-    input.onchange = () => choose(pieces[i])
+    input.onchange = () => {
+      choose(pieces[i])
+      const preview=main.querySelector('.product .preview')
+      const rect=preview.getBoundingClientRect()
+      if (rect.top<0 || rect.bottom>innerHeight) preview.scrollIntoView({block:'start'})
+    }
   })
   choose(selected)
 }
@@ -518,7 +536,7 @@ function detail(id) {
       <img src="${views[2].src}" alt="${views[2].alt}">
       <div><h2>바닥에 남긴 작은 서명</h2><p>${item.mark}</p></div>
     </section>` : ''}
-    <section class="related"><h2>Also Recommended</h2>
+    <section class="related"><h2>함께 쓰기 좋은 작품</h2>
       <div class="grid">${Object.keys(works).filter(key=>key!==id)
         .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
         .slice(0,4).map(card).join('')}</div></section>
@@ -541,7 +559,22 @@ function detail(id) {
     }
   })
   if (id==='snow') bindRotation()
-  if (id==='glaze') selectPiece(views,thumbs)
+  if (id==='glaze') {
+    main.querySelector('article').classList.add('goim')
+    const info=main.querySelector('.info')
+    const title=info.querySelector('h1')
+    title.textContent='고임잔'
+    info.querySelector('h2').textContent='Goim'
+    info.querySelector('.row').prepend(title)
+    const intro=info.querySelector('p')
+    main.querySelector('#add').after(intro)
+    thumbs.forEach((thumb,i)=>{
+      const text=i ? '안쪽' : '정면'
+      thumb.setAttribute('aria-label',text)
+      thumb.append(text)
+    })
+    selectPiece(views,thumbs)
+  }
   else if (item.sizes) configure(id,item)
   else document.querySelector('#add').onclick = () => change(id,1)
 }
