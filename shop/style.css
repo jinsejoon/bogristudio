@@ -349,3 +349,40 @@ button.action {background:var(--ink);border-radius:5px}
  #collection>.row .all {grid-column:2;grid-row:1;justify-self:end;margin-right:3vw}
  #collection nav {grid-row:1}
 }
+
+/* Product carousel */
+.preview.carousel {overflow:hidden}
+.carousel .track {display:flex;gap:3%;align-items:center;justify-content:center;width:100%}
+.carousel .track img {flex:0 0 78%;width:78%;min-width:0;object-fit:cover;border-radius:5px}
+.carousel .track img:not(:nth-child(2)) {opacity:.74}
+.carousel button,.palette .carousel button,.goim .carousel button {background:#141514;color:white;border-radius:5px;width:38px;height:38px;left:4%}
+.carousel button+button,.palette .carousel button+button,.goim .carousel button+button {left:auto;right:4%}
+.carousel span {display:none}
+.series {text-align:center;padding:16px 0;border-bottom:1px solid #deded9}
+.series strong,.goim .selection strong {font-size:18px;font-weight:550;letter-spacing:-.03em}
+.series>div {display:flex;justify-content:center;gap:16px;margin-top:13px}
+.series button,#configure .pieces span {width:44px;height:44px;border-radius:50%;overflow:hidden;display:block}
+.series img,#configure .pieces img {width:100%;height:100%;object-fit:cover;transform:scale(1.8);margin:0;outline:none}
+.series [aria-pressed=true],#configure .pieces label:has(:checked) span {outline:2px solid var(--ink);outline-offset:3px}
+#configure .pieces label:has(:checked) img {outline:none}
+#configure .pieces {display:flex;justify-content:center;gap:16px;margin:14px auto 20px}
+#configure .pieces legend {text-align:center;margin-bottom:12px}
+.goim .selection {min-height:0;margin-top:12px}
+.goim .selection strong {display:inline-block;margin-bottom:4px}
+.palette .carousel img,.goim .carousel #photo {height:auto;aspect-ratio:1}
+.palette .carousel {padding:18px 0}
+@media(min-width:701px) {
+ .product>div:has(.carousel) {min-width:0}
+ .product:has(.carousel) {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media(max-width:700px) {
+ .product .carousel {margin-inline:-5.55%}
+ .goim .product .carousel,.palette .carousel {margin-inline:-4.34%}
+ .goim .carousel .track img,.palette .carousel .track img {height:min(78vw,42svh)}
+ .goim .thumbnails {bottom:4px}
+ .goim .thumbnails button {height:28px}
+ .series strong,.goim .selection strong {font-size:16px}
+}
+.carousel .track img:first-child {object-position:78% center}
+.carousel .track img:last-child {object-position:22% center}
+.carousel .track img:not(:nth-child(2)) {transform:scale(1.7);clip-path:inset(20.59% round 3px);opacity:.92}
