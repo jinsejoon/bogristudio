@@ -386,3 +386,19 @@ button.action {background:var(--ink);border-radius:5px}
 .carousel .track img:first-child {object-position:78% center}
 .carousel .track img:last-child {object-position:22% center}
 .carousel .track img:not(:nth-child(2)) {transform:scale(1.7);clip-path:inset(20.59% round 3px);opacity:.92}
+
+#drops {scroll-margin-top:66px;padding:32px 0 38px;margin-bottom:38px;border-block:1px solid #d8ddd7}
+#drops>p:first-child {color:#b32842;font-size:13px;letter-spacing:.05em}
+#drops h2 {font:620 clamp(28px,3vw,44px)/1.3 Pretendard,sans-serif;margin:7px 0 10px}
+#drops .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+#collection nav {grid-template-columns:repeat(6,1fr);gap:10px}
+#collection nav button {font-size:clamp(16px,1.45vw,24px);gap:5px}
+@media(max-width:1000px){#collection nav {grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+ #drops {scroll-margin-top:56px;margin-top:18px;padding-top:20px}
+ #drops .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #drops>p {font-size:13px}
+ #collection nav {gap:2.4vw}
+ #collection>.row .all {margin-right:2.4vw}
+ #collection nav button:nth-child(n) small {font-size:12px}
+}
