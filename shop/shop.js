@@ -1,19 +1,3 @@
-// Hand-drawn approximation of the supplied wordmark.
-const ink = document.querySelector('canvas').getContext('2d')
-ink.scale(2.9,2.9)
-ink.translate(9,10)
-ink.strokeStyle = '#36221f'
-ink.lineWidth = 14
-ink.lineJoin = ink.lineCap = 'round'
-ink.stroke(new Path2D(`
-  M7 5 Q5 75 29 80 C71 87 46 38 18 51 Q7 56 17 72
-  M85 49 C63 46 57 81 82 80 C108 80 102 51 85 49
-  M151 53 C133 36 114 59 123 74 Q135 88 152 72
-  M151 54 Q171 127 116 104
-  M184 47 L190 76 M185 57 Q201 50 222 48
-  M251 47 L248 76 M255 25 L254 27
-`))
-document.documentElement.style.setProperty("--stamp","url("+ink.canvas.toDataURL()+")")
 const panel = document.querySelector('dialog')
 panel.addEventListener('click',e=>{
   if(e.target!==panel) return
@@ -29,7 +13,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 파란굽 · 한결',season:'계절의 도자기'}
+  const descriptions={bogri:'시그니처',standard:'포개잔 · 기본 식기',glaze:'유약의 번짐',lab:'딤플 · 파란굽 · 한결',season:'계절의 도자기'}
   show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
     <p>쓰고 나서도 곁에 두고 싶은 모양</p><button class="find-menu" onclick="findWork()">상품 검색 <span>↗</span></button>
     <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
@@ -40,7 +24,6 @@ function openMenu() {
     </div>
     <a class="social" href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
   </nav>`)
-  panel.style.setProperty('--wordmark',`url(${ink.canvas.toDataURL()})`)
   panel.querySelectorAll('a').forEach(link=>link.onclick=()=>{panel.close(); if(link.href===location.href) main.querySelector('#catalog')?.scrollIntoView()})
 }
 function findWork(){
@@ -68,7 +51,7 @@ function about() {
   document.title='보그리 이야기 · bogri'
   const collections={
     bogri:'손바닥에 차는 둥근 그릇과 작은 오브제',
-    standard:'은빛 선으로 가장자리를 마무리한 기본 식기',
+    standard:'두 개씩 포개는 잔과 매일 쓰는 기본 식기',
     glaze:'같은 색에서도 저마다 다르게 번지는 유약',
     lab:'손끝이 닿는 자리부터 새롭게 빚은 생활 도자기',
     season:'해마다 이맘때 다시 꺼내는 도자기'
@@ -210,7 +193,7 @@ for(const [id,[name,kind,price,finishes]] of Object.entries(glazeMenu)){
   glazed[id]={name,kind,title,price,intro,photo:image+'.webp',life:image+'-life.webp',
     alt:name+' · '+title,scene:name+' 위에서 본 모습',spec:name+' · 단품 1개'}
   if(id==='grip'){
-    Object.assign(glazed[id],{heading:'손이 닿는 자리',story:'엄지가 머무는 넓은 자리 반대편에 네 줄의 홈을 냈어요. 잔을 돌려 유약이 홈 가장자리에서 어떻게 짙어지는지 살펴보세요.',scene:'네 손가락 홈이 있는 뒷면',spec:'컵 1개 · 지름 8 × 높이 10 cm · 280 mL'})
+    Object.assign(glazed[id],{heading:'손이 닿는 자리',story:'비스듬히 뻗은 엄지 홈 맞은편에 검지부터 새끼손가락까지 서로 다른 길이로 네 자리를 냈어요. 잔을 돌려 유약이 홈 가장자리에서 어떻게 짙어지는지 살펴보세요.',scene:'네 손가락 홈이 있는 뒷면',spec:'컵 1개 · 지름 8 × 높이 10 cm · 280 mL'})
     continue
   }
   for(let n=1;n<=4;n++){
@@ -229,7 +212,7 @@ for(const [id,size] of [['pair','Basic'],['pairmini','Mini']]){
     heading:'두 잔을 포개면',story:'입구를 맞대면 두 개의 동그라미가 위아래로 이어져요. 다 쓴 뒤 물기를 닦고 평평한 곳에서만 포개 주세요.',
     care:'부드러운 수세미로 하나씩 씻어 주세요. 포갠 채로 옮기지 말고 한 잔씩 들어 주세요.'}
 }
-const retiredLab=['hills','meadow','toast','herb','taco','quill']
+const retiredLab=['dimplebowl','dimplemug','hills','meadow','toast','herb','taco','quill']
 const morning={
   bluepot:{name:'파란굽 뚜껑 공기',title:'Blue Foot Bowl',kind:'볼',price:41000,
     spec:'공기와 뚜껑 각 1개 · 지름 12 × 높이 10 cm · 350 mL',intro:'둥근 공기에 납작한 손잡이가 달린 뚜껑을 얹었어요.',
@@ -276,19 +259,9 @@ const yeoul={
 const additions={
   dimplecup:{name:'딤플 컵',title:'Dimple Cup',kind:'컵',price:29000,
     spec:'블루 라일락 · 컵 1개 · 지름 8 × 높이 10 cm · 목표 용량 280 mL',
-    intro:'앞엔 엄지 한 자리, 맞은편엔 손가락 네 자리를 눌렀어요.',
+    intro:'엄지가 올라가는 방향으로 긴 홈을 내고, 반대편에는 네 손가락이 감기는 자리를 따라 길이가 다른 골을 냈어요.',
     heading:'얼음을 띄운 오후',story:'차가운 커피를 따라 보세요. 손으로 잔을 조금씩 돌리면 오목한 자리마다 빛이 머무는 곳이 달라져요.',
     scene:'연보랏빛 딤플 컵을 손으로 쥔 모습',usage:'지름은 윗부분의 바깥 폭이에요. 손잡이가 없어 차갑거나 미지근한 음료에 추천해요.'},
-  dimplebowl:{name:'딤플 파스타 볼',title:'Dimple Pasta Bowl',kind:'볼',price:42000,
-    spec:'밀크 화이트 · 볼 1개 · 가로 23 × 세로 19 × 높이 6 cm',
-    intro:'면을 돌돌 말기 좋게 안쪽은 매끈하게, 바깥엔 넓은 엄지 홈 하나와 맞은편 네 줄의 홈을 냈어요.',
-    heading:'한쪽이 살짝 높은 타원',story:'넓은 쪽에 면을 감아 놓고 낮은 쪽에 소스를 조금 둘러 보세요. 주말엔 구운 채소와 달걀을 한데 담기에도 좋아요.',
-    scene:'두 손으로 감싼 딤플 볼',usage:'한 사람의 파스타나 둘이 나눌 샐러드를 담는 크기예요. 높이는 가장 높은 쪽 기준이에요.'},
-  dimplemug:{name:'딤플 머그',title:'Dimple Mug',kind:'머그',price:36000,
-    spec:'버건디 · 머그 1개 · 지름 9 × 높이 8 cm · 목표 용량 300 mL',
-    intro:'낮고 통통한 몸통에 큰 고리를 달고 양면에 엄지 홈 하나와 네 손가락 홈을 마주 놓았어요.',
-    heading:'라테 한 잔의 너비',story:'하얀 우유 거품이 잔 가장자리까지 넓게 펼쳐져요. 손잡이를 돌려 놓으면 넓게 파인 면과 골이 진 면을 번갈아 볼 수 있어요.',
-    scene:'버건디 딤플 머그의 손잡이를 잡은 모습',usage:'지름은 손잡이를 제외한 몸통 기준이에요. 우유 거품을 올릴 때는 윗부분을 조금 비워 주세요.'},
   beak:{name:'꼬리 소스병',title:'Little Beak',kind:'다기',price:27000,
     spec:'소스병 1개 · 가로 10 × 높이 6 cm · 목표 용량 65 mL',intro:'한쪽은 쏙 나온 부리로, 반대쪽은 손가락에 걸리는 짧은 꼬리로 빚었어요.',
     heading:'한 줄기씩',story:'간장이나 드레싱을 작은 종지에 덜어 보세요. 둥근 몸통을 감싸 쥐고 꼬리에 손끝을 가볍게 걸어요.',scene:'작은 소스병에서 간장을 따르는 모습'},
@@ -317,7 +290,7 @@ const holiday={
  intro:'별 끝을 둥글게 다듬고 다섯 모서리를 빨간 선으로 이었어요.',heading:'쿠키 한 개 자리',story:'작은 쿠키나 초콜릿을 올려 보세요. 접시 가장자리를 낮게 세워 부스러기가 안에 남아요.',scene:'생강 쿠키를 올린 별 접시'}
 }
 const vases={
- orbit:{name:'궤도 화병',title:'Orbit',spec:'화병 1개 · 가로 13 × 높이 16 cm',price:46000,intro:'동그랗게 비워 둔 화병 한쪽에 파란 구슬을 붙였어요.',heading:'파란 점 하나',story:'긴 줄기 한 송이를 구슬 반대쪽으로 살짝 기울여 보세요. 가운데 빈 원으로 뒤쪽 풍경이 보여요.',scene:'노란 꽃을 꽂은 고리 모양 화병'},
+ orbit:{name:'궤도 화병',title:'Orbit',spec:'화병 1개 · 가로 13 × 높이 16 cm',price:46000,intro:'좁은 목에서 넓은 바닥까지 속이 이어져 꽃줄기를 길게 넣을 수 있어요.',heading:'한 바퀴 이어지는 선',story:'화병을 조금씩 돌려 보세요. 어깨를 지나던 선이 낮은 굽 가까이 내려오면서 꽃대와 만나는 각도가 달라져요.',scene:'하얀 코스모스를 꽂은 둥근 궤도 화병'},
 
  crescent:{name:'초승 화병',title:'Crescent',spec:'화병 1개 · 폭 16 × 높이 15 cm',price:44000,intro:'달의 양 끝 중 높은 쪽에만 작은 입구를 냈어요.',heading:'달 위에 가지 하나',story:'줄기가 한쪽으로 뻗은 가지를 꽂으면 달 안쪽의 빈 공간이 더 또렷해져요.',scene:'노란 미모사를 꽂은 초승 화병'},
  swell:{name:'세 겹 화병',title:'Ripple',spec:'화병 1개 · 지름 10 × 높이 14 cm',price:42000,intro:'물 위에 퍼지는 둥근 파문을 세 겹으로 올렸어요.',heading:'세 겹이 한 몸',story:'나뉜 것처럼 보이지만 안은 하나로 이어져요. 데이지 줄기를 서로 다른 길이로 잘라 꽂아 보세요.',scene:'흰 데이지를 꽂은 세 겹 화병'},
@@ -575,7 +548,7 @@ const colorsFor=id=>pairs[id]?pairTones:standard[id]?standardTones:signatureLine
 // Keep saved bag keys tied to the original piece even after a new firing is listed first.
 const legacyFirst={grip:1,duo:1,petal:1,tri:1,fan:3,coupe:4,flute:3,tulip:3,low:3}
 const variantKey=(id,tone)=>pairs[id]?tone+(id==='pairmini'?'mini':''):(tone==='ivory'||(glazed[id]&&tone==='glaze'+legacyFirst[id]))?id:id+'-'+tone
-const lineCopy={bogri:'둥근 손잡이와 흙빛 굽',standard:'얇은 은빛 선을 두른 식기',glaze:'무늬마다 고유 번호가 있어요. 사진 속 한 점을 골라 보세요.',lab:'형태와 쓰임을 실험하는 그릇',season:'계절마다 꺼내는 작은 장면'}
+const lineCopy={bogri:'둥근 손잡이와 흙빛 굽',standard:'포개잔과 은빛 테두리의 기본 식기',glaze:'무늬마다 고유 번호가 있어요. 사진 속 한 점을 골라 보세요.',lab:'형태와 쓰임을 실험하는 그릇',season:'계절마다 꺼내는 작은 장면'}
 function visits(key){
   try {return Number(localStorage.getItem('bogri.views.'+key))||0} catch {return 0}
 }
@@ -662,9 +635,7 @@ const impressions={
   "matcha": "연둣빛 말차 옆에 작은 눈사람이 앉아 있어요.",
   "post": "여행지 엽서 한 장이면 책상이 작은 우체국이 돼요.",
   "moon": "남색 밤하늘에 반지 하나가 달의 궤도를 그려요.",
-  "dimplecup": "손을 감싸듯 연보랏빛 잔이 안으로 휘어요.",
-  "dimplebowl": "하얀 타원 위로 손끝이 남긴 그림자가 살짝 보여요.",
-  "dimplemug": "잘 익은 포도처럼 깊은 붉은빛이 감도는 머그예요.",
+  "dimplecup": "잔을 쥔 손의 곡선을 연보랏빛 흙에 담았어요.",
   "beak": "쪼르르 따를 때마다 작은 새가 고개를 숙여요.",
   "peanut": "동글동글 이어진 두 자리에 간식 두 가지를 담아요.",
   "arch": "남색 아치 아래로 작은 해가 지는 책장이에요.",
@@ -712,7 +683,7 @@ const impressions={
   "ribbon": "빨간 리본을 잡으면 매일 아침이 선물 같아요.",
   "fir": "별 하나를 들어 올리면 트리 속 간식이 보여요.",
   "stardish": "빨간 선을 따라가면 둥근 별 하나가 그려져요.",
-  "orbit": "비워 둔 동그라미 옆으로 파란 행성이 떠 있어요.",
+  "orbit": "우윳빛 몸통을 가는 코발트 선이 감싸요.",
   "crescent": "초승달 한쪽 끝에서 가느다란 가지가 뻗어요.",
   "swell": "아래로 갈수록 커지는 파문이 꽃 한 송이를 받쳐요.",
   "fold": "잎이 겹치듯 접힌 입구에 빛과 그늘이 나뉘어요."
@@ -720,15 +691,15 @@ const impressions={
 // Keep originals in their established order, then follow the release order below.
 const originals={
   bogri:['puffplate','puffbowl','puffmug','puffcup'],
-  standard:['plate','mug','rice','tumbler'],
-  lab:[...Object.keys(pairs),...Object.keys(morning),...Object.keys(yeoul),'dimplecup','dimplebowl','dimplemug','matcha','post','moon'],
+  standard:[...Object.keys(pairs),'plate','mug','rice','tumbler'],
+  lab:[...Object.keys(morning),...Object.keys(yeoul),'dimplecup','matcha','post','moon'],
   glaze:['grip','tulip','low'],
   season:['snow','snowmini','incense']
 }
 const newest={
   bogri:Object.keys(signatureLine),
-  standard:Object.keys(standard),
-  lab:[...Object.keys(pairs),...Object.keys(morning),...Object.keys(yeoul),...Object.keys(additions),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  standard:[...Object.keys(pairs),...Object.keys(standard)],
+  lab:[...Object.keys(morning),...Object.keys(yeoul),...Object.keys(additions),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
   glaze:Object.keys(glazed),
   season:[...Object.keys(holiday),'snow','snowmini','incense']
 }
@@ -916,7 +887,6 @@ function startSlides() {
   let paused = motion.matches
   let index = 0
   let timer
-  hero.querySelector('h1').style.setProperty('--logo', `url(${ink.canvas.toDataURL()})`)
   function schedule() {
     clearInterval(timer)
     if (!paused && !document.hidden) timer = setInterval(()=>advance(1),7000)
@@ -1029,15 +999,15 @@ function home() {
   main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
     <div class="slides">
       ${Object.keys(lines).map((line,i)=>{
-        const file=line==='lab'?'blue':'cover-'+line
-        const alt={bogri:'둥근 머그와 버터색 볼, 세이지 접시',standard:'귤을 담은 잉크 네이비 밥공기와 청자빛 긴 접시, 오프화이트 머그',glaze:'쪽빛 두마디 컵과 분홍빛 꽃잎 접시',lab:'체리 레드와 밀크 화이트 포개잔',season:'눈사람 잔과 빨간 모자 향꽂이'}
+        const file=line==='standard'?'blue':'cover-'+line
+        const alt={bogri:'둥근 머그와 버터색 볼, 세이지 접시',standard:'체리 레드와 밀크 화이트 포개잔',glaze:'쪽빛 두마디 컵과 분홍빛 꽃잎 접시',lab:'살구 옆 연보랏빛 딤플 컵의 앞면과 뒷면',season:'눈사람 잔과 빨간 모자 향꽂이'}
         return `<picture><source media="(max-width:700px)" srcset="${file}-m.webp">
           <img data-collection="${line}" class="${i?'':'active'}" src="${file}.webp" alt="${alt[line]}" aria-hidden="${!!i}"></picture>`
       }).join('')}
     </div>
     <div class="hero-copy">
       <div class="brand"><h1 aria-label="bogri"></h1></div>
-      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
+      <p>손에 닿는 곡선, 식탁에 남는 온기</p>
       <a href="#bogri">Shop Bogri　↓</a>
     </div>
     <div class="slidebar">
@@ -1200,8 +1170,6 @@ const sampleQuotes={
   post:["여행 가서 사 온 엽서를 한 달에 한 번씩 바꿔 꽂아요.", "책상 위에 두고 내일 꼭 부쳐야 할 편지를 꽂아 뒀어요."],
   moon:["현관에서 열쇠 내려놓듯이 밤에 반지를 빼면 여기부터 찾아요.", "귀걸이 한 쌍만 올려놔야 달 모양이 다 보여서 예뻐요."],
   dimplecup:["아침에 창가에서 보면 파란색인데 저녁 식탁에선 연보라로 보여요.","얼음 넣고 보리차 따라 마셔요. 컵 집을 때 엄지가 꼭 가운데 홈을 찾아가네요."],
-  dimplebowl:["냉파스타에 방울토마토를 얹으니까 흰 여백이 더 예뻐요.","타원이라 둥근 접시랑 나란히 놓기 좋아요. 찬장 깊이는 미리 재 봤어요."],
-  dimplemug:["라테 한 잔 따르고 나면 우유 거품이 유독 하얗게 보여요.","책상에 두고 마시다 볼 때마다 손잡이 옆에 진 그림자가 달라져요."],
   beak:["김밥 먹는 날 간장을 조금씩 따라서 먹으니 식탁이 한결 단정해 보여요.", "작은 꼬리가 뒤에서 봐야 보여서 손님 쪽으로 돌려놨어요."],
   peanut:["저는 아몬드, 짝꿍은 건포도. 각자 좋아하는 걸 양쪽에 조금씩 덜어요.", "영화 한 편 보는 동안 두 번은 더 채워 왔어요."],
   arch:["읽다 만 책 몇 권만 책상 위에 따로 세워 뒀어요.", "책을 빼고 나면 아치가 더 잘 보여서 일부러 옆을 비워 둬요."],
@@ -1248,7 +1216,7 @@ const sampleQuotes={
   ribbon:["코코아 위에 마시멜로 두 개를 띄웠더니 선물 상자 같았어요.", "크리스마스 지나면 넣어 둘 줄 알았는데 생일 아침에도 꼭 꺼내요."],
   fir:["별을 살짝 들어 올리면 안에 사탕이 있어서 조카가 좋아해요.", "밀폐되는 단지는 아니라서 개별 포장된 초콜릿만 조금씩 담아 둬요."],
   stardish:["진저 쿠키를 몇 개 구워서 별 모양이 보이게 올려놨어요.", "아침에는 귤 한 개를 까서 별 끝까지 나눠 놓고 먹어요."],
-  orbit:["파란 구슬이 잘 보이게 흰 벽 앞에 두고 마른 풀 한 줄기만 꽂았어요.", "가운데 빈 곳으로 오후 햇빛이 드는 시간이 제일 예뻐요."],
+  orbit:["파란 선이 잘 보이게 흰 벽 앞에 두고 마른 풀 한 줄기만 꽂았어요.", "꽃이 없는 날에도 둥근 어깨에 햇빛이 닿는 모습이 예뻐요."],
   crescent:["한쪽에만 줄기가 올라오는 모양이 좋아서 마른 가지 하나만 골랐어요.", "책 옆에 두면 달 끝이 가려져서 선반 한 칸을 비워 줬어요."],
   swell:["옆에서 보이는 세 겹의 그림자가 좋아서 낮은 선반에 뒀어요.", "꽃 없이 놓아도 마음에 들어요. 요즘은 짧은 유칼립투스 한 줄기만 꽂아 뒀어요."],
   fold:["접힌 부분이 보이게 창가에 세워 두니 오후에 그림자가 길어져요.", "옆으로 뻗는 가지보다 길게 마른 보리 한 줄기가 더 잘 어울렸어요."]
@@ -1274,7 +1242,7 @@ function detail(id,angle=0,direction=0) {
     beak:'입구가 열려 있는 소스병이에요. 한 끼 분량을 덜어 쓰고 남은 소스는 따로 보관해 주세요.',
     peanut:'양쪽 공간이 낮게 이어져 액체는 섞일 수 있어요.',
     arch:'노란 구와 파란 아치가 한 몸이에요. 한 쌍으로 놓으려면 두 개가 필요해요.',
-    orbit:'파란 구슬은 화병에 붙어 있어요. 옮길 때는 화병 아래를 받쳐 주세요.',
+    orbit:'가느다란 줄기 한두 대를 꽂기 좋은 좁은 입구예요. 옮길 때는 화병 아래를 받쳐 주세요.',
     cane:'두 사람의 식탁에 하나씩 놓는 구성이에요. 젓가락은 포함되지 않아요.',
     cottage:'높이는 굴뚝 끝까지의 치수예요. 조명은 포함되지 않아요.',
     leaf:'숟가락 한 개를 받치는 크기예요. 길이는 잎의 양 끝을 잰 값이고, 높이는 말려 올라간 끝까지예요.',
@@ -1335,7 +1303,7 @@ function detail(id,angle=0,direction=0) {
     {src:item.photo, alt:item.alt || item.name+' 옆면'},
     {src:item.life, alt:item.scene || item.name+' 안쪽'}
   ]
-  const gripView=id.startsWith('dimple')
+  const gripView=id==='dimplecup'
   if(gripView) views.splice(1,0,{src:id+'-back.webp',alt:item.name+' 네 손가락 홈'})
   if (item.mark) views.push({src:item.base || id+'-base.webp', alt:item.name+' 바닥의 작은 bogri 각인'})
   main.innerHTML = `<article>
@@ -1357,7 +1325,7 @@ function detail(id,angle=0,direction=0) {
           <button id="add">장바구니에 추가</button>
         </div>
         <nav class="detail-links" aria-label="상세 정보 바로가기">
-          <a href="#guide">상품 안내${item.size?' · 크기':glazed[id]?' · 유약':''} ↓</a><a href="#samples">가상 사용 후기 ↓</a>
+          <a href="#guide">상품 안내${item.size?' · 크기':glazed[id]?' · 유약':''}</a><a href="#samples">가상 사용 후기</a>
         </nav>
       </div>
     </section>
