@@ -395,11 +395,6 @@ button.action {background:var(--ink);border-radius:5px}
 .hamburger {font:22px Arial;width:38px;text-align:left;height:44px}
 header nav {gap:5px}
 header .tools button {min-height:44px}
-dialog:has(.drawer) {margin:0;width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;background:#1d2928f7;color:white;padding:32px}
-.drawer {display:grid;gap:0;margin-top:44px}
-.drawer>* {text-align:left;padding:15px 0;border-bottom:1px solid #ffffff30;font-size:17px}
-.drawer a:nth-child(-n+3) {font:550 32px DM}
-.drawer small {font:400 13px Pretendard}
 body:has(dialog[open]) {overflow:hidden}
 #catalog {scroll-margin-top:66px;padding:26px 5% 46px}
 .listing {margin-top:12px}
@@ -579,4 +574,41 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
  .identity .collections a {font-size:13px;grid-template-columns:28% 1fr auto}
  .identity .collections h2 {font-size:22px}
  .identity section p {margin-top:14px}
+}
+
+/* Collection drawer */
+dialog:has(.drawer) {
+ margin:0;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;
+ color:#fffdf6;background:#1c2726f5;
+ padding:max(16px,env(safe-area-inset-top)) clamp(23px,6vw,36px) max(22px,env(safe-area-inset-bottom));
+ overscroll-behavior:contain;scrollbar-width:thin
+}
+dialog:has(.drawer)>.row {margin:0}
+dialog:has(.drawer) #title {background:currentColor;mask:var(--wordmark) center/contain no-repeat;width:104px;height:50px}
+dialog:has(.drawer) .close {width:44px;height:44px;margin-right:-9px;font:300 34px/1 DM}
+dialog:has(.drawer) #feedback {display:none}
+.drawer {display:block}
+.drawer p {font-size:13px;color:#c9d5cf;margin:7px 0 clamp(24px,6svh,60px);letter-spacing:-.02em}
+.menu-lines a {display:flex;align-items:center;justify-content:space-between;min-height:clamp(46px,7.6svh,70px)}
+.menu-lines strong {font:550 clamp(24px,3.5svh,31px)/1.15 DM;letter-spacing:-.035em}
+.menu-lines small {font:450 14px Pretendard;color:#c9d5cf}
+.menu-info {display:grid;justify-items:start;border-top:1px solid #ffffff32;padding-top:16px;margin-top:clamp(16px,4svh,44px)}
+.menu-info>*,.drawer .social {min-height:44px;display:flex;align-items:center;font-size:16px}
+.drawer .social {color:#c9d5cf;margin-top:clamp(16px,4svh,50px);font-size:14px}
+.drawer a:hover,.drawer button:hover {opacity:1;color:#f4cd92}
+@media(max-height:650px){
+ .drawer p {margin:4px 0 18px}
+ .menu-info {padding-top:8px;margin-top:12px}
+ .drawer .social {margin-top:8px}
+}
+@media(max-width:365px) {
+ .catalog-tools nav[aria-label="제품 이름"] button {font-size:12px;padding:0 3px}
+}
+dialog:has(.drawer) .close {font-size:0;position:relative}
+dialog:has(.drawer) .close::before,dialog:has(.drawer) .close::after {content:"";position:absolute;left:9px;top:21px;width:26px;height:1.6px;background:currentColor;transform:rotate(45deg)}
+dialog:has(.drawer) .close::after {transform:rotate(-45deg)}
+@media(min-width:701px) and (max-width:915px){
+ .slides [data-collection=glaze] {object-position:100% 50%}
+ .hero:has([data-collection=glaze].active) .hero-copy {width:37%;left:2%}
+ .hero:has([data-collection=glaze].active) h1 {width:26vw}
 }

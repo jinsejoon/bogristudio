@@ -23,15 +23,18 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  show('bogri',`<nav class="drawer">
-    <a href="./#bogri">Bogri <small>둥근 식기</small></a>
-    <a href="./#standard">Standard <small>기본 식기</small></a>
-    <a href="./#glaze">Glaze <small>무늬별 한 점</small></a>
-    <a href="./#lab">Lab <small>실험실</small></a>
-    <a href="./#season">Season <small>계절의 도자기</small></a>
-    <a href="./?about">보그리 소개</a><button onclick="guide()">이용 안내</button>
-    <button onclick="login()">로그인</button><a href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
+  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'무늬별 한 점',lab:'형태 실험',season:'계절의 도자기'}
+  show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
+    <p>쓰고 나서도 곁에 두고 싶은 모양</p>
+    <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
+      `<a href="./#${key}"><strong>${label}</strong><small>${descriptions[key]}</small></a>`).join('')}</div>
+    <div class="menu-info">
+      <a href="./?about">보그리 소개</a><button onclick="guide()">이용 안내</button>
+      <button onclick="login()">로그인</button>
+    </div>
+    <a class="social" href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
   </nav>`)
+  panel.style.setProperty('--wordmark',`url(${ink.canvas.toDataURL()})`)
   panel.querySelectorAll('a').forEach(link=>link.onclick=()=>{panel.close(); if(link.href===location.href) main.querySelector('#catalog')?.scrollIntoView()})
 }
 function about() {
@@ -101,16 +104,8 @@ function payment(total, item) {
 }
 
 
-const pieces = [
-  ['PB-01','pb1','Basic','녹빛이 넓게 흐르고 양옆으로 붉은 열매빛이 맺힌 잔'],
-  ['PB-02','pb2','Basic','크림빛 바탕 위로 가는 초록 물길이 나고 굽 가까이 붉은빛이 고인 잔'],
-  ['CC-01','cc1','Basic','잔 한가운데를 가늘게 감싸는 체리빛 선이 살짝 내려앉은 잔'],
-  ['CC-02','cc2','Basic','진한 라즈베리빛 띠에서 굵은 한 방울이 떨어지는 잔'],
-  ['PB-03','pb1','Mini','자줏빛 위로 하얀 유약이 고드름처럼 흘러내린 잔'],
-  ['PB-04','pb2','Mini','짙은 이끼색 사이에 붉은빛이 번지고 입구에 모인 잔'],
-  ['CC-03','cc1','Mini','호박빛 띠 위에 분홍빛이 겹쳐 한쪽으로 길게 흐른 잔'],
-  ['CC-04','cc2','Mini','크림색 바탕을 가로지르는 두 줄의 가느다란 물결이 있는 잔']
- ]
+// Old bud-cup URLs return to the current collection. Preserve saved bag entries for removal.
+const archivedCups=['PB-01','PB-02','CC-01','CC-02','PB-03','PB-04','CC-03','CC-04']
 const glazed={}
 function addGlaze(id,form,number,price,intro,photo,life,size=''){
   const name=form+' '+String(number).padStart(2,'0')
@@ -118,9 +113,16 @@ function addGlaze(id,form,number,price,intro,photo,life,size=''){
     alt:name+' 정면',scene:name+' 안쪽',spec:name+' · '+(size?size+' · ':'')+'단품 1개',
     heading:'같은 모양, 다른 무늬',story:intro}
 }
-pieces.forEach(([id,file,size,text],index)=>{
-  const src=file+'-'+size.toLowerCase()
-  addGlaze(id,'봉오리 잔',index+1,size==='Basic'?31000:23000,text,src+'.webp',src+'-inside.webp',size)
+const finishes=[
+  ['우윳빛 굽 위로 산딸기빛 유약이 짧게 흘렀어요.','꽃잎처럼 굽은 입구를 따라 코발트색이 길게 내려와요.'],
+  ['이끼색 아래로 옅은 청자빛이 비쳐요.','노란 꿀빛이 골 사이에 모여 짙은 호박색이 됐어요.'],
+  ['짙은 남색과 흐린 하늘색이 굽에서 한 번 더 만나요.','분홍빛이 세로로 번지고 안쪽은 연보라색으로 물들었어요.'],
+  ['캐러멜빛이 넓은 잔 아래에 맺혀요.','올리브빛 유약이 크림색 몸통 위로 길고 짧은 선을 만들어요.']
+]
+finishes.forEach(([a,b],i)=>{
+  const n=i+1
+  addGlaze('coupe'+n,'높은 굽잔',n,38000,a,'coupe'+n+'.webp','coupe'+n+'-life.webp')
+  addGlaze('flute'+n,'꽃결 컵',n,33000,b,'flute'+n+'.webp','flute'+n+'-life.webp')
 })
 const mugs=[
  ['berry','cherry','녹빛 유약 아래로 붉은색이 번지고 안쪽에는 주홍빛이 돌아요.','크림색 바탕 위에 체리빛 띠가 번지고 안쪽은 짙은 갈색이에요.'],
@@ -144,7 +146,27 @@ for(const [color,label] of [['white','밀크 화이트'],['red','체리 레드']
       care:'부드러운 수세미로 하나씩 씻어 주세요. 포갠 채로 옮기지 말고 한 잔씩 들어 주세요.'}
   }
 }
+const additions={
+  beak:{name:'꼬리 소스병',title:'Little Beak',kind:'다기',price:27000,
+    spec:'소스병 1개 · 가로 10 × 높이 6 cm · 목표 용량 65 mL',intro:'한쪽은 쏙 나온 부리로, 반대쪽은 손가락에 걸리는 짧은 꼬리로 빚었어요.',
+    heading:'한 줄기씩',story:'간장이나 드레싱을 작은 종지에 덜어 보세요. 둥근 몸통을 감싸 쥐고 꼬리에 손끝을 가볍게 걸어요.',scene:'작은 소스병에서 간장을 따르는 모습'},
+  peanut:{name:'땅콩 간식 접시',title:'Peanut Tray',kind:'접시',price:29000,
+    spec:'접시 1개 · 가로 19 × 세로 10 × 높이 3 cm',intro:'땅콩 껍질을 벌린 듯한 두 자리에 오늘의 간식을 나눠 담아요.',
+    heading:'먹기 전과 먹고 난 뒤',story:'왼쪽에는 피스타치오를, 오른쪽에는 깐 껍질을 모아요. 가운데가 이어져 있어 마른 간식에 잘 맞아요.',scene:'피스타치오와 껍질을 나눠 놓은 접시'},
+  arch:{name:'해 질 녘 북엔드',title:'Sunset Arch',kind:'오브제',price:49000,
+    spec:'북엔드 1개 · 가로 12 × 깊이 7 × 높이 14 cm',intro:'남색 아치 안에 작은 노란 공을 두었어요. 책장 한 칸에 해가 지는 풍경이에요.',
+    heading:'책과 책 사이',story:'가장 아끼는 책 옆에 놓아 보세요. 가까이서 보면 둥근 지붕 밑으로 작은 해가 보여요.',scene:'책 옆에 세운 남색 아치',
+    care:'평평한 선반에서 장식용으로 사용해 주세요. 지지력은 검증 전이라 무거운 책을 기대지 마세요.'}
+}
 const holiday={
+  cane:{name:'지팡이 젓가락 받침',title:'Candy Pair',kind:'오브제',price:22000,
+    spec:'젓가락 받침 2개 한 세트 · 개당 길이 6 cm',intro:'빨간 줄무늬 사탕을 닮은 작은 받침 두 개예요.',
+    heading:'서로 마주 보는 두 자리',story:'둥글게 굽은 끝을 서로 마주 보게 놓아 보세요. 곧은 부분에 젓가락을 걸치면 겨울 식탁이 완성돼요.',scene:'줄무늬 받침 위에 놓인 나무 젓가락'},
+  cottage:{name:'빨간 지붕 불빛집',title:'Little Window',kind:'오브제',price:44000,
+    spec:'도자기 집 1개 · 가로 9 × 높이 12 cm · LED 조명 별도',intro:'빨간 지붕 아래 네 칸 창문을 냈어요. 작은 LED 조명을 안에 두면 주황빛이 새어 나와요.',
+    heading:'집에 불이 켜지는 시간',story:'겨울 저녁, 창가에 올려 두고 유리에 비치는 불빛을 함께 즐겨 보세요.',scene:'따뜻한 LED 불빛이 켜진 도자기 집',
+    care:'배터리식 LED 티라이트 전용이에요. 불을 붙이는 초나 향은 넣지 마세요. 청소 전에는 조명을 빼 주세요.'},
+
  ribbon:{name:'리본 머그',title:'Gift Bow',kind:'머그',price:38000,spec:'머그 1개 · 지름 8 × 높이 9 cm · 목표 용량 280 mL',
  intro:'선물 상자에 묶던 빨간 리본을 머그 손잡이로 만들었어요.',heading:'풀리지 않는 매듭',story:'손가락은 커다란 고리에 걸고, 작은 매듭 옆에는 엄지를 올려 보세요.',scene:'코코아를 담은 리본 머그'},
  fir:{name:'트리 단지',title:'Little Fir',kind:'다기',price:41000,spec:'단지와 뚜껑 각 1개 · 지름 10 × 높이 14 cm',
@@ -153,6 +175,8 @@ const holiday={
  intro:'별 끝을 둥글게 다듬고 다섯 모서리를 빨간 선으로 이었어요.',heading:'쿠키 한 개 자리',story:'작은 쿠키나 초콜릿을 올려 보세요. 접시 가장자리를 낮게 세워 부스러기가 안에 남아요.',scene:'생강 쿠키를 올린 별 접시'}
 }
 const vases={
+ orbit:{name:'궤도 화병',title:'Orbit',spec:'화병 1개 · 가로 13 × 높이 16 cm',price:46000,intro:'동그랗게 비워 둔 화병 한쪽에 파란 구슬을 붙였어요.',heading:'파란 점 하나',story:'긴 줄기 한 송이를 구슬 반대쪽으로 살짝 기울여 보세요. 가운데 빈 원으로 뒤쪽 풍경이 보여요.',scene:'노란 꽃을 꽂은 고리 모양 화병'},
+
  crescent:{name:'초승 화병',title:'Crescent',spec:'화병 1개 · 폭 16 × 높이 15 cm',price:44000,intro:'달의 양 끝 중 높은 쪽에만 작은 입구를 냈어요.',heading:'달 위에 가지 하나',story:'줄기가 한쪽으로 뻗은 가지를 꽂으면 달 안쪽의 빈 공간이 더 또렷해져요.',scene:'노란 미모사를 꽂은 초승 화병'},
  swell:{name:'세 겹 화병',title:'Ripple',spec:'화병 1개 · 지름 10 × 높이 14 cm',price:42000,intro:'물 위에 퍼지는 둥근 파문을 세 겹으로 올렸어요.',heading:'세 겹이 한 몸',story:'나뉜 것처럼 보이지만 안은 하나로 이어져요. 데이지 줄기를 서로 다른 길이로 잘라 꽂아 보세요.',scene:'흰 데이지를 꽂은 세 겹 화병'},
  fold:{name:'접힌 잎 화병',title:'Leaf Fold',spec:'화병 1개 · 폭 11 × 높이 19 cm',price:48000,intro:'잎 한 장이 서로 포개진 모양으로 입구를 빚었어요.',heading:'줄기가 기대는 골',story:'긴 줄기는 높은 가장자리에, 짧은 줄기는 낮은 곡선에 기대어 보세요.',scene:'주황 꽃을 꽂은 접힌 잎 화병'}
@@ -333,6 +357,17 @@ const experiments={
   }
 }
 const signatureLine={
+  pedestal:{name:'동글 굽접시',title:'Petit Stand',kind:'접시',price:45000,
+    spec:'굽접시 1개 · 지름 16 × 높이 9 cm',intro:'동그란 공 위에 접시를 얹었어요. 작은 케이크 하나에도 자리를 내어 주고 싶어서요.',
+    heading:'한 조각만큼 높게',story:'케이크를 잘라 한 조각씩 올려 보세요. 옆에 둔 커피잔과 높이가 달라 작은 식탁에서도 디저트가 잘 보여요.',scene:'딸기 케이크를 올린 굽접시'},
+  pot:{name:'동그라미 찻주전자',title:'Round Pot',kind:'다기',price:68000,
+    spec:'주전자와 뚜껑 각 1개 · 높이 12 cm · 목표 용량 420 mL',intro:'둥근 몸통 한쪽에 손가락이 들어갈 작은 원을 붙였어요. 뚜껑 꼭지도 같은 모양이에요.',
+    heading:'한 잔씩 나란히',story:'둘이서 차를 나눠 마실 때를 생각한 크기예요. 뚜껑을 내려놓으면 주둥이와 손잡이가 한 줄에 놓여요.',scene:'작은 찻잔과 둥근 주전자',
+    care:'직화에 올리지 마세요. 뚜껑을 분리하고 주둥이 안쪽을 가는 솔로 씻어 주세요.'},
+  cloud:{name:'구름 타원 접시',title:'Cloud Plate',kind:'접시',price:33000,
+    spec:'접시 1개 · 가로 22 × 세로 14 × 높이 2.5 cm',intro:'길쭉한 접시 가장자리에 크고 작은 곡선을 이었어요. 가운데는 넓고 평평하게 남겼어요.',
+    heading:'구름 한 조각',story:'마들렌을 가장자리 곡선에 맞춰 나란히 놓아 보세요. 여름에는 얇게 썬 복숭아를 담아도 좋아요.',scene:'마들렌을 올린 구름 접시'},
+
   bird:{
     name:'새잠 버터 접시',title:'Bird & Butter',kind:'접시',price:48000,
     spec:'타원 받침 1점과 뚜껑 1점 · 가로 16 × 세로 11 × 높이 9 cm',
@@ -430,16 +465,16 @@ function tonePicker(id,preview,thumbs,views) {
   choose(Math.max(0,names.indexOf(new URLSearchParams(location.search).get('tone'))))
   return step=>choose(active+step,step)
 }
-Object.assign(works,drops,experiments,standard,signatureLine,glazed,pairs,holiday,vases)
+Object.assign(works,additions,drops,experiments,standard,signatureLine,glazed,pairs,holiday,vases)
 const lineLabels={bogri:'Bogri',standard:'Standard',glaze:'Glaze',lab:'Lab',season:'Season'}
 const lines={
   bogri:Object.keys(signatureLine),
   standard:Object.keys(standard),
   glaze:Object.keys(glazed),
-  lab:[...Object.keys(pairs),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
-  season:['snow','incense',...Object.keys(holiday)]
+  lab:[...Object.keys(additions),...Object.keys(pairs),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  season:[...Object.keys(holiday),'snow','incense']
 }
-const latestLab=[...Object.keys(vases),...Object.keys(pairs),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon']
+const latestLab=[...Object.keys(additions),...Object.keys(vases),...Object.keys(pairs),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon']
 const lineOf=id=>Object.keys(lines).find(line=>lines[line].includes(id))
 const lineName=id=>lineLabels[lineOf(id)]
 
@@ -475,6 +510,12 @@ try {
     // Each former pairing contained one Mini above one Basic.
     for (const [key,n] of Object.entries(saved)) {
       if (!Number.isInteger(n) || n<1 || n>99) continue
+      if (archivedCups.includes(key)){
+        const size=key.endsWith('1')||key.endsWith('2')?'basic':'mini'
+        options[key]={name:'이전 잔 · 판매 종료',label:'장바구니에서 삭제해 주세요',price:0,photo:key.slice(0,2).toLowerCase()+(Number(key.at(-1))%2||2)+'-'+size+'.webp',retired:true}
+        cart[key]=1
+        continue
+      }
       const oldSet=key.match(/^(red|white)-(Basic|Mini) × 2$/)
       if(oldSet){
         const target=oldSet[1]+(oldSet[2]==='Mini'?'mini':'')
@@ -490,8 +531,8 @@ try {
       if (glaze) {
         options[key] = {
           name:'이전 시유 · 작품 선택 필요',
-          label:'봉오리 잔 · '+glaze[2],
-          price:glazed[glaze[2]==='Basic'?'PB-01':'PB-03'].price,
+          label:'판매 종료',
+          price:0,
           photo:glaze[1]+'.webp', retired:true
         }
         cart[key] = n
@@ -558,7 +599,7 @@ function card(id) {
   }
   const item = works[id]
   const tones=colorsFor(id)
-  const firstTone=({rice:'navy',tumbler:'celadon',square:'celadon',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
+  const firstTone=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'celadon',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const initial=tones && options[variantKey(id,firstTone)]
   if (tones) return `<div class="card color-card" data-id="${id}">
     <div class="photos">
@@ -709,8 +750,8 @@ function home() {
   main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
     <div class="slides">
       ${Object.keys(lines).map((line,i)=>{
-        const file=line==='glaze'?'pink':line==='lab'?'blue':'cover-'+line
-        const alt={bogri:'둥근 머그와 버터색 볼, 세이지 접시',standard:'귤을 담은 잉크 네이비 밥공기와 청자빛 긴 접시, 오프화이트 머그',glaze:'산딸기와 봉오리 잔',lab:'체리 레드와 밀크 화이트 포개잔',season:'눈사람 잔과 빨간 모자 향꽂이'}
+        const file=line==='lab'?'blue':'cover-'+line
+        const alt={bogri:'둥근 머그와 버터색 볼, 세이지 접시',standard:'귤을 담은 잉크 네이비 밥공기와 청자빛 긴 접시, 오프화이트 머그',glaze:'체리와 튤립 머그, 낮은 머그',lab:'체리 레드와 밀크 화이트 포개잔',season:'눈사람 잔과 빨간 모자 향꽂이'}
         return `<picture><source media="(max-width:700px)" srcset="${file}-m.webp">
           <img data-collection="${line}" class="${i?'':'active'}" src="${file}.webp" alt="${alt[line]}" aria-hidden="${!!i}"></picture>`
       }).join('')}
@@ -756,9 +797,8 @@ function home() {
   const sort=section.querySelector('select')
   let line,kind
   function render() {
-    const ids=sort.value!=='new'?lines[line]:line==='lab'?latestLab:
-      line==='glaze'?[...lines.glaze].reverse():line==='season'?[...Object.keys(holiday),'snow','incense']:lines[line]
-    nav.classList.toggle('many',line==='lab')
+    const ids=sort.value==='new'&&line==='lab'?latestLab:lines[line]
+    nav.classList.toggle('many',line==='lab'||line==='bogri')
     nav.setAttribute('aria-label',line==='glaze'?'제품 이름':'품목')
     const types=['전체',...new Set(ids.map(id=>works[id].kind))]
     if (!types.includes(kind)) kind='전체'
@@ -898,12 +938,12 @@ function sizeGuide(id,edition){
   const item=works[id]
   const sizes=id==='snow'?[[8,8,180],[6,6,80]]:item.size?[[8,7.5,180],[6,5.5,80]]:null
   if(!sizes) return ''
-  const photo=item.pair?item.color:id==='snow'?'snow-life':id.startsWith('PB')?'glaze':'cookie'
+  const photo=item.pair?item.color:'snow-life'
   const order=id==='snow'?'왼쪽 Mini · 오른쪽 Basic':'왼쪽 Basic · 오른쪽 Mini'
   const names=['Basic','Mini']
   const [diameter,height,capacity]=sizes[names.indexOf(edition)]
   const other=edition==='Mini'?'Basic':'Mini'
-  const url=item.pair?'?product='+item.color+(other==='Mini'?'mini':''):id==='snow'?cupUrl(id,other):'?product='+id.slice(0,-1)+(Number(id.at(-1))+(other==='Mini'?2:-2))
+  const url=item.pair?'?product='+item.color+(other==='Mini'?'mini':''):cupUrl(id,other)
   return `<div class="dimensions">잔 1개 기준 · 제작 목표<br><b>지름 ${diameter} cm　높이 ${height} cm　${capacity} mL</b></div>
     <details class="compare"><summary>Basic · Mini 크기 비교</summary>
     <img src="${photo}.webp" alt="${order}"><p>${order} · 비교용 사진</p>
@@ -922,12 +962,21 @@ function detail(id,angle=0,direction=0) {
     '불이 붙은 향은 자리를 비우지 말고 환기해 주세요. 가연물과 어린이, 반려동물에게서 떨어진 평평한 곳에서 사용하고 재가 완전히 식은 뒤 치워 주세요.' :
     '부드러운 수세미로 하나씩 씻고 급격한 온도 변화를 피해주세요.' +
     (item.kind==='컵' && item.sizes ? ' 포갤 때는 물기를 닦고 평평한 곳에서 같은 크기끼리 맞대세요. 옮길 때는 한 점씩 들어주세요.' : ''))
-  const decorative=item.kind==='화병'||['twins','incense','post','moon'].includes(id)
+  const decorative=item.kind==='화병'||['arch','cottage','twins','incense','post','moon'].includes(id)
   const material=standard[id]?'도자기 · 얇은 은빛 테두리와 눌러 찍은 로고. 테두리의 금속 성분은 아직 확정되지 않았어요.':
     signatureLine[id]?'도자기 · 잔점이 비치는 유약과 흙빛 굽. 보그리 도장을 눌러 찍은 자리는 유약이 살짝 더 진해 보여요.':
     item.unique?'도자기 · 두 색의 유약이 겹쳐 흐르는 시유 방식이에요. 겉과 안의 색이 달라서 두 방향을 모두 볼 수 있어요.':'도자기 · 손으로 다듬은 가장자리와 유약이 고인 부분은 빛에 따라 색과 광택이 달라 보여요.'
   const usage=item.pair?'수량 1은 잔 2개, 수량 2는 잔 4개예요. 두 잔의 입구를 맞대어 포갤 수 있어요.':
     item.unique?'선택한 사진의 번호로 한 개씩만 담을 수 있어요. 정면과 안쪽 사진은 같은 잔이에요.':{
+    pedestal:'지름은 바깥 테두리까지 잰 값이에요. 무게가 한쪽에 쏠리지 않게 음식을 가운데 놓아 주세요.',
+    pot:'높이는 뚜껑을 포함해요. 물을 따를 때는 뚜껑을 잡고 천천히 기울여 주세요.',
+    cloud:'가장 넓은 두 곳을 기준으로 잡은 길이예요. 가장자리 굴곡만큼 안쪽은 작아요.',
+    beak:'입구가 열려 있는 소스병이에요. 한 끼 분량을 덜어 쓰고 남은 소스는 따로 보관해 주세요.',
+    peanut:'양쪽 공간이 낮게 이어져 액체는 섞일 수 있어요.',
+    arch:'노란 구와 파란 아치가 한 몸이에요. 한 쌍으로 놓으려면 두 개가 필요해요.',
+    orbit:'파란 구슬은 화병에 붙어 있어요. 옮길 때는 화병 아래를 받쳐 주세요.',
+    cane:'두 사람의 식탁에 하나씩 놓는 구성이에요. 젓가락은 포함되지 않아요.',
+    cottage:'높이는 굴뚝 끝까지의 치수예요. 조명은 포함되지 않아요.',
     leaf:'숟가락 한 개를 받치는 크기예요. 길이는 잎의 양 끝을 잰 값이고, 높이는 말려 올라간 끝까지예요.',
     bogripitcher:'300 mL 머그의 절반보다 조금 더 담기는 크기로 잡았어요. 우유를 따를 땐 물코 아래까지 여유를 남겨 주세요.',
     puffplate:'가장 바깥쪽 지름이 23 cm예요. 둥근 테두리가 넓어 음식을 놓는 평평한 부분은 그보다 작아요.',
@@ -971,7 +1020,8 @@ function detail(id,angle=0,direction=0) {
     puffmug:'지름 9 × 높이 8 cm',puffcup:'지름 8 × 높이 12 cm',bogripitcher:'지름 7 × 높이 8 cm',
     bogrisoup:'지름 13 × 높이 7 cm',matcha:'볼 지름 12 × 높이 8 cm',incense:'폭 7 × 높이 11 cm',post:'폭 5 × 높이 6 cm',moon:'지름 11 × 높이 6 cm'
   }
-  const measures=item.size||id==='snow'?'':planned[id]||(item.unique?planned[item.kind==='튤립 머그'?'berry':'cherry']:'')
+  const glazeSizes={'높은 굽잔':'지름 11 × 높이 10 cm · 160 mL','꽃결 컵':'지름 7 × 높이 12 cm · 290 mL','튤립 머그':planned.berry,'낮은 머그':planned.cherry}
+  const measures=glazeSizes[item.kind]||planned[id]
   const views = [
     {src:item.photo, alt:item.alt || item.name+' 옆면'},
     {src:item.life, alt:item.scene || item.name+' 안쪽'}
@@ -1072,13 +1122,13 @@ let product=route.searchParams.get('product')
 if(product==='glaze'||(['red','white'].includes(product)&&route.searchParams.has('size'))){
   const mini=route.searchParams.get('size')==='Mini'
   const piece=route.searchParams.get('piece')
-  product=product==='glaze'?(Object.hasOwn(glazed,piece)?piece:mini?'PB-03':'PB-01'):product+(mini?'mini':'')
+  product=product==='glaze'?(Object.hasOwn(glazed,piece)?piece:'palette'):product+(mini?'mini':'')
   route.searchParams.delete('piece')
   route.searchParams.delete('size')
   route.searchParams.set('product',product)
   history.replaceState(null,'',route)
 }
-if (product==='palette') location.replace('./#glaze')
+if (product==='palette'||archivedCups.includes(product)) location.replace('./#glaze')
 else if (Object.hasOwn(works,product)) detail(product)
 else if (route.searchParams.has('about')) about()
 else home()
