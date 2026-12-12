@@ -831,3 +831,19 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 :is([data-shade=brown],[data-tone=brown]) {--glaze:#6c3117}
 .tones:has([data-tone=green]) {display:grid;grid-template-columns:1fr 1fr}
 .chips:has([data-shade=green]) button {width:clamp(26px,7vw,34px)}
+.chips button[hidden]{display:none}
+.chips:has([data-shade=ink]){position:absolute;bottom:7px;right:7px;background:#fffefaed;padding:0 3px;margin:0}
+.chips:has([data-shade=ink]) button{flex:none}
+.chips .more-tones{display:grid;place-items:center;min-width:29px;padding:0 4px;font-size:13px;font-weight:600}
+.chips .sold i{opacity:.4;background-image:linear-gradient(45deg,transparent 45%,black 45% 55%,transparent 55%)}
+.piece-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px;font-weight:600}
+.piece-head small{font-weight:400}
+.piece-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px;max-height:340px;overflow:auto;padding:2px}
+.piece-grid button{position:relative;border:1px solid var(--rule);border-radius:10px;overflow:hidden;padding:0 0 7px;font-size:clamp(11px,3.1vw,13px)}
+.piece-grid img{width:100%;aspect-ratio:1.48;object-fit:cover;margin-bottom:7px}
+.piece-grid [aria-pressed=true]{border-color:var(--ink);outline:1px solid var(--ink);font-weight:700}
+.piece-grid .sold img{opacity:.5}
+.piece-grid b{position:absolute;top:6px;left:6px;background:var(--ink);color:white;padding:3px 6px;border-radius:6px;font-size:11px}
+.purchase button:disabled{opacity:.5;cursor:default}
+#restore{margin:16px 0;text-decoration:underline}
+@media(max-width:380px){.chips button,.chips:has([data-shade=green]) button{width:24px}.chips .more-tones{font-size:12px;min-width:24px}}
