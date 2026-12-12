@@ -42,20 +42,30 @@ function payment(total) {
   show('결제 수단 선택',`상품 합계 ${money(total)}<p>체험용 화면으로 실제 청구되지 않습니다.</p>` + provider('naver','네이버페이') + provider('kakao','카카오페이') + '<button class="action" onclick="basket()">장바구니로 돌아가기</button>')
 }
 
-const plainSizes = {Basic:26000, Mini:18000, 'Basic + Mini':44000}
-const finishes = {
-  glaze: {name:'피스타치오 베리', story:'피스타치오빛 위에 붉은 열매처럼 번진 유약이 잔 안쪽까지 이어져요.'},
-  cookie: {name:'체리 쿠키', story:'크림색 바탕에 박힌 작은 점 위로 체리빛과 캐러멜빛 띠가 흘러요.'}
-}
+const plainSizes = {Basic:26000, Mini:18000, 'Basic × 2':52000, 'Mini × 2':36000}
+const pieces = [
+  ['PB-01','pb1','Basic','녹빛이 넓게 흐르고 양옆으로 붉은 열매빛이 맺힌 잔'],
+  ['PB-02','pb2','Basic','크림빛 바탕 위로 가는 초록 물길이 나고 굽 가까이 붉은빛이 고인 잔'],
+  ['CC-01','cc1','Basic','잔 한가운데를 가늘게 감싸는 체리빛 선이 살짝 내려앉은 잔'],
+  ['CC-02','cc2','Basic','진한 라즈베리빛 띠에서 굵은 한 방울이 떨어지는 잔'],
+  ['PB-03','pb1','Mini','자줏빛 위로 하얀 유약이 고드름처럼 흘러내린 잔'],
+  ['PB-04','pb2','Mini','짙은 이끼색 사이에 붉은빛이 번지고 입구에 모인 잔'],
+  ['CC-03','cc1','Mini','호박빛 띠 위에 분홍빛이 겹쳐 한쪽으로 길게 흐른 잔'],
+  ['CC-04','cc2','Mini','크림색 바탕을 가로지르는 두 줄의 가느다란 물결이 있는 잔']
+].map(([number,photoId,size,description]) => {
+  const finish = number.startsWith('PB') ? '피스타치오 베리' : '체리 쿠키'
+  const file = photoId + '-' + size.toLowerCase()
+  return {number,size,finish,description,photo:file+'.webp',life:file+'-inside.webp'}
+})
 function plainCup(name,title,color) {
   return {
     name, title, kind:'컵', sizes:plainSizes,
-    intro:`${color} 유약으로 감싼 둥근 잔. 넉넉한 Basic과 손안에 쏙 들어오는 Mini를 한 점씩 고르거나, 같은 색 두 잔을 함께 담으세요.`,
+    intro:`${color} 유약으로 감싼 둥근 잔. 넉넉한 Basic과 손안에 쏙 들어오는 Mini를 한 점씩 고르거나, 같은 색과 크기 두 점을 한 쌍으로 담으세요.`,
     heading:'같은 빛깔, 두 가지 크기',
-    story:'큰 잔 옆에 작은 잔을 두면 높이가 다른 두 개의 동그라미가 돼요. 다 쓰고 나서는 Mini를 뒤집어 Basic 위에 살포시 얹어 보세요.',
-    mark:'바닥의 작은 서명을 비교할 수 있도록 빨빨과 하하를 함께 놓았어요. 세트는 한 가지 색으로 구성됩니다.',
+    story:'큰 잔 옆에 작은 잔을 두면 높이가 다른 두 개의 동그라미가 돼요. 다 쓰고 나서는 Basic은 Basic끼리, Mini는 Mini끼리 입구를 맞대어 포개세요.',
+    mark:'바닥의 작은 서명을 비교할 수 있도록 빨빨과 하하를 함께 놓았어요. 세트는 같은 색, 같은 크기 두 점으로 구성됩니다.',
     base:'palette-base.webp',
-    alt:`${name} 왼쪽 Basic과 오른쪽 Mini`, scene:`${name} Basic 위에 Mini를 얹은 모습`
+    alt:`${name} 왼쪽 Basic과 오른쪽 Mini`, scene:`${name} 같은 크기 두 점을 포갠 모습`
   }
 }
 const works = {
@@ -63,18 +73,19 @@ const works = {
   white: plainCup('하하','Soft White','따뜻한 흰색'),
   snow: {
     name:'눈사람', title:'Snow Buddies', kind:'컵', sizes:{Basic:28000, Mini:20000},
-    intro:'Basic에도 Mini에도 앞면에는 눈과 당근 코, 뒷면에는 단추가 있어요. 두 크기를 나란히 놓거나 포갠 모습은 연출 예시예요.',
+    intro:'Basic에도 Mini에도 앞면에는 눈과 당근 코, 뒷면에는 단추가 있어요. 같은 크기 두 점을 따로 구매하면 한 쌍으로 포갤 수 있어요.',
     heading:'얼굴 하나, 단추 세 개',
-    story:'작은 Mini를 뒤집어 큰 Basic 위에 얹고 아래 잔만 반 바퀴 돌려 보세요. 단추가 쪼르르 나타나요. 두 잔을 함께 돌리면 이번엔 아래에서 얼굴이 빼꼼.',
-    mark:'Mini를 뒤집어 눈사람을 완성하면 머리 꼭대기에 숨겨 둔 이름이 보여요.',
-    alt:'눈사람 모양으로 맞댄 Basic과 Mini', scene:'왼쪽 Mini와 오른쪽 Basic을 나란히 놓은 모습'
+    story:'Basic 두 점이나 Mini 두 점의 입구를 맞대고 아래 잔만 반 바퀴 돌려 보세요. 단추가 쪼르르 나타나요. 두 잔을 함께 돌리면 이번엔 아래에서 얼굴이 빼꼼.',
+    mark:'위쪽 잔을 뒤집어 눈사람을 완성하면 머리 꼭대기에 숨겨 둔 이름이 보여요.',
+    alt:'눈사람 모양으로 맞댄 같은 크기의 두 잔', scene:'왼쪽 Mini와 오른쪽 Basic을 나란히 놓은 모습'
   },
   glaze: {
-    name:'시유', title:'Glaze', kind:'컵', sizes:{Basic:31000, Mini:23000}, finishes,
-    intro:'유약이 흐른 자리에 저마다 다른 무늬가 피어요. 먼저 유약을 고르고, 원하는 크기를 한 점씩 담아 주세요.',
-    heading:'한 점씩 다르게 흐르는 색',
-    story:'같은 유약이라도 번지는 폭과 흐르는 방향이 달라요. 사진에는 두 크기를 비교할 수 있게 함께 놓았어요.',
-    alt:'시유 왼쪽 Basic과 오른쪽 Mini', scene:'Basic 위에 Mini를 얹은 시유 잔'
+    name:'시유', title:'One of a Kind', kind:'컵', sizes:{Basic:31000, Mini:23000},
+    photo:pieces[0].photo, life:pieces[0].life,
+    intro:'같은 형태로 빚어도 가마 안에서 유약이 흐르는 길은 매번 달라요. 같은 무늬가 두 번 나오지 않는, 단 하나의 잔입니다. 사진을 보고 마음에 드는 한 점을 골라 주세요.',
+    heading:'나만의 무늬를 찾는 법',
+    story:'유약이 맺힌 자리부터 잔 안쪽의 빛깔까지 살펴보세요. 작품 번호 하나는 잔 한 점을 가리킵니다.',
+    alt:'피스타치오 베리 시유 잔', scene:'시유 잔 안쪽의 유약'
   },
   incense: {
     mark: '목도리 아래로 시선을 내려 보세요. 향을 피우기 전, 눈사람을 살짝 눕히면 바닥에 작은 서명이 보여요.',
@@ -127,9 +138,6 @@ const works = {
   }
 }
 const options = {}
-function optionKey(id,finish,size) {
-  return [id,finish,size].filter(Boolean).join('-')
-}
 for (const [id, work] of Object.entries(works)) {
   work.photo ??= id + '.webp'
   work.life ??= id + '-life.webp'
@@ -137,37 +145,48 @@ for (const [id, work] of Object.entries(works)) {
     options[id] = {...work, label:''}
     continue
   }
-  for (const finish of Object.keys(work.finishes || {'':null})) {
-    for (const [size,price] of Object.entries(work.sizes)) {
-      const label = [work.finishes?.[finish].name, size, size==='Basic + Mini'?'세트 2점':'단품 1점'].filter(Boolean).join(' · ')
-      options[optionKey(id,finish,size)] = {name:work.name, price, label, photo:finish ? finish+'.webp' : work.photo}
+  if (id==='glaze') {
+    for (const piece of pieces) {
+      options[piece.number] = {
+        name:'시유', label:piece.number+' · '+piece.finish+' · '+piece.size,
+        price:work.sizes[piece.size], photo:piece.photo, unique:true
+      }
     }
+    continue
+  }
+  for (const [size,price] of Object.entries(work.sizes)) {
+    const label = size + (size.includes('×') ? ' · 세트 2점' : ' · 단품 1점')
+    options[id+'-'+size] = {name:work.name, price, label, photo:work.photo}
   }
 }
 
 const cart = Object.fromEntries(Object.keys(options).map(key => [key,0]))
-const storageKey = 'bogri.bag.v3'
+const storageKey = 'bogri.bag.v4'
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem('bogri.bag.v2') || 'null')
+  const saved = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem('bogri.bag.v3') || localStorage.getItem('bogri.bag.v2') || 'null')
   if (saved) {
     for (const key in cart) {
-      if (Number.isInteger(saved[key]) && saved[key] >= 0 && saved[key] <= 99) cart[key] = saved[key]
+      if (Number.isInteger(saved[key]) && saved[key] >= 0 && saved[key] <= 99) cart[key] = options[key].unique ? Math.min(1,saved[key]) : saved[key]
     }
     // Each former pairing contained one Mini above one Basic.
     for (const [key,n] of Object.entries(saved)) {
       if (!Number.isInteger(n) || n<1 || n>99) continue
       const pair = key.match(/^palette-(red|white|brown)-(red|white|brown)$/)
-      if (key!=='snow' && !pair) continue
-      const [,top,bottom] = pair || [null,'snow','snow']
-      if (top===bottom && top!=='snow' && top!=='brown') {
-        cart[optionKey(top,'','Basic + Mini')] = n
-      } else if (top!=='brown' && bottom!=='brown') {
-        cart[top+'-Mini'] = n
-        cart[bottom+'-Basic'] = n
-      } else {
-        const label = {red:'빨강',white:'흰색',brown:'갈색'}
+      const mixed = key.match(/^(red|white)-Basic \+ Mini$/)
+      const glaze = key.match(/^glaze-(glaze|cookie)-(Basic|Mini)$/)
+      if (glaze || pair?.includes('brown')) {
+        options[key] = {
+          name:glaze?'이전 시유 · 작품 선택 필요':'이전 색상 조합',
+          label:glaze ? (glaze[1]==='glaze'?'피스타치오 베리':'체리 쿠키')+' · '+glaze[2] : '갈색 포함',
+          price:glaze ? works.glaze.sizes[glaze[2]] : 44000,
+          photo:glaze ? glaze[1]+'.webp' : 'palette.webp', retired:true
+        }
         cart[key] = n
-        options[key] = {name:'이전 색상 조합',label:`Mini ${label[top]} · Basic ${label[bottom]}`,price:44000,photo:'palette.webp',retired:true}
+      } else if (pair || mixed || key==='snow') {
+        const top = pair?.[1] || mixed?.[1] || 'snow'
+        const bottom = pair?.[2] || top
+        cart[top+'-Mini'] = Math.min(99,cart[top+'-Mini']+n)
+        cart[bottom+'-Basic'] = Math.min(99,cart[bottom+'-Basic']+n)
       }
     }
   } else {
@@ -182,9 +201,10 @@ function countItems() {
   document.querySelector('#count').textContent = Object.values(cart).reduce((sum,n) => sum+n,0)
 }
 function change(key,delta) {
-  cart[key] = Math.max(0, Math.min(99,cart[key]+delta))
+  cart[key] = Math.max(0, Math.min(options[key].unique ? 1 : 99,cart[key]+delta))
   try {localStorage.setItem(storageKey,JSON.stringify(cart))} catch {}
   countItems()
+  updatePieceButton()
   basket()
 }
 function basket() {
@@ -193,13 +213,14 @@ function basket() {
   const total = keys.reduce((sum,key) => sum + options[key].price * cart[key],0)
   const rows = keys.map(key => {
     const item = options[key]
+    const label = item.unique ? `<a href="?product=glaze&piece=${key}">${item.label} ↗</a>` : item.label
     return `<div class="line"><img src="${item.photo}" alt=""><div>${item.name}<br>
-      <small>${item.label}</small><br>${money(item.price*cart[key])}</div>
+      <small>${label}</small><br>${money(item.price*cart[key])}</div>
       <button aria-label="수량 줄이기" onclick="change('${key}',-1)">−</button>${cart[key]}
-      <button aria-label="수량 늘리기" onclick="change('${key}',1)" ${cart[key]===99 || item.retired?'disabled':''}>+</button></div>`
+      <button aria-label="수량 늘리기" onclick="change('${key}',1)" ${item.unique || cart[key]===99 || item.retired?'disabled':''}>+</button></div>`
   }).join('')
   if (keys.some(key => options[key].retired)) {
-    return show('장바구니', rows+'<p>갈색이 포함된 이전 조합은 판매가 종료되었어요. 해당 조합을 빼고 진행해 주세요.</p>')
+    return show('장바구니', rows+'<p>이전 옵션을 빼고 진행해 주세요. 시유 잔은 작품 번호를 다시 골라 주세요.</p><p><a href="?product=glaze">시유 잔 고르기 ↗</a></p>')
   }
   show('장바구니',rows+`<p>상품 합계　${money(total)}</p><button class="action" onclick="payment(${total})">결제 수단 선택</button>`)
 }
@@ -213,22 +234,89 @@ function card(id) {
     <img class="alternate" src="${item.life}" alt=""></div>
     <div class="row"><h3>${item.title}</h3><span>${item.sizes ? money(Math.min(...Object.values(item.sizes)))+'부터' : money(item.price)}</span></div>${item.name}</a>`
 }
+function startSlides() {
+  const hero = main.querySelector('.hero')
+  const photos = hero.querySelectorAll('.slides img')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const toggle = hero.querySelector('.pause')
+  let paused = motion.matches
+  let index = 0
+  let timer
+  hero.querySelector('h1').style.setProperty('--logo', `url(${ink.canvas.toDataURL()})`)
+  function schedule() {
+    clearInterval(timer)
+    if (!paused && !document.hidden) timer = setInterval(()=>advance(1),7000)
+    toggle.textContent = paused ? '▷' : 'Ⅱ'
+    toggle.setAttribute('aria-label',paused ? '자동 재생 시작' : '자동 재생 멈추기')
+    hero.classList.toggle('paused',paused)
+  }
+  function advance(step) {
+    index = (index+step+photos.length)%photos.length
+    photos.forEach((photo,i)=>{
+      photo.classList.toggle('active',index===i)
+      photo.setAttribute('aria-hidden',index!==i)
+    })
+    hero.querySelector('.slidebar span').textContent = String(index+1).padStart(2,'0')
+  }
+  hero.querySelectorAll('[data-step]').forEach(button => {
+    button.onclick = () => {
+      advance(Number(button.dataset.step))
+      schedule()
+    }
+  })
+  toggle.onclick = () => {
+    paused = !paused
+    schedule()
+  }
+  let x
+  hero.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true})
+  hero.addEventListener('touchend',e=>{
+    const distance = x-e.changedTouches[0].clientX
+    if (Math.abs(distance)>65) {
+      advance(Math.sign(distance))
+      schedule()
+    }
+  })
+  motion.onchange = () => {
+    paused = motion.matches
+    schedule()
+  }
+  document.addEventListener('visibilitychange',schedule)
+  schedule()
+}
+
 function home() {
   document.body.classList.add('home')
-  main.innerHTML = `<section class="hero">
-    <img src="winter.webp" alt="겨울 햇살 아래 나란히 포갠 보그리 눈사람 잔과 빨간 잔">
-    <div><p>BOGRI　/　WINTER COLLECTION</p><h1>A little <i>winter</i></h1>
-    <a href="?product=snow">눈사람 잔 만나보기　 ↗</a></div>
+  main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
+    <div class="slides">
+      <picture><source media="(max-width:700px)" srcset="blue-m.webp">
+        <img class="active" src="blue.webp" alt="하늘색 바탕에 포개 놓은 빨빨과 하얀 잔, 체리"></picture>
+      <picture><source media="(max-width:700px)" srcset="pink-m.webp">
+        <img src="pink.webp" alt="분홍색 바탕의 시유 잔과 산딸기" aria-hidden="true"></picture>
+    </div>
+    <div class="hero-copy">
+      <div class="brand"><h1 aria-label="bogri"></h1></div>
+      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
+      <a href="#collection">Shop all　↓</a>
+    </div>
+    <div class="slidebar">
+      <button data-step="-1" aria-label="이전 사진">←</button>
+      <span>01</span><i></i>02
+      <button data-step="1" aria-label="다음 사진">→</button>
+      <button class="pause" aria-label="자동 재생 멈추기">Ⅱ</button>
+    </div>
+    <a class="feature" href="?product=glaze">내 시유 잔 찾기　↗</a>
   </section>
   <section id="collection">
     <div class="row"><h2>Shop</h2><nav aria-label="작품 종류">${['전체','컵','다기','오브제','머그'].map(kind => `<button>${kind}</button>`).join('')}</nav></div>
     <div class="grid"></div>
     <p class="note">AI 연출 이미지 · 가격은 예시입니다.</p>
   </section>`
+  startSlides()
   const filters = main.querySelectorAll('nav button')
   function filter(kind) {
     filters.forEach(button => button.setAttribute('aria-pressed',button.textContent===kind))
-    main.querySelector('.grid').innerHTML = Object.keys(works)
+    main.querySelector('.grid').innerHTML = ['glaze', ...Object.keys(works).filter(id=>id!=='glaze')]
       .filter(id => kind==='전체' || works[id].kind===kind).map(card).join('')
   }
   filters.forEach(button => button.onclick = () => filter(button.textContent))
@@ -238,20 +326,20 @@ function home() {
 function rotationDemo() {
   return `<div class="demo"><div class="model" role="img">
     <div class="cup top"><b class="face"></b></div><div class="cup bottom"><b class="dots"></b></div>
-  </div><div class="choices"><strong>두 잔을 포갠 모습 · 별도 구매</strong>
-    ${['Mini','Basic'].map(size => `<div><span>${size}</span><button class="turn">반 바퀴 돌리기 ↻</button></div>`).join('')}
+  </div><div class="choices"><strong>같은 크기 두 점 · 별도 구매</strong>
+    ${['위쪽','아래쪽'].map(size => `<div><span>${size}</span><button class="turn">반 바퀴 돌리기 ↻</button></div>`).join('')}
     <small aria-live="polite"></small></div></div>`
 }
 function bindRotation() {
   const model = main.querySelector('.model')
   const sides = [...model.querySelectorAll('b')]
   function describe() {
-    const label = sides.map((side,i) => (i?'Basic ':'Mini ')+(side.className==='face'?'얼굴':'단추')).join(' · ')
+    const label = sides.map((side,i) => (i?'아래 ':'위 ')+(side.className==='face'?'얼굴':'단추')).join(' · ')
     model.setAttribute('aria-label',label)
     main.querySelector('.choices small').textContent = label
   }
   main.querySelectorAll('.turn').forEach((button,i) => {
-    button.setAttribute('aria-label',(i?'Basic':'Mini')+' 반 바퀴 돌리기')
+    button.setAttribute('aria-label',(i?'아래쪽':'위쪽')+' 반 바퀴 돌리기')
     button.onclick = () => {
       sides[i].className = sides[i].className==='face' ? 'dots' : 'face'
       describe()
@@ -260,36 +348,78 @@ function bindRotation() {
   describe()
 }
 
-function configure(id, item, showFinish) {
+function configure(id,item) {
   const box = main.querySelector('#configure')
-  const group = (title,choices,name) => `<fieldset><legend>${title}</legend>
-    ${Object.entries(choices).map(([key,label],i) => `<label>
-      <input type="radio" name="${name}" value="${key}" ${i===0?'checked':''}>
-      <span>${label}</span></label>`).join('')}</fieldset>`
-  const sizes = Object.fromEntries(Object.keys(item.sizes).map(size => [size,
-    size==='Basic + Mini'?'Basic + Mini · 세트':size==='Basic'?'Basic · 큰 잔':'Mini · 작은 잔']))
-  if (item.finishes) {
-    const glazes = Object.fromEntries(Object.entries(item.finishes).map(([key,value])=>[key,value.name]))
-    box.innerHTML = group('유약',glazes,'finish')
-  }
-  box.insertAdjacentHTML('beforeend', group('크기와 구성',sizes,'size'))
+  const labels = {Basic:'Basic · 큰 잔', Mini:'Mini · 작은 잔'}
+  box.innerHTML = `<fieldset><legend>크기와 구성</legend>
+    ${Object.keys(item.sizes).map((size,i) => `<label>
+      <input type="radio" name="size" value="${size}" ${i===0?'checked':''}>
+      <span>${labels[size] || size+' · 세트'}</span></label>`).join('')}</fieldset>`
   function update() {
-    const finish = box.querySelector('[name=finish]:checked')?.value
     const size = box.querySelector('[name=size]:checked').value
-    const key = optionKey(id,finish,size)
+    const key = id+'-'+size
     const choice = options[key]
     main.querySelector('#price').textContent = money(choice.price)
-    main.querySelector('#spec').textContent = item.name+' · '+choice.label+
-      (size==='Basic + Mini'?' (Basic 1점, Mini 1점)':'')
+    main.querySelector('#spec').textContent = item.name+' · '+choice.label
     const add = main.querySelector('#add')
     add.textContent = choice.label+' 담기'
     add.onclick = () => change(key,1)
+    if (id==='snow') {
+      main.querySelector('.choices strong').textContent = size+' 두 점 · 별도 구매'
+      main.querySelector('.model').classList.toggle('mini',size==='Mini')
+    }
   }
-  box.onchange = event => {
-    if (event.target.name==='finish') showFinish(event.target.value)
-    update()
-  }
+  box.onchange = update
   update()
+}
+
+function updatePieceButton() {
+  const add = main.querySelector('#add[data-piece]')
+  if (!add) return
+  const key = add.dataset.piece
+  add.textContent = cart[key] ? key+' · 장바구니에서 보기' : key+' · 한 점 담기'
+  add.onclick = () => cart[key] ? basket() : change(key,1)
+}
+function selectPiece(views,thumbs) {
+  const box = main.querySelector('#configure')
+  box.innerHTML = `<fieldset class="pieces"><legend>작품 선택　·　번호별 한 점</legend>
+    ${pieces.map(piece=>`<label>
+      <input type="radio" name="piece" value="${piece.number}" aria-label="${options[piece.number].label}">
+      <span><img src="${piece.photo}" alt="">${piece.number}<small>${piece.size}</small></span>
+    </label>`).join('')}</fieldset>
+    <div class="selection" aria-live="polite"></div>`
+  function choose(piece) {
+    const key = piece.number
+    const choice = options[key]
+    const description = choice.label+' · 단품 1점'
+    box.querySelector('.selection').innerHTML = `<strong>${choice.label}</strong><br>${piece.description}`
+    main.querySelector('#price').textContent = money(choice.price)
+    main.querySelector('#spec').textContent = description
+    main.querySelector('#story').textContent = works.glaze.story+' 포갤 때는 유약 색이 달라도 Basic끼리, Mini끼리 맞대 주세요.'
+    views.forEach((view,i) => {
+      view.src = i===0 ? piece.photo : piece.life
+      view.alt = choice.label+(i===0?' 정면':' 안쪽')
+      const thumb = thumbs[i].querySelector('img')
+      thumb.src = view.src
+      thumb.alt = view.alt
+    })
+    thumbs[0].click()
+    const scene = main.querySelector('#scene')
+    scene.src = piece.life
+    scene.alt = views[1].alt
+    main.querySelector('#add').dataset.piece = key
+    updatePieceButton()
+    const url = new URL(location.href)
+    url.searchParams.set('piece',key)
+    history.replaceState(null,'',url)
+  }
+  const requested = new URLSearchParams(location.search).get('piece')
+  const selected = pieces.find(piece => piece.number===requested) || pieces[0]
+  box.querySelectorAll('input').forEach((input,i) => {
+    input.checked = input.value===selected.number
+    input.onchange = () => choose(pieces[i])
+  })
+  choose(selected)
 }
 
 function detail(id) {
@@ -298,7 +428,7 @@ function detail(id) {
   const care = item.care ?? (id==='incense' ?
     '불이 붙은 향은 자리를 비우지 말고 환기해 주세요. 가연물과 어린이, 반려동물에게서 떨어진 평평한 곳에서 사용하고 재가 완전히 식은 뒤 치워 주세요.' :
     '부드러운 수세미로 하나씩 씻고 급격한 온도 변화를 피해주세요.' +
-    (item.kind==='컵' ? ' 두 잔은 비우고 물기를 닦은 뒤 평평한 곳에서 입구끼리 맞대세요. 옮길 때는 한 점씩 들어주세요.' : ''))
+    (item.kind==='컵' ? ' 두 잔은 비우고 물기를 닦은 뒤 평평한 곳에서 같은 크기끼리만 포개세요. 옮길 때는 한 점씩 들어주세요.' : ''))
   const views = [
     {src:item.photo, alt:item.alt || item.name+' 옆면'},
     {src:item.life, alt:item.scene || item.name+' 안쪽'}
@@ -340,24 +470,9 @@ function detail(id) {
       thumbs.forEach(other=>other.setAttribute('aria-pressed',button===other))
     }
   })
-  function showFinish(key) {
-    const finish = item.finishes[key]
-    views.forEach((view,i) => {
-      view.src = key+(i===0?'.webp':'-life.webp')
-      view.alt = finish.name+' '+(i===0?item.alt:item.scene)
-      const thumb = thumbs[i].querySelector('img')
-      thumb.src = view.src
-      thumb.alt = view.alt
-    })
-    thumbs[0].click()
-    const scene = main.querySelector('#scene')
-    scene.src = views[1].src
-    scene.alt = views[1].alt
-    main.querySelector('#story').textContent = finish.story+' '+item.story
-  }
   if (id==='snow') bindRotation()
-  if (item.finishes) showFinish(id)
-  if (item.sizes) configure(id,item,showFinish)
+  if (id==='glaze') selectPiece(views,thumbs)
+  else if (item.sizes) configure(id,item)
   else document.querySelector('#add').onclick = () => change(id,1)
 }
 const product = new URLSearchParams(location.search).get('product')
