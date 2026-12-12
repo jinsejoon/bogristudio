@@ -16,7 +16,7 @@ body {margin:0;color:#302624;background:#fffdf7;font:14px/1.65 DM,Pretendard,"No
 button,a {color:inherit;text-decoration:none;font:inherit;cursor:pointer}
 button {border:0;padding:0;background:none}
 button:hover,a:hover {opacity:.83}
-button.action {display:block;width:100%;padding:15px;border-radius:40px;background:#c3253b;color:white;margin-top:12px}
+button.action {display:block;width:100%;padding:15px;border-radius:40px;background:var(--ink);color:white;margin-top:12px}
 button.naver {background:#03c75a;color:#102812}
 button.kakao {background:#fee500;color:#301f18}
 button.google {background:white;color:#38342c;border:1px solid #ddd}
@@ -130,9 +130,8 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 .hero-copy {position:absolute;top:50%;left:9%;transform:translateY(-50%);text-align:center}
 .hero h1 {
   width:clamp(220px,29vw,510px);aspect-ratio:800/384;margin:0 auto;
-  background:linear-gradient(110deg,#b20e31 10%,#f43138 25%,#d51646 38%,#ff6446 51%,#bb1440 65%,#ee3025 78%,#b20e31 90%);
-  background-size:260% 100%;animation:glow 9s ease-in-out infinite alternate;
-  -webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat
+  background:var(--ink);
+  -webkit-mask:url(bogri.svg) center/contain no-repeat;mask:url(bogri.svg) center/contain no-repeat
 }
 @keyframes glow {to{background-position:100% 50%}}
 .paused h1 {animation-play-state:paused}
@@ -173,9 +172,7 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 #configure .pieces label:has(:checked) span {background:#e8d7c1;box-shadow:0 0 0 1px #553c2e}
 .product>div:first-child {align-self:start;position:sticky;top:20px}
 @media(max-width:700px){.product>div:first-child {position:static}}
-.brand {position:relative;transform:rotate(-5deg);width:fit-content;margin:auto}
-.brand:after,.brand:before {content:'✳';position:absolute;font:normal clamp(24px,3.4vw,56px) Arial;color:#fffce1;top:15%;right:-12%;transform:rotate(14deg)}
-.brand:before {content:'✦';left:-12%;right:auto;top:55%;font-size:clamp(20px,2.8vw,44px)}
+.brand {position:relative;width:fit-content;margin:auto}
 .hero-copy a:hover {background:#fff9ea}
 @media(min-width:701px) and (max-width:900px) {
  .hero-copy {left:5%}
@@ -197,10 +194,10 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 .all {font-weight:600;padding:8px 0}
 .palette:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#ffe4e9;margin:64px 0;border-radius:18px;overflow:hidden}
 .pick {padding:5% 8%}
-.pick h2 {color:#b91639;font-size:clamp(36px,4.4vw,76px)}
+.pick h2 {color:var(--ink);font-size:clamp(36px,4.4vw,76px)}
 .pick p {margin:10px 0}
 .pick strong {font-size:16px}
-.pick a {display:inline-block;padding:10px 20px;background:#b91639;color:white;border-radius:32px;margin-top:16px}
+.pick a {display:inline-block;padding:10px 20px;background:var(--ink);color:white;border-radius:32px;margin-top:16px}
 .swatches {display:flex;gap:3%;margin:7% 0}
 .swatches button {overflow:hidden;border-radius:50%;width:9.8%;aspect-ratio:1}
 .swatches img {transform:scale(2.3);aspect-ratio:1;object-fit:cover}
@@ -377,7 +374,7 @@ button.action {background:var(--ink);border-radius:5px}
 .carousel .track img:not(:nth-child(2)) {transform:scale(1.7);clip-path:inset(20.59% round 3px);opacity:.92}
 
 #drops {scroll-margin-top:66px;padding:32px 0 38px;margin-bottom:38px;border-block:1px solid #d8ddd7}
-#drops>p:first-child {color:#b32842;font-size:13px;letter-spacing:.05em}
+#drops>p:first-child {color:var(--ink);font-size:13px;letter-spacing:.05em}
 #drops h2 {font:620 clamp(28px,3vw,44px)/1.3 Pretendard,sans-serif;margin:7px 0 10px}
 #drops .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 #collection nav {grid-template-columns:repeat(6,1fr);gap:10px}
@@ -554,7 +551,7 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 .identity {max-width:1160px;margin:auto;padding:clamp(20px,5vw,72px) 5% 44px}
 .identity section {display:grid;align-items:center;gap:7%;grid-template-columns:1fr 1fr;margin-bottom:clamp(56px,9vw,114px)}
 .identity img {border-radius:14px;aspect-ratio:1;object-fit:cover}
-.identity small {display:block;font:650 15px DM;color:#b42d36;margin-bottom:16px}
+.identity small {display:block;font:650 15px DM;color:var(--ink);margin-bottom:16px}
 .identity h1,.identity h2 {font:650 clamp(24px,2.3vw,32px)/1.32 Pretendard,sans-serif;letter-spacing:-.045em}
 .identity h1 {font-size:clamp(30px,3.4vw,48px)}
 .identity section p {font-size:clamp(15px,1.35vw,17px);line-height:1.85;margin-top:18px;letter-spacing:-.02em;text-wrap:pretty}
@@ -566,7 +563,7 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 .collections h2 {margin-bottom:26px}
 .collections a {display:grid;grid-template-columns:25% 1fr auto;align-items:center;gap:8px;padding:20px 0;border-top:1px solid #ccd3ce}
 .collections b {font:600 clamp(17px,2vw,24px) DM}
-.collections a:hover {color:#b42d36}
+.collections a:hover {color:var(--ink)}
 @media(max-width:760px){
  .identity section,.identity .gesture {grid-template-columns:1fr;gap:25px}
  .diptych {grid-column:auto}
@@ -584,7 +581,7 @@ dialog:has(.drawer) {
  overscroll-behavior:contain;scrollbar-width:thin
 }
 dialog:has(.drawer)>.row {margin:0}
-dialog:has(.drawer) #title {background:currentColor;mask:var(--wordmark) center/contain no-repeat;width:104px;height:50px}
+dialog:has(.drawer) #title {background:currentColor;mask:url(bogri.svg) center/contain no-repeat;width:104px;height:50px}
 dialog:has(.drawer) .close {width:44px;height:44px;margin-right:-9px;font:300 34px/1 DM}
 dialog:has(.drawer) #feedback {display:none}
 .drawer {display:block}
@@ -623,7 +620,7 @@ header .hamburger {justify-content:flex-start}
 header .tools {gap:4px}
 #count {font:550 13px DM}
 footer {padding:48px 5%;background:var(--soft);color:var(--ink);font-size:14px}
-.footer-logo {mask:var(--stamp) center/contain no-repeat;background:currentColor;width:90px;height:44px}
+.footer-logo {mask:url(bogri.svg) center/contain no-repeat;background:currentColor;width:90px;height:44px}
 footer span {color:#646d68;font-size:12px}
 dialog {border-radius:18px;max-height:90dvh;background:var(--paper);padding:24px}
 dialog::backdrop {background:#19251f77;backdrop-filter:blur(4px)}
@@ -708,10 +705,10 @@ article .gallery .thumbnails {position:absolute;left:50%;bottom:12px;transform:t
 article:not(.goim) .gallery .thumbnails button,.goim .gallery .thumbnails button {height:34px;min-height:34px;font-size:13px;background:transparent;color:var(--ink);padding:0 14px;white-space:nowrap;width:auto;min-width:56px}
 article:not(.goim) .gallery .thumbnails button[aria-pressed=true],.goim .gallery .thumbnails button[aria-pressed=true] {color:white;background:var(--ink)}
 .product .info {padding:0}
-.product .info h1,.goim .info h1 {font:620 clamp(25px,2.5vw,37px)/1.25 DM,Pretendard;letter-spacing:-.05em;color:var(--ink)}
+.product .info h1,.goim .info h1 {font:540 clamp(25px,2.5vw,37px)/1.25 DM,Pretendard;letter-spacing:-.05em;color:var(--ink)}
 .product .info .row {margin:8px 0 18px;align-items:baseline;justify-content:space-between;gap:5px}
 .product .info h2,.goim .info h2 {font:450 15px/1.4 DM,Pretendard;color:#66746d}
-.product .info #price {color:var(--ink);font:580 19px DM,Pretendard;white-space:nowrap}
+.product .info #price {color:var(--ink);font:500 18px DM,Pretendard;white-space:nowrap}
 .product .info>p {font-size:15px;line-height:1.78;max-width:37em;color:#48554e;text-wrap:pretty}
 .tones,.sizes {display:flex;gap:8px;margin:22px 0}
 .tones button,.sizes a {border:1px solid var(--rule);border-radius:12px;flex:1;padding:12px 2px;font-weight:500;text-align:center}
@@ -727,7 +724,7 @@ article:not(.goim) .gallery .thumbnails button[aria-pressed=true],.goim .gallery
 .product-guide .note {font-size:12px}
 .story,.signature {overflow:hidden;border-radius:18px;margin:70px 0;background:#f4f2eb}
 .story img,.signature img {aspect-ratio:1;object-fit:cover}
-.story h2,.signature h2,.related h2 {font:620 clamp(24px,2.3vw,35px)/1.3 DM,Pretendard;letter-spacing:-.04em}
+.story h2,.signature h2,.related h2 {font:530 clamp(24px,2.3vw,35px)/1.3 DM,Pretendard;letter-spacing:-.04em}
 .story p,.signature p {font-size:16px;line-height:1.86;text-wrap:pretty}
 .related {border-color:var(--rule)}
 dialog:has(.zoom-view){width:min(94vw,840px);padding:15px}
@@ -847,3 +844,14 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .purchase button:disabled{opacity:.5;cursor:default}
 #restore{margin:16px 0;text-decoration:underline}
 @media(max-width:380px){.chips button,.chips:has([data-shade=green]) button{width:24px}.chips .more-tones{font-size:12px;min-width:24px}}
+:root{--ink:#273731;--paper:#fffefa}
+.logo,.solid .logo{width:94px}
+.hero-copy p{font-weight:450;letter-spacing:-.01em}
+.product .gallery .preview,.product .piece-grid button,.product .tones button,.product .purchase button{border-radius:6px}
+.product .purchase button{font-weight:500}
+.product .info .feel{line-height:1.85;word-break:keep-all}
+.product .detail-links a{font-weight:450;color:#505f57}
+.product .info h2{letter-spacing:.01em}
+.story,.signature,.sample-list blockquote,.product-guide .glaze-note{border-radius:5px}
+@media(max-width:700px){.logo,.solid .logo{width:78px}.product .info h1{font-size:22px}.product .info #price{font-size:16px}}
+@media(max-width:360px){.logo,.solid .logo{width:64px}}
