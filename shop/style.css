@@ -764,3 +764,16 @@ dialog:has(.zoom-view) h2 {font-size:16px}
  .related {padding-top:28px}
  .goim .gallery .carousel .track img {height:auto;aspect-ratio:1}
 }
+
+[data-shade=ink],[data-tone=ink] {--glaze:#424145}
+[data-shade=haze],[data-tone=haze] {--glaze:#788895}
+[data-shade=clay],[data-tone=clay] {--glaze:#aa5944}
+.tones:has([data-tone=ink]) {display:grid;grid-template-columns:repeat(3,1fr)}
+.chips:has([data-shade=ink]) {position:static;max-width:100%;margin:4px auto 0;background:none;box-shadow:none;justify-content:center;padding:0}
+.chips:has([data-shade=ink]) button {flex:1 1 32px;max-width:38px;min-width:0}
+.glaze-note {margin:22px 0;padding:18px 0 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.75;word-break:keep-all}
+.glaze-note p {margin:7px 0;color:#47514e;font-size:14px}
+@media(max-width:380px){.chips:has([data-shade=ink]) i{width:14px;height:14px}}
+.card .photos:has([data-shade=ink]) {background:transparent}
+.card .photos:has([data-shade=ink]) img {border-radius:13px}
+.card .photos:has([data-shade=ink]) + .caption {margin-top:5px}
