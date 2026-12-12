@@ -131,7 +131,7 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 .hero h1 {
   width:clamp(220px,29vw,510px);aspect-ratio:800/384;margin:0 auto;
   background:var(--ink);
-  -webkit-mask:url(bogri.svg) center/contain no-repeat;mask:url(bogri.svg) center/contain no-repeat
+  -webkit-mask:url(bogri.svg?v=studio23) center/contain no-repeat;mask:url(bogri.svg?v=studio23) center/contain no-repeat
 }
 @keyframes glow {to{background-position:100% 50%}}
 .paused h1 {animation-play-state:paused}
@@ -172,7 +172,7 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 #configure .pieces label:has(:checked) span {background:#e8d7c1;box-shadow:0 0 0 1px #553c2e}
 .product>div:first-child {align-self:start;position:sticky;top:20px}
 @media(max-width:700px){.product>div:first-child {position:static}}
-.brand {position:relative;width:fit-content;margin:auto}
+.brand {position:relative;transform:rotate(-5deg);width:fit-content;margin:auto}
 .hero-copy a:hover {background:#fff9ea}
 @media(min-width:701px) and (max-width:900px) {
  .hero-copy {left:5%}
@@ -581,7 +581,7 @@ dialog:has(.drawer) {
  overscroll-behavior:contain;scrollbar-width:thin
 }
 dialog:has(.drawer)>.row {margin:0}
-dialog:has(.drawer) #title {background:currentColor;mask:url(bogri.svg) center/contain no-repeat;width:104px;height:50px}
+dialog:has(.drawer) #title {background:currentColor;mask:url(bogri.svg?v=studio23) center/contain no-repeat;width:104px;height:50px}
 dialog:has(.drawer) .close {width:44px;height:44px;margin-right:-9px;font:300 34px/1 DM}
 dialog:has(.drawer) #feedback {display:none}
 .drawer {display:block}
@@ -620,7 +620,7 @@ header .hamburger {justify-content:flex-start}
 header .tools {gap:4px}
 #count {font:550 13px DM}
 footer {padding:48px 5%;background:var(--soft);color:var(--ink);font-size:14px}
-.footer-logo {mask:url(bogri.svg) center/contain no-repeat;background:currentColor;width:90px;height:44px}
+.footer-logo {mask:url(bogri.svg?v=studio23) center/contain no-repeat;background:currentColor;width:90px;height:44px}
 footer span {color:#646d68;font-size:12px}
 dialog {border-radius:18px;max-height:90dvh;background:var(--paper);padding:24px}
 dialog::backdrop {background:#19251f77;backdrop-filter:blur(4px)}

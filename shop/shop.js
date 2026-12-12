@@ -530,6 +530,14 @@ const signatureLine={
     spec:'볼 1점 · 지름 12 × 높이 7 cm',intro:'손바닥에 닿는 부분은 둥글게, 입구는 살짝 오므려 빚은 한 사람용 볼이에요.',
     heading:'둥근 배와 낮은 굽',story:'낮은 굽에는 흙 본연의 붉은빛이 남아요. 밥을 담아도 작은 디저트를 담아도 손에 쥐기 좋은 크기를 생각했어요.',scene:'갓 지은 밥을 담은 보그리 볼'
   },
+  puffguk:{
+    name:'보그리 국그릇',title:'Bogri Soup Bowl',kind:'볼',price:34000,
+    spec:'국그릇 1개 · 지름 15.5 × 높이 7 cm · 목표 용량 550 mL',
+    intro:'숟가락에 무 한 조각과 국물이 함께 담기도록 입구를 넉넉하게 벌렸어요.',
+    heading:'같은 높이, 넓어진 입구',story:'두 그릇을 나란히 놓으면 낮은 흙빛 굽과 둥근 테두리가 같은 높이에서 만나요. 맑은 뭇국을 담으면 안쪽에 남은 작은 흙점이 국물 너머로 비쳐요.',
+    scene:'파를 송송 올린 맑은 뭇국을 담은 보그리 국그릇',toneScenes:true,
+    usage:'가장 넓은 몸통의 지름과 굽을 포함한 높이예요. 밥공기는 별도 상품이에요. 뜨거운 국을 담았을 때는 받침을 사용해 주세요.'
+  },
   puffmug:{
     name:'보그리 머그',title:'Bogri Mug',kind:'머그',price:36000,
     spec:'머그 1점 · 목표 용량 280 mL',intro:'동그란 몸통에 같은 굵기의 둥근 손잡이를 붙였어요. 흙에 꾹 찍은 이름이 손잡이 옆에 보여요.',
@@ -574,7 +582,8 @@ function tonePicker(id,preview,thumbs,views) {
     preview.querySelector('span').textContent=tones[names[active]]+' · '+(active+1)+' / '+names.length
     showRail(preview,names.map(t=>options[variantKey(id,t)][field]),active,step)
   }
-  if(glazed[id]||pairs[id]) thumbs.forEach((button,i)=>button.onclick=()=>{angle=i;display()})
+  const hasAngles=glazed[id]||pairs[id]||works[id].toneScenes
+  if(hasAngles) thumbs.forEach((button,i)=>button.onclick=()=>{angle=i;display()})
   function choose(index,step=0){
     active=(index+names.length)%names.length
     const tone=names[active]
@@ -582,6 +591,13 @@ function tonePicker(id,preview,thumbs,views) {
     const choice=options[key]
     views[0].src=choice.photo
     views[0].alt=choice.name+' · '+choice.label
+    if(choice.toneScenes){
+      views[1]={src:choice.life,alt:choice.label+' · '+choice.scene}
+      Object.assign(main.querySelector('#scene'),views[1])
+      thumbs.forEach((button,i)=>button.querySelector('img').src=views[i].src)
+    }
+    const companion=main.querySelector('[data-companion]')
+    if(companion) companion.href='?product='+companion.dataset.companion+'&tone='+tone
     if(pairs[id]){
       views[1]={src:choice.life,alt:views[0].alt+' 포갠 모습'}
       Object.assign(main.querySelector('#scene'),views[1])
@@ -615,8 +631,8 @@ function tonePicker(id,preview,thumbs,views) {
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>choose(i,Math.sign(i-active)))
   preview.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-label',i?'다음 색상':'이전 색상'))
-  main.querySelector('.thumbnails').hidden=!glazed[id]&&!pairs[id]
-  if(!glazed[id]&&!pairs[id]) main.querySelector('#story').textContent+=' 사진은 '+Object.values(tones)[0]+' 색상이에요.'
+  main.querySelector('.thumbnails').hidden=!hasAngles
+  if(!hasAngles) main.querySelector('#story').textContent+=' 사진은 '+Object.values(tones)[0]+' 색상이에요.'
   const requested=names.indexOf(new URLSearchParams(location.search).get('tone'))
   choose(requested>=0?requested:Math.max(0,names.findIndex(t=>!unavailable(options[variantKey(id,t)]))))
   return step=>choose(active+step,step)
@@ -664,7 +680,8 @@ const impressions={
   "bogrisoup": "두 귀가 달린 듯한 볼을 양손으로 감싸 보세요.",
   "bogrisugar": "큰 동그라미 위에 작은 동그라미가 올라앉았어요.",
   "puffplate": "빵처럼 부푼 테두리가 디저트를 둥글게 감싸요.",
-  "puffbowl": "오므린 입구 안에 제철 과일이 소복이 모여요.",
+  "puffbowl": "갓 지은 밥 한 공기를 소복하게 담아요.",
+  "puffguk": "보그리 볼과 높이를 맞추고 지름은 3.5 cm 넓혔어요.",
   "puffmug": "통통한 손잡이까지 둥글어서 한결 포근한 머그예요.",
   "puffcup": "길쭉한 잔에 손가락이 머물 작은 굴곡을 남겼어요.",
   "duo": "두 번 부푼 곡선에 물감이 번진 듯해요.",
@@ -690,7 +707,7 @@ const impressions={
 }
 // Keep originals in their established order, then follow the release order below.
 const originals={
-  bogri:['puffplate','puffbowl','puffmug','puffcup'],
+  bogri:['puffplate','puffbowl','puffguk','puffmug','puffcup'],
   standard:[...Object.keys(pairs),'plate','mug','rice','tumbler'],
   lab:[...Object.keys(morning),...Object.keys(yeoul),'dimplecup','matcha','post','moon'],
   glaze:['grip','tulip','low'],
@@ -726,7 +743,9 @@ for (const [id, work] of Object.entries(works)) {
         options[variantKey(id,tone)]={...work,label,intro,sold,code:pieceCode(id,n),photo:id+n+'.webp',life:id+n+'-life.webp'}
         continue
       }
-      options[variantKey(id,tone)]={...work,label,photo:tone===Object.keys(tones)[0]?work.photo:id+'-'+tone+'.webp'}
+      const photo=tone===Object.keys(tones)[0]?work.photo:id+'-'+tone+'.webp'
+      const life=work.toneScenes?photo.replace('.webp','-life.webp'):work.life
+      options[variantKey(id,tone)]={...work,label,photo,life}
     }
     continue
   }
@@ -1135,7 +1154,19 @@ function bindPurchase(key) {
   add.onclick=()=>change(key,1)
   main.querySelector('#buy').onclick=()=>payment(item.price,item)
 }
+const bowlWidths={puffbowl:12,puffguk:15.5}
 function sizeGuide(id,edition){
+  if(bowlWidths[id]){
+    const other=id==='puffbowl'?'puffguk':'puffbowl'
+    return `<details class="compare" name="product-guide"><summary>보그리 볼과 국그릇 크기 비교</summary>
+      <table><caption>한 개 기준 · 제작 목표치</caption>
+        <thead><tr><th>제품</th><th>최대 지름</th><th>높이</th></tr></thead>
+        <tbody>${Object.entries(bowlWidths).map(([key,width])=>`<tr class="${key===id?'current':''}"><th scope="row">${works[key].name}</th><td>${width} cm</td><td>7 cm</td></tr>`).join('')}</tbody>
+      </table>
+      <p>두 그릇은 각각 한 개씩 판매해요.</p>
+      <a href="?product=${other}" data-companion="${other}">같은 색 ${works[other].name} 보기　↗</a>
+    </details>`
+  }
   const item=works[id]
   const sizes=item.snow?[[8,8,180],[6,6,80]]:item.size?[[8,7.5,180],[6,5.5,80]]:null
   if(!sizes) return ''
@@ -1198,6 +1229,7 @@ const sampleQuotes={
   bogrisoup:["양쪽 고리에 손가락을 걸고 단호박 수프를 떠먹었어요.", "손잡이 자리까지 생각하면 찬장에서 일반 볼보다 자리를 조금 더 차지해요."],
   bogrisugar:["아침마다 뚜껑을 열고 각설탕을 하나씩 집는 재미가 있어요.", "커피 도구 옆에 두니 뚜껑 위 동그라미만 빼꼼 보여요."],
   puffplate:["베이글 반쪽에 크림치즈 바르고 올렸더니 접시랑 모양이 닮았어요.", "두툼한 테두리만큼 가운데는 아담해서 한 사람 간식용으로 써요."],
+  puffguk:['아침에 밥이랑 미역국을 나란히 놓으니 굽의 붉은빛이 한 줄처럼 이어져요.','파가 동동 뜬 맑은 국을 담을 때 안개 하늘 색이 은은하게 비쳐요.'],
   puffbowl:["아침마다 바나나 반 개 썰고 요거트 한 국자 담아요.", "밥상에선 나물 한 가지 담아 둘 때 제일 자주 꺼내요."],
   puffmug:["둥근 손잡이 옆에 작게 찍힌 이름을 설거지할 때 처음 발견했어요.", "아침에 마실 커피를 한 잔만 내리는 날 손이 가요. 얼음을 많이 넣기엔 아담해요."],
   puffcup:["컵을 집으면 손이 잘록한 쪽으로 자연스럽게 가요.", "얼음 서너 알 넣고 보리차 따라 놓는 게 요즘 제 여름 루틴이에요."],
@@ -1325,7 +1357,7 @@ function detail(id,angle=0,direction=0) {
           <button id="add">장바구니에 추가</button>
         </div>
         <nav class="detail-links" aria-label="상세 정보 바로가기">
-          <a href="#guide">상품 안내${item.size?' · 크기':glazed[id]?' · 유약':''}</a><a href="#samples">가상 사용 후기</a>
+          <a href="#guide">상품 안내${item.size||bowlWidths[id]?' · 크기':glazed[id]?' · 유약':''}</a><a href="#samples">가상 사용 후기</a>
         </nav>
       </div>
     </section>
