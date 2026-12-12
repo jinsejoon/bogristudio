@@ -409,7 +409,7 @@ header .tools button {min-height:44px}
 dialog:has(.drawer) {margin:0;width:min(420px,100vw);height:100dvh;max-height:none;max-width:none;background:#1d2928f7;color:white;padding:32px}
 .drawer {display:grid;gap:0;margin-top:44px}
 .drawer>* {text-align:left;padding:15px 0;border-bottom:1px solid #ffffff30;font-size:17px}
-.drawer a:nth-child(-n+2) {font:550 32px DM}
+.drawer a:nth-child(-n+3) {font:550 32px DM}
 .drawer small {font:400 13px Pretendard}
 body:has(dialog[open]) {overflow:hidden}
 #catalog {scroll-margin-top:66px;padding:26px 5% 46px}
@@ -459,4 +459,8 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
  .catalog-tools button {font-size:13px;flex:auto;padding:0 6px}
  .catalog-tools .row {font-size:13px}
  .listing {margin-top:4px}
+}
+@media(max-width:520px) {
+ .lines button {font-size:clamp(15px,4.3vw,19px);gap:5px;min-height:44px;padding-bottom:12px}
+ .lines svg {width:1em}
 }

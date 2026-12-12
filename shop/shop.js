@@ -26,6 +26,7 @@ function openMenu() {
   show('bogri',`<nav class="drawer">
     <a href="./#standard">Standard <small>기본 식기</small></a>
     <a href="./#lab">Lab <small>실험실</small></a>
+    <a href="./#season">Season <small>계절의 도자기</small></a>
     <button onclick="about()">보그리 소개</button><button onclick="guide()">이용 안내</button>
     <button onclick="login()">로그인</button><a href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
   </nav>`)
@@ -326,9 +327,15 @@ function tonePicker(id,preview,thumbs,views) {
   return step=>choose(active+step,step)
 }
 Object.assign(works,drops,experiments,standard,puff)
-const lines={standard:Object.keys(standard),lab:[...Object.keys(puff),...Object.keys(experiments),...Object.keys(drops),'glaze','red','white','snow','berry','cherry','matcha','incense','post','moon']}
-const lineOf=id=>standard[id]?'standard':'lab'
-const lineName=id=>standard[id]?'Standard':'Lab'
+const lineLabels={standard:'Standard',lab:'Lab',season:'Season'}
+const lines={
+  standard:Object.keys(standard),
+  lab:['glaze','red','white','berry','cherry',...Object.keys(puff),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  season:['snow','incense']
+}
+const latestLab=[...Object.keys(puff),...Object.keys(experiments),...Object.keys(drops),'glaze','red','white','berry','cherry','matcha','post','moon']
+const lineOf=id=>Object.keys(lines).find(line=>lines[line].includes(id))
+const lineName=id=>lineLabels[lineOf(id)]
 
 const options = {}
 for (const [id, work] of Object.entries(works)) {
@@ -525,7 +532,7 @@ function showRail(viewer, images, index, direction=0) {
 function cupSeries(id,edition,preview,thumbs,angle,direction) {
   const group=standard[id]?lines.standard:experiments[id]?Object.keys(experiments):Object.hasOwn(drops,id)
     ? [['jam','trio'],['nook','apricot'],['tide','loop']].find(pair=>pair.includes(id))
-    : works[id].kind==='컵' ? ['red','white','snow'] : ['berry','cherry']
+    : works[id].kind==='컵' ? ['red','white'] : ['berry','cherry']
   const index=group.indexOf(id)
   const controls=document.createElement('div')
   controls.className='series'
@@ -621,11 +628,12 @@ function home() {
     <div class="lines">
       <button data-line="standard"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="10" rx="10" ry="4"/><path d="M2 10Q3 18 12 18T22 10"/></svg>Standard</button>
       <button data-line="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg>Lab</button>
+      <button data-line="season"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M17 18l-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1"/></svg>Season</button>
     </div>
     <div class="catalog-tools">
       <nav aria-label="품목"></nav>
       <div class="row"><span class="results" aria-live="polite"></span>
-        <select aria-label="상품 정렬"><option value="new">최신순</option><option value="popular">인기순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select>
+        <select aria-label="상품 정렬"><option value="base" hidden>정렬</option><option value="new">최신순</option><option value="popular">인기순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select>
       </div>
     </div>
     <div class="grid listing"></div>
@@ -634,8 +642,10 @@ function home() {
     <section class="journal">
       <h2>bogri Journal</h2>
       <div>
-        <a href="?product=snow#story"><img src="snow-life.webp" alt="눈사람 잔의 앞과 뒤"><h3>반 바퀴의 비밀 ↗</h3><p>두 잔의 입구를 맞대고 아래 잔만 돌려 보세요. 눈과 코가 있던 자리에 단추 세 개가 나타나요.</p></a>
-        <a href="?product=glaze&piece=PB-01&view=inside"><img src="pb1-basic-inside.webp" alt="고임잔 안쪽의 호박빛 유약"><h3>잔 안쪽의 색 ↗</h3><p>겉은 피스타치오빛인데 안은 호박빛이에요. 고임잔의 안쪽 사진에서 확인해 보세요.</p></a>
+        <a data-line-story="season" href="?product=snow#story"><img src="snow-life.webp" alt="눈사람 잔의 앞과 뒤"><h3>반 바퀴의 비밀 ↗</h3><p>두 잔의 입구를 맞대고 아래 잔만 돌려 보세요. 눈과 코가 있던 자리에 단추 세 개가 나타나요.</p></a>
+        <a data-line-story="season" href="?product=incense#story"><img src="incense-life.webp" alt="향을 꽂은 눈사람"><h3>목도리 아래 작은 구멍 ↗</h3><p>눈사람 배에 향을 한 개 꽂아 보세요. 향을 피우기 전에 넓은 내열 받침을 준비해 주세요.</p></a>
+        <a data-line-story="lab" href="?product=red#story"><img src="red-life.webp" alt="빨빨 두 잔을 포갠 모습"><h3>두 잔을 포개면 ↗</h3><p>같은 크기의 잔 두 개를 맞대면 선반 위에 작은 조각이 생겨요.</p></a>
+        <a data-line-story="lab" href="?product=glaze&piece=PB-01&view=inside"><img src="pb1-basic-inside.webp" alt="고임잔 안쪽의 호박빛 유약"><h3>잔 안쪽의 색 ↗</h3><p>겉은 피스타치오빛인데 안은 호박빛이에요. 고임잔의 안쪽 사진에서 확인해 보세요.</p></a>
       </div>
     </section>
 
@@ -651,7 +661,7 @@ function home() {
   const sort=section.querySelector('select')
   let line,kind
   function render() {
-    const ids=lines[line]
+    const ids=line==='lab' && sort.value==='new' ? latestLab : lines[line]
     const types=['전체',...new Set(ids.map(id=>works[id].kind))]
     if (!types.includes(kind)) kind='전체'
     section.querySelectorAll('[data-line]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.line===line))
@@ -660,18 +670,19 @@ function home() {
     const price=id=>works[id].price??Math.min(...Object.values(works[id].sizes))
     if(sort.value==='popular') list.sort((a,b)=>visits(b)-visits(a))
     if(['low','high'].includes(sort.value)) list.sort((a,b)=>(price(a)-price(b))*(sort.value==='low'?1:-1))
-    section.querySelector('.results').textContent=(line==='lab'?'Lab':'Standard')+' · '+list.length+'개'+(sort.value==='popular'?' · 이 기기 조회 기준':'')
+    section.querySelector('.results').textContent=lineLabels[line]+' · '+list.length+'개'+(sort.value==='popular'?' · 이 기기 조회 기준':'')
     section.querySelector('.listing').innerHTML=list.map(card).join('')
-    section.querySelector('.journal').hidden=line!=='lab'||kind!=='전체'
+    section.querySelector('.journal').hidden=line==='standard'||kind!=='전체'
+    section.querySelectorAll('.journal a').forEach(link=>link.hidden=link.dataset.lineStory!==line)
     section.querySelector('.palette').hidden=line!=='lab'||!['전체','컵'].includes(kind)
   }
   function readRoute() {
     const [slug,type,order]=location.hash.slice(1).split('/')
-    line=['lab','drops'].includes(slug)?'lab':'standard'
+    line=Object.hasOwn(lines,slug)?slug:'lab'
     kind=['전체','접시','볼','컵','머그','다기','오브제'].find(t=>encodeURIComponent(t)===type)||'전체'
-    sort.value=['low','high','popular'].includes(order)?order:'new'
+    sort.value=['low','high','popular','new'].includes(order)?order:'base'
     render()
-    if (['lab','standard','drops','collection','catalog'].includes(slug)) section.scrollIntoView()
+    if ([...Object.keys(lines),'drops','collection','catalog'].includes(slug)) section.scrollIntoView()
   }
   function update(){
     history.replaceState(null,'','#'+line+'/'+encodeURIComponent(kind)+'/'+sort.value)
@@ -679,6 +690,7 @@ function home() {
   }
   section.querySelectorAll('[data-line]').forEach(el=>el.onclick=()=>{
     line=el.dataset.line
+    sort.value='base'
     kind='전체'
     update()
   })
@@ -865,7 +877,7 @@ function detail(id,angle=0,direction=0) {
       <div class="grid">${lines[lineOf(id)].filter(key=>key!==id)
         .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
         .slice(0,4).map(card).join('')}</div></section>
-    <a class="back" href="./#collection">←　다른 작품 보기</a>
+    <a class="back" href="./#${lineOf(id)}">←　다른 작품 보기</a>
   </article>`
   const photo = main.querySelector('#photo')
   const thumbs = main.querySelectorAll('.thumbnails button')
@@ -919,7 +931,7 @@ function detail(id,angle=0,direction=0) {
     configure(id,item,edition)
   }
   else document.querySelector('#add').onclick = () => change(id,1)
-  if (!puff[id] && id!=='glaze' && (experiments[id] || ['컵','머그','접시','볼'].includes(item.kind))) {
+  if (id!=='snow' && !puff[id] && id!=='glaze' && (experiments[id] || ['컵','머그','접시','볼'].includes(item.kind))) {
     move=cupSeries(id,edition,preview,thumbs,angle,direction)
   }
 }
