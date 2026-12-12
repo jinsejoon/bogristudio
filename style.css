@@ -413,19 +413,6 @@ dialog:has(.drawer) {margin:0;width:min(420px,100vw);height:100dvh;max-height:no
 .drawer small {font:400 13px Pretendard}
 body:has(dialog[open]) {overflow:hidden}
 #catalog {scroll-margin-top:66px;padding:26px 5% 46px}
-.lines {display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.lines button {position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:4% 6%;border-radius:14px;background:#e0e7f6;min-height:clamp(130px,14vw,240px);color:#252629}
-.lines button+button {background:#fce5de}
-.lines span {display:block;font:650 clamp(28px,3.8vw,66px)/1.2 DM;letter-spacing:-.05em}
-.lines small {font-size:14px}
-.lines img {position:absolute;right:0;top:0;height:100%;width:44%;object-fit:contain;mix-blend-mode:multiply;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 20%)}
-.lines button[aria-pressed=true] {box-shadow:inset 0 0 0 2px}
-.catalog-tools {margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.catalog-tools nav {gap:6px;flex-wrap:wrap}
-.catalog-tools button {border-radius:30px;padding:9px 17px;background:#f0f1ee;min-height:42px}
-.catalog-tools [aria-pressed=true] {background:#222c2c;color:white}
-.catalog-tools select {font:inherit;background:none;border:0;min-height:44px;color:inherit}
-.catalog-tools .row {white-space:nowrap}
 .listing {margin-top:12px}
 .finish {color:#506a6b}
 article:not(.goim) .thumbnails {justify-content:center;gap:6px}
@@ -435,32 +422,41 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 .goim .thumbnails {position:static;transform:none;justify-content:center;margin:6px auto}
 .goim .thumbnails button {height:40px;width:72px}
 @media(max-width:900px) {
- .catalog-tools {display:block;margin:10px 0}
- .catalog-tools nav {gap:4px}
- .catalog-tools button {font-size:13px;padding:6px 12px}
- .catalog-tools .row {font-size:13px}
- .lines {gap:10px}
- .lines button {padding:14px 12px;display:flex;flex-direction:column;min-height:154px}
- .lines small {font-size:12px}
- .lines img {top:auto;bottom:0;height:58%;width:62%;mask-image:linear-gradient(transparent,#000 18%)}
 }
 @media(max-width:700px) {
  #catalog {padding:14px 4%;scroll-margin-top:56px}
  .listing {margin-top:0}
- .lines span {font-size:clamp(23px,6vw,34px)}
- .catalog-tools nav {flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
- .catalog-tools button {flex-shrink:0}
- .catalog-tools {position:sticky;top:55px;z-index:3;background:var(--paper);padding-top:6px}
  .product .series {padding:8px 0}
  .info h1 {font-size:32px}
  .info .row {margin:10px 0}
  .goim .thumbnails {margin-bottom:0}
 }
-.lines img {mask-image:none;mix-blend-mode:normal;object-fit:cover;height:84%;width:auto;aspect-ratio:1;right:5%;top:8%;border-radius:50%}
 .series img {transform:none;object-fit:cover}
 @media(max-width:900px){
- .lines img {height:52%;top:auto;right:8%;bottom:6%}
 }
 @media(max-width:370px){
- .catalog-tools button {padding:6px 8px;font-size:12px}
+}
+.lines {display:flex;border-bottom:1px solid #d9dcd8}
+.lines button {display:flex;align-items:center;justify-content:center;gap:9px;flex:1;padding:0 0 15px;font:600 clamp(19px,2vw,29px) DM;color:#737975}
+.lines svg {width:1.15em;stroke:currentColor;stroke-width:1.6;fill:none}
+.lines button[aria-pressed=true] {box-shadow:0 2px var(--ink);color:var(--ink)}
+.catalog-tools {padding:22px 0 0}
+.catalog-tools nav {gap:8px;flex-wrap:wrap;padding-bottom:20px}
+.catalog-tools button {border-radius:30px;padding:0 17px;background:#f0f1ee;min-height:42px}
+.catalog-tools [aria-pressed=true] {background:#222c2c;color:white}
+.catalog-tools .row {border-top:1px solid #e0e1dd;padding:8px 0;gap:4px;font-size:14px}
+.catalog-tools select {font:inherit;background:none;border:0;min-height:44px;color:inherit;cursor:pointer;text-align:right}
+.tones {display:flex;gap:8px;margin:16px 0}
+.tones button {flex:1;padding:10px 0;border:1px solid #ddd;border-radius:8px;font-size:13px}
+.tones [aria-pressed=true] {border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tones i {display:block;width:26px;height:26px;border-radius:50%;background:#c4d4df;margin:0 auto 6px}
+[data-tone=butter] i {background:#f7dda0}
+[data-tone=sage] i {background:#bbbf98}
+@media(max-width:700px) {
+ #catalog {padding-top:22px}
+ .catalog-tools {padding-top:19px}
+ .catalog-tools nav {gap:5px}
+ .catalog-tools button {font-size:13px;flex:auto;padding:0 6px}
+ .catalog-tools .row {font-size:13px}
+ .listing {margin-top:4px}
 }

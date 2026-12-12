@@ -198,6 +198,17 @@ const drops = {
 }
 
 const standard={
+  oval:{
+    name:'보그리 긴 접시',title:'Oval Plate',kind:'접시',price:34000,
+    spec:'타원 접시 1점 · 가로 29 × 세로 12 cm',intro:'두 사람 사이 좁은 자리에 놓이는 긴 접시예요. 양 끝을 둥글리고 테두리에 은빛 선을 둘렀어요.',
+    heading:'한 줄로 나란히',story:'토마토와 모차렐라를 번갈아 놓고 올리브유를 조금 둘러 보세요. 오른쪽 끝에는 작은 보그리 도장을 눌렀어요.',scene:'긴 접시에 토마토와 모차렐라를 담은 모습'
+  },
+  square:{
+    name:'보그리 사각 접시',title:'Soft Square',kind:'접시',price:22000,
+    spec:'사각 접시 1점 · 가로 15 × 세로 15 cm',intro:'모서리를 둥글게 다듬은 작은 사각 접시예요. 잔 하나 옆에 조각 케이크를 놓기 좋은 크기로 잡았어요.',
+    heading:'작은 네모 한 칸',story:'식사 때는 반찬을 조금 덜어 놓고 차를 마실 때는 디저트를 담아요. 한쪽 모서리에 도장으로 이름을 찍었어요.',scene:'사각 접시에 담긴 딸기 케이크'
+  },
+
   plate:{
     name:'보그리 접시',title:'Daily Plate',kind:'접시',price:26000,
     spec:'원형 접시 1점 · 지름 21 × 높이 2 cm',
@@ -257,8 +268,65 @@ const experiments={
     scene:'초록색 손잡이를 잡고 아이스커피에 우유를 붓는 모습'
   }
 }
-Object.assign(works,drops,experiments,standard)
-const lines={standard:Object.keys(standard),lab:[...Object.keys(experiments),...Object.keys(drops),'glaze','red','white','snow','berry','cherry','matcha','incense','post','moon']}
+const puff={
+  puffplate:{
+    name:'포롱 접시',title:'Puff Plate',kind:'접시',price:32000,
+    spec:'접시 1점 · 지름 23 × 높이 3 cm',intro:'두툼한 테두리를 한 바퀴 둘렀어요. 가운데 오목한 자리에는 빵 한 조각이나 과일을 담아 보세요.',
+    heading:'한 바퀴 부푼 테두리',story:'접시를 내려다볼 때 보이는 자리에 도장으로 보그리를 눌렀어요. 유약이 글자 안쪽에 살짝 고여요.',scene:'포롱 접시에 올린 크루아상'
+  },
+  puffbowl:{
+    name:'포롱 볼',title:'Puff Bowl',kind:'볼',price:29000,
+    spec:'볼 1점 · 지름 12 × 높이 7 cm',intro:'손바닥에 닿는 부분은 둥글게, 입구는 살짝 오므려 빚은 한 사람용 볼이에요.',
+    heading:'둥근 배와 낮은 굽',story:'낮은 굽에는 흙 본연의 붉은빛이 남아요. 밥을 담아도 작은 디저트를 담아도 손에 쥐기 좋은 크기를 생각했어요.',scene:'갓 지은 밥을 담은 포롱 볼'
+  },
+  puffmug:{
+    name:'포롱 머그',title:'Puff Mug',kind:'머그',price:36000,
+    spec:'머그 1점 · 목표 용량 280 mL',intro:'동그란 몸통에 같은 굵기의 둥근 손잡이를 붙였어요. 흙에 꾹 찍은 이름이 손잡이 옆에 보여요.',
+    heading:'두 개의 동그라미',story:'머그 위에서 보면 입구와 손잡이가 나란히 두 개의 원을 그려요. 작은 원은 손가락에, 큰 원은 커피에 내어 주세요.',scene:'따뜻한 커피를 담은 포롱 머그'
+  },
+  puffcup:{
+    name:'포롱 컵',title:'Puff Cup',kind:'컵',price:30000,
+    spec:'컵 1점 · 목표 용량 320 mL',intro:'입구 아래를 한 번 잘록하게 잡았어요. 컵을 쥐면 손가락이 머무는 자리예요.',
+    heading:'길게 마시는 커피',story:'얼음을 넣고 천천히 마시는 날을 위해 키를 조금 더 키웠어요. 유약 사이로 보이는 작은 점들은 흙의 질감을 표현했어요.',scene:'얼음과 커피를 채운 포롱 컵'
+  }
+}
+const tones={mist:'안개 하늘',butter:'버터',sage:'세이지'}
+function visits(key){
+  try {return Number(localStorage.getItem('bogri.views.'+key))||0} catch {return 0}
+}
+function tonePicker(id,preview,thumbs,views) {
+  const names=Object.keys(tones)
+  const box=main.querySelector('#configure')
+  box.innerHTML=`<div class="tones">${names.map(t=>`<button data-tone="${t}"><i></i>${tones[t]}</button>`).join('')}</div>`
+  const buttons=box.querySelectorAll('button')
+  let active=0
+  function choose(index,step=0){
+    active=(index+names.length)%names.length
+    const tone=names[active]
+    const key=id+'-'+tone
+    const choice=options[key]
+    views[0].src=choice.photo
+    views[0].alt=choice.name+' · '+choice.label
+    thumbs[0].click()
+    showRail(preview,names.map(t=>options[id+'-'+t].photo),active,step)
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===active))
+    const add=main.querySelector('#add')
+    add.onclick=()=>change(key,1)
+    add.textContent=choice.label+' · 장바구니 담기'
+    main.querySelector('#spec').textContent=choice.label+' · '+works[id].spec
+    const url=new URL(location.href)
+    url.searchParams.set('tone',tone)
+    history.replaceState(null,'',url)
+  }
+  buttons.forEach((btn,i)=>btn.onclick=()=>choose(i,Math.sign(i-active)))
+  preview.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-label',i?'다음 색상':'이전 색상'))
+  main.querySelector('.thumbnails').hidden=true
+  main.querySelector('#story').textContent+=' 사진은 안개 하늘 색상이에요.'
+  choose(Math.max(0,names.indexOf(new URLSearchParams(location.search).get('tone'))))
+  return step=>choose(active+step,step)
+}
+Object.assign(works,drops,experiments,standard,puff)
+const lines={standard:Object.keys(standard),lab:[...Object.keys(puff),...Object.keys(experiments),...Object.keys(drops),'glaze','red','white','snow','berry','cherry','matcha','incense','post','moon']}
 const lineOf=id=>standard[id]?'standard':'lab'
 const lineName=id=>standard[id]?'Standard':'Lab'
 
@@ -266,6 +334,12 @@ const options = {}
 for (const [id, work] of Object.entries(works)) {
   work.photo ??= id + '.webp'
   work.life ??= id + '-life.webp'
+  if (puff[id]) {
+    for (const [tone,label] of Object.entries(tones)){
+      options[id+'-'+tone]={...work,label,photo:tone==='mist'?work.photo:id+'-'+tone+'.webp'}
+    }
+    continue
+  }
   if (!work.sizes) {
     options[id] = {...work, label:''}
     continue
@@ -369,7 +443,7 @@ function card(id) {
   return `<a class="card" href="?product=${id}">
     <div class="photos"><img src="${item.photo}" alt="${item.alt || item.name}">
     <img class="alternate" src="${item.life}" alt=""></div>
-    <div class="row"><h3>${item.title}</h3><span>${item.sizes ? money(Math.min(...Object.values(item.sizes)))+'부터' : money(item.price)}</span></div>${item.name}</a>`
+    <div class="row"><h3>${item.title}</h3><span>${item.sizes ? money(Math.min(...Object.values(item.sizes)))+'부터' : money(item.price)}</span></div>${item.name}${puff[id]?' · 3색':''}</a>`
 }
 function startSlides() {
   const hero = main.querySelector('.hero')
@@ -545,13 +619,13 @@ function home() {
   </section>
   <section id="catalog">
     <div class="lines">
-      <button data-line="standard"><span>Standard</span><small>매일 쓰는 기본형</small><img src="mug.webp" alt=""></button>
-      <button data-line="lab"><span>Lab</span><small>형태와 유약 실험</small><img src="dew.webp" alt=""></button>
+      <button data-line="standard"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="10" rx="10" ry="4"/><path d="M2 10Q3 18 12 18T22 10"/></svg>Standard</button>
+      <button data-line="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg>Lab</button>
     </div>
     <div class="catalog-tools">
       <nav aria-label="품목"></nav>
       <div class="row"><span class="results" aria-live="polite"></span>
-        <select aria-label="상품 정렬"><option value="default">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select>
+        <select aria-label="상품 정렬"><option value="new">최신순</option><option value="popular">인기순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select>
       </div>
     </div>
     <div class="grid listing"></div>
@@ -584,8 +658,9 @@ function home() {
     nav.innerHTML=types.map(t=>`<button aria-pressed="${kind===t}">${t}</button>`).join('')
     const list=ids.filter(id=>kind==='전체'||works[id].kind===kind)
     const price=id=>works[id].price??Math.min(...Object.values(works[id].sizes))
-    if (sort.value!=='default') list.sort((a,b)=>(price(a)-price(b))*(sort.value==='low'?1:-1))
-    section.querySelector('.results').textContent=(line==='lab'?'Lab':'Standard')+' · '+list.length+'개'
+    if(sort.value==='popular') list.sort((a,b)=>visits(b)-visits(a))
+    if(['low','high'].includes(sort.value)) list.sort((a,b)=>(price(a)-price(b))*(sort.value==='low'?1:-1))
+    section.querySelector('.results').textContent=(line==='lab'?'Lab':'Standard')+' · '+list.length+'개'+(sort.value==='popular'?' · 이 기기 조회 기준':'')
     section.querySelector('.listing').innerHTML=list.map(card).join('')
     section.querySelector('.journal').hidden=line!=='lab'||kind!=='전체'
     section.querySelector('.palette').hidden=line!=='lab'||!['전체','컵'].includes(kind)
@@ -594,7 +669,7 @@ function home() {
     const [slug,type,order]=location.hash.slice(1).split('/')
     line=['lab','drops'].includes(slug)?'lab':'standard'
     kind=['전체','접시','볼','컵','머그','다기','오브제'].find(t=>encodeURIComponent(t)===type)||'전체'
-    sort.value=['low','high'].includes(order)?order:'default'
+    sort.value=['low','high','popular'].includes(order)?order:'new'
     render()
     if (['lab','standard','drops','collection','catalog'].includes(slug)) section.scrollIntoView()
   }
@@ -742,6 +817,7 @@ function selectPiece(views,thumbs,edition) {
 }
 
 function detail(id,angle=0,direction=0) {
+  try {localStorage.setItem('bogri.views.'+id,visits(id)+1)} catch {}
   const item = works[id]
   const params=new URLSearchParams(location.search)
   const linked=id==='glaze' && pieces.find(piece=>piece.number===params.get('piece'))
@@ -767,11 +843,11 @@ function detail(id,angle=0,direction=0) {
       </div>
       <div class="info"><h1>${item.title}</h1>
         <div class="row"><h2>${item.name}</h2><span id="price" aria-live="polite">${item.sizes ? "" : money(item.price)}</span></div>
-        <p>${item.intro}</p>${standard[id]?'<p class="finish">오프화이트　·　은빛 테두리</p>':''}
+        <p>${item.intro}</p>${standard[id]?'<p class="finish">오프화이트　·　은빛 테두리　·　음각 로고</p>':''}
         <div id="configure"></div>
         <button class="action" id="add">장바구니 담기</button>
         ${item.sizes?`<a class="other-size" href="${cupUrl(id,other)}">${item.name} ${other} 보러 가기　↗</a>`:''}
-        <p class="note">${(standard[id]||experiments[id]||drops[id])?'제작 전 디자인 시안 · AI 연출 이미지입니다. 가격, 치수와 용량은 예상값이며 실물 테스트 전입니다.':'AI 연출 이미지 · 가격과 구성은 예시입니다.'}</p>
+        <p class="note">${(standard[id]||experiments[id]||drops[id]||puff[id])?'제작 전 디자인 시안 · AI 연출 이미지입니다. 가격, 치수와 용량은 예상값이며 실물 테스트 전입니다.':'AI 연출 이미지 · 가격과 구성은 예시입니다.'}</p>
         <details open><summary>제품 구성</summary><p id="spec">${item.spec || '도자기 머그 1점'}</p></details>
         <details><summary>사용과 관리</summary><p>${care}</p></details>
         <details><summary>배송과 교환</summary><p>시안에서는 주문과 배송이 진행되지 않습니다. 발송 일정과 교환 기준은 판매 시작 전에 안내할 예정입니다.</p></details>
@@ -837,12 +913,13 @@ function detail(id,angle=0,direction=0) {
       history.replaceState(null,'',url)
     }))
   }
+  else if (puff[id]) move=tonePicker(id,preview,thumbs,views)
   else if (item.sizes) {
     main.querySelector('.info h2').textContent=item.name+' · '+edition
     configure(id,item,edition)
   }
   else document.querySelector('#add').onclick = () => change(id,1)
-  if (id!=='glaze' && (experiments[id] || ['컵','머그','접시','볼'].includes(item.kind))) {
+  if (!puff[id] && id!=='glaze' && (experiments[id] || ['컵','머그','접시','볼'].includes(item.kind))) {
     move=cupSeries(id,edition,preview,thumbs,angle,direction)
   }
 }
