@@ -29,7 +29,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 딤플',season:'계절의 도자기'}
+  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 여울 · 딤플',season:'계절의 도자기'}
   show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
     <p>쓰고 나서도 곁에 두고 싶은 모양</p><button class="find-menu" onclick="findWork()">상품 검색 <span>↗</span></button>
     <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
@@ -53,7 +53,7 @@ function findWork(){
     const ids=q?Object.values(lines).flat().filter(id=>{
       const w=works[id]
       return normalize([w.name,w.kind,w.title,lineName(id),...Object.values(colorsFor(id)||{})].join(' ')).includes(q)
-    }):['pair','pairmini','snow','puffmug','plate','tulip']
+    }):['pair','pairmini','shore','crest','stillwater','snow']
     list.innerHTML=`<p>${q?'검색 결과 '+ids.length+'개':'추천 상품'}</p>`+ids.map(id=>{
       const w=works[id]
       const tone=Object.entries(colorsFor(id)||{}).find(([,label])=>q&&normalize(label).includes(q))?.[0]
@@ -194,6 +194,29 @@ for(const [id,size] of [['pair','Basic'],['pairmini','Mini']]){
     care:'부드러운 수세미로 하나씩 씻어 주세요. 포갠 채로 옮기지 말고 한 잔씩 들어 주세요.'}
 }
 const retiredLab=['hills','meadow','toast','herb','taco','quill']
+const yeoul={
+  shore:{name:'여울 맞접시 세트',title:'Yeoul · Shore',kind:'접시',price:44000,pack:'접시 2개 한 세트',
+    spec:'코발트 1개와 아이보리 1개 · 나란히 놓았을 때 가로 21 × 세로 16 × 높이 2.5 cm',
+    intro:'두 사람이 앞접시로 하나씩 쓰다가 식탁 가운데 모아 보세요. 서로 다른 두 곡선이 둥근 사각형으로 이어져요.',
+    heading:'한 접시만큼 가까이',story:'방울토마토는 파란 쪽에, 모차렐라는 흰 쪽에. 한입씩 나눠 먹다가 그릇 사이를 조금 벌리면 물길이 넓어져요.',
+    alt:'물결 모양 가장자리를 맞댄 코발트와 아이보리 접시 두 개',scene:'두 접시를 벌려 토마토와 모차렐라를 따로 담은 모습',
+    usage:'두 접시가 서로 분리되는 구성입니다. 각각 가장 긴 쪽은 약 21 cm예요. 한 장씩 들어 옮겨 주세요.',
+    care:'곡선이 맞닿는 가장자리가 부딪치지 않도록 따로 씻고 물기를 닦아 주세요.'},
+  crest:{name:'여울 한쪽 볼',title:'Yeoul · Crest',kind:'볼',price:38000,
+    spec:'연한 청자빛 볼 1개 · 지름 16 × 최대 높이 11 cm · 목표 용량 480 mL',
+    intro:'앞쪽은 낮게 열고 반대편은 안으로 살짝 말았어요. 숟가락을 어느 손에 쥐는지에 따라 높은 쪽을 돌려 놓을 수 있어요.',
+    heading:'마지막 한 숟갈',story:'아보카도와 반숙 달걀을 밥 위에 올린 한 그릇이에요. 흩어진 밥알을 높은 벽 쪽으로 모아 뜨는 동작에서 모양을 잡았어요.',
+    alt:'테두리 한쪽이 파도처럼 높이 말려 올라간 청자빛 볼',scene:'여울 볼에 아보카도와 반숙 달걀을 올린 덮밥',
+    usage:'높이는 가장 높은 끝까지 잰 값이에요. 낮은 쪽 위로 넘치지 않게 국물이 적은 덮밥이나 비빔밥에 추천해요.',
+    care:'말린 테두리 안쪽은 부드러운 솔로 씻어 주세요. 돌출된 끝을 잡거나 그릇을 포개지 마세요.'},
+  stillwater:{name:'여울 물병과 잔',title:'Yeoul · Still Water',kind:'다기',price:62000,pack:'물병과 잔 한 세트',
+    spec:'물병 1개 · 지름 9 × 높이 23 cm · 650 mL / 잔 1개 · 지름 8 × 높이 7 cm · 170 mL',
+    intro:'물병 어깨에 잔을 뒤집어 얹으면 푸른색이 위아래로 이어져요. 잠들기 전 머리맡에 물 한 잔을 챙기는 습관에서 시작했어요.',
+    heading:'협탁 위 한 자리',story:'아침엔 파란 잔을 들어 물을 따르고, 저녁엔 마른 잔을 병 위로 돌려놓아요. 병을 조금씩 돌리면 유약이 그린 수평선도 달라져요.',
+    alt:'푸른 유약을 비스듬히 입힌 흰 물병과 짙은 파란 잔',scene:'협탁 위 물병에 파란 잔을 뒤집어 얹은 모습',
+    usage:'표시 용량은 각각의 제작 목표예요. 잔은 밀폐 뚜껑이 아니며, 입구와 잔의 맞물림은 시제품에서 확인할 예정이에요.',
+    care:'병과 잔을 분리해 옮겨 주세요. 병 안쪽은 긴 병솔로 씻고 완전히 말린 뒤 잔을 얹어 주세요.'}
+}
 const additions={
   dimplecup:{name:'딤플 컵',title:'Dimple Cup',kind:'컵',price:29000,
     spec:'블루 라일락 · 컵 1개 · 지름 8 × 높이 10 cm · 목표 용량 280 mL',
@@ -555,9 +578,12 @@ function tonePicker(id,preview,thumbs,views) {
   choose(Math.max(0,names.indexOf(new URLSearchParams(location.search).get('tone'))))
   return step=>choose(active+step,step)
 }
-Object.assign(works,additions,drops,experiments,standard,signatureLine,glazed,pairs,holiday,vases)
+Object.assign(works,yeoul,additions,drops,experiments,standard,signatureLine,glazed,pairs,holiday,vases)
 const lineLabels={bogri:'Bogri',standard:'Standard',lab:'Lab',glaze:'Glaze',season:'Season'}
 const impressions={
+  shore:'두 접시를 맞대면 파랑과 흰색 사이에 물길이 생겨요.',
+  crest:'한쪽 끝만 파도처럼 말려 올라간 한 사람용 볼이에요.',
+  stillwater:'밤에는 파란 잔이 물병의 작은 모자가 돼요.',
   "snow": "잔을 돌리면 당근 코 대신 동그란 단추가 보여요.",
   "incense": "빨간 모자 곁으로 가느다란 향 연기가 피어올라요.",
   "matcha": "연둣빛 말차 옆에 작은 눈사람이 앉아 있어요.",
@@ -622,14 +648,14 @@ const impressions={
 const originals={
   bogri:['puffplate','puffbowl','puffmug','puffcup'],
   standard:['plate','mug','rice','tumbler'],
-  lab:[...Object.keys(pairs),'dimplecup','dimplebowl','dimplemug','matcha','post','moon'],
+  lab:[...Object.keys(pairs),...Object.keys(yeoul),'dimplecup','dimplebowl','dimplemug','matcha','post','moon'],
   glaze:['tulip','low'],
   season:['snow','snowmini','incense']
 }
 const newest={
   bogri:Object.keys(signatureLine),
   standard:Object.keys(standard),
-  lab:[...Object.keys(pairs),...Object.keys(additions),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  lab:[...Object.keys(pairs),...Object.keys(yeoul),...Object.keys(additions),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
   glaze:Object.keys(glazed),
   season:[...Object.keys(holiday),'snow','snowmini','incense']
 }
@@ -661,7 +687,7 @@ for (const [id, work] of Object.entries(works)) {
     continue
   }
   const key=work.snow?'snow-set-'+work.size:id
-  options[key]={...work,label:work.snow?work.title:''}
+  options[key]={...work,label:work.snow?work.title:work.pack||''}
 }
 
 const cart = Object.fromEntries(Object.keys(options).map(key => [key,0]))
@@ -762,7 +788,7 @@ function card(id) {
   const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'ink',plate:'clay',mug:'haze',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const choice=tones && options[variantKey(id,first)]
   const href='?product='+id+(tones?'&tone='+first:'')
-  const description=choice?.label || (item.snow?item.title:'')
+  const description=choice?.label || (item.snow?item.title:item.pack||'')
   const photo=choice?.photo||item.photo
   const chips=tones?`<div class="chips" role="group" aria-label="${item.name} 색상">
     ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i data-finish="${label}"></i></button>`).join('')}</div>`:''
@@ -1052,6 +1078,9 @@ function sizeGuide(id,edition){
     <p>같은 크기 2개가 한 세트예요. 두 크기를 섞어 판매하지 않아요.</p><a href="${url}">${other} 상품 보기　↗</a></details>`
 }
 const sampleQuotes={
+  shore:['둘이서 빵을 한 조각씩 먹고 빈 접시를 모아 봤어요. 사이에 생긴 선이 재밌어서 자꾸 맞춰 보게 돼요.','한쪽엔 김밥, 다른 쪽엔 단무지를 담아요. 혼자 먹을 때는 흰 것만 꺼내고요.'],
+  crest:['왼손으로 밥을 먹어서 높은 쪽을 오른쪽에 두고 써요.','다른 밥공기랑 포개기 어려워서 선반에 따로 자리를 냈어요. 옆모습이 제일 예뻐요.'],
+  stillwater:['침대 옆 작은 탁자에 책 한 권 놓고 물병이랑 컵까지 둘 자리가 생겼어요.','밤에는 잔을 옆에 내려놓고 낮에만 포개 둬요. 햇빛에 비친 파란색이 마음에 들어요.'],
   snowmini:["에스프레소 한 잔을 따르니 작은 당근 코가 더 귀여워요.","미니 두 잔을 포개서 커피 도구 옆에 세워 뒀어요."],
   snow:["두 잔을 포개 놓으니까 아침에 부엌에 들어올 때 제일 먼저 보여요.", "혼자 한 잔씩 쓰다 보니 눈사람이 되는 건 설거지 끝났을 때뿐이에요."],
   incense:["겨울마다 꺼내는 향이 있는데 올해는 눈사람 옆에 같이 뒀어요.", "재가 떨어질 자리가 필요해서 집에 있던 긴 접시를 받쳤어요."],
@@ -1206,7 +1235,7 @@ function detail(id,angle=0,direction=0) {
       </div>
       <div class="info${item.pair?" pair-info":""}">
         <h1>${item.name}</h1>
-        <div class="row"><h2>${item.pair?"2개 한 세트":item.title}</h2><span id="price" aria-live="polite">${money(item.price)}</span></div>
+        <div class="row"><h2>${item.pair?"2개 한 세트":item.pack||item.title}</h2><span id="price" aria-live="polite">${money(item.price)}</span></div>
         <p class="feel">${impressions[id]}${item.pair?'': ' '+item.intro}</p>
         <div id="configure"></div>
         <div class="purchase">
@@ -1248,7 +1277,7 @@ function detail(id,angle=0,direction=0) {
     </section>
     <section class="related"><h2>${glazed[id]?"같은 유약 라인의 다른 모양":"함께 쓰기 좋은 작품"}</h2>
       <div class="grid">${lines[lineOf(id)].filter(key=>key!==id)
-        .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
+        .sort((a,b)=>yeoul[id] && !!yeoul[a]!==!!yeoul[b] ? Number(!!yeoul[b])-Number(!!yeoul[a]) : Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
         .slice(0,4).map(card).join('')}</div></section>
     <a class="back" href="./#${lineOf(id)}">←　다른 작품 보기</a>
   </article>`
