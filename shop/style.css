@@ -123,3 +123,11 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
  .choices button {min-height:32px}
  .model {width:80px}
 }
+.signature {display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:0 0 72px}
+.signature div {padding:10%}
+.signature h2 {font:normal clamp(21px,2vw,40px) "Noto Serif CJK KR",serif}
+.signature p {margin-top:14px;line-height:1.9}
+@media(max-width:700px){
+ .signature {display:block;margin-bottom:28px}
+ #collection nav {gap:10px;flex-wrap:wrap}
+}
