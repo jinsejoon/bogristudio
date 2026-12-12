@@ -22,6 +22,15 @@ function show(title, content) {
   if (!panel.open) panel.showModal()
   panel.scrollTop = 0
 }
+function openMenu() {
+  show('bogri',`<nav class="drawer">
+    <a href="./#standard">Standard <small>기본 식기</small></a>
+    <a href="./#lab">Lab <small>실험실</small></a>
+    <button onclick="about()">보그리 소개</button><button onclick="guide()">이용 안내</button>
+    <button onclick="login()">로그인</button><a href="https://www.instagram.com/bogristudio/">Instagram ↗</a>
+  </nav>`)
+  panel.querySelectorAll('a').forEach(link=>link.onclick=()=>{panel.close(); if(link.href===location.href) main.querySelector('#catalog')?.scrollIntoView()})
+}
 function about() {
   show('보그리 스튜디오', '보그리는 매일 쓰는 그릇과 작은 오브제를 손으로 빚어요. 손에 감기는 둥근 잔 두 개의 입구를 맞대면 작은 조각이 돼요. 잔을 내려놓은 뒤에도 식탁에 두고 싶은 모양을 생각하며 만들었어요.')
 }
@@ -188,7 +197,71 @@ const drops = {
   }
 }
 
-Object.assign(works,drops)
+const standard={
+  plate:{
+    name:'보그리 접시',title:'Daily Plate',kind:'접시',price:26000,
+    spec:'원형 접시 1점 · 지름 21 × 높이 2 cm',
+    intro:'식빵 한 장과 달걀 하나가 나란히 놓이는 크기예요. 가장자리만 살짝 세우고 로고는 다섯 시 방향에 두었어요.',
+    heading:'가운데는 넓게',story:'아침에는 크루아상을, 저녁에는 구운 채소를 담아 보세요. 그릇을 다 채워도 작은 이름이 가장자리에 남아요.',
+    scene:'하늘색 테이블 위 보그리 접시에 올린 크루아상'
+  },
+  mug:{
+    name:'보그리 머그',title:'Daily Mug',kind:'머그',price:28000,
+    spec:'머그 1점 · 지름 8 × 높이 9 cm · 목표 용량 300 mL',
+    intro:'반듯하게 올라오는 몸통에 손가락이 넉넉히 들어갈 둥근 손잡이를 붙였어요.',
+    heading:'손에 쥐는 곡선',story:'손잡이 안쪽 모서리를 둥글게 다듬고 로고는 아래쪽에 작게 남겼어요. 책상 위에 두고 천천히 마시는 커피 한 잔을 생각했어요.',
+    scene:'커피를 채운 머그 손잡이를 쥔 모습'
+  },
+  rice:{
+    name:'보그리 밥공기',title:'Rice Bowl',kind:'볼',price:23000,
+    spec:'밥공기 1점 · 지름 11 × 높이 6 cm',
+    intro:'손바닥에 닿는 아래쪽은 동그랗게, 식탁에 닿는 굽은 낮게 잡았어요.',
+    heading:'매일 한 공기',story:'따뜻한 밥이 한 공기 들어갈 크기예요. 저녁을 먹고 나면 같은 그릇에 작은 귤 두 개를 담아 보세요.',
+    scene:'흰밥과 검은깨를 담은 밥공기'
+  },
+  tumbler:{
+    name:'보그리 컵',title:'Daily Cup',kind:'컵',price:21000,
+    spec:'손잡이 없는 컵 1점 · 지름 8 × 높이 9 cm · 목표 용량 250 mL',
+    intro:'손이 감기는 아래쪽에만 볼륨을 살렸어요. 장식은 바닥 가까이 작은 로고 하나예요.',
+    heading:'얼음이 들어갈 만큼',story:'얼음을 몇 알 넣고 차가운 커피를 부어 보세요. 입구는 살짝 좁아져도 큼직한 얼음이 들어가도록 구상했어요.',
+    scene:'얼음과 커피를 담은 우윳빛 컵'
+  }
+}
+const experiments={
+  eclipse:{
+    name:'한입 달 접시 세트',title:'Eclipse',kind:'접시',price:42000,
+    spec:'접시 1점과 소스 종지 1점 · 접시 지름 21 cm · 종지 지름 8 cm',
+    intro:'동그란 접시에서 한입 덜어낸 자리에 파란 종지가 들어가요. 따로 떼어 쓸 수도 있어요.',
+    heading:'소스만 한 번 더',story:'노릇하게 구운 감자를 담고 파란 종지에 케첩을 더해 보세요. 소스를 바꿀 땐 작은 종지만 주방으로 가져가면 돼요.',
+    scene:'감자와 케첩을 나눠 담은 두 조각 접시'
+  },
+  dew:{
+    name:'이슬 열매 볼',title:'Dew Bowl',kind:'볼',price:46000,
+    spec:'물 빠짐 볼 1점과 받침 1점 · 지름 15 × 높이 9 cm',
+    intro:'씻은 열매를 담는 하늘색 볼과 남은 물방울을 받는 레몬색 접시를 짝지었어요.',
+    heading:'씻고 바로 식탁으로',story:'싱크대에서 물기를 충분히 털고 받침에 올려 주세요. 동그란 발이 볼과 받침 사이에 틈을 만들어요. 구멍은 작은 솔로 씻어 주세요.',
+    scene:'딸기를 담은 구멍이 있는 볼과 노란 물받이'
+  },
+  breaktime:{
+    name:'한 모금 한입 세트',title:'Short Break',kind:'컵',price:39000,
+    spec:'에스프레소 잔 1점과 타원 받침 1점 · 목표 용량 90 mL · 받침 길이 18 cm',
+    intro:'빨간 잔을 한쪽으로 옮겼더니 마들렌 하나가 들어갈 자리가 생겼어요.',
+    heading:'한 접시에 담은 휴식',story:'짧게 내린 커피 옆에 쿠키나 초콜릿을 놓아 보세요. 잔과 접시는 따로 쓸 수 있고 서로 고정되지 않아요.',
+    scene:'분홍색 타원 받침 위 빨간 에스프레소 잔과 마들렌'
+  },
+  pour:{
+    name:'새잎 밀크 피처',title:'Green Pour',kind:'다기',price:34000,
+    spec:'작은 피처 1점 · 높이 9 cm · 목표 용량 180 mL',
+    intro:'통통한 몸통 양쪽에 뾰족한 주둥이와 초록색 손잡이를 달았어요.',
+    heading:'한 잔씩 취향대로',story:'차가운 커피 옆에 우유를 따로 내어 보세요. 주둥이를 한쪽으로 오므려 조금씩 따르는 모양을 잡았어요. 브런치에는 드레싱을 담아도 좋아요.',
+    scene:'초록색 손잡이를 잡고 아이스커피에 우유를 붓는 모습'
+  }
+}
+Object.assign(works,drops,experiments,standard)
+const lines={standard:Object.keys(standard),lab:[...Object.keys(experiments),...Object.keys(drops),'glaze','red','white','snow','berry','cherry','matcha','incense','post','moon']}
+const lineOf=id=>standard[id]?'standard':'lab'
+const lineName=id=>standard[id]?'Standard':'Lab'
+
 const options = {}
 for (const [id, work] of Object.entries(works)) {
   work.photo ??= id + '.webp'
@@ -352,14 +425,6 @@ function swipe(element, move) {
     start=null
   })
 }
-const categories = [
-  ['접시','Plates','M2 15a14 5 0 1 0 28 0a14 5 0 1 0-28 0 M2 15q3 10 14 10t14-10'],
-  ['볼','Bowls','M3 11a13 4 0 1 0 26 0a13 4 0 1 0-26 0 M3 11q0 15 13 15t13-15'],
-  ['컵','Cups','M9 7C1 14 3 29 16 29S31 14 23 7 M9 7a7 2 0 1 0 14 0a7 2 0 1 0-14 0 M10 15l1-1'],
-  ['머그','Mugs','M3 8v14q0 6 10 6t10-6V8 M3 8a10 3 0 1 0 20 0a10 3 0 1 0-20 0 M23 12C33 10 32 22 23 22'],
-  ['다기','Tea','M2 12Q4 25 16 25T30 12 M2 12a14 4 0 1 0 28 0a14 4 0 1 0-28 0 M10 25v3h12v-3'],
-  ['오브제','Objects','M16 2Q17 15 29 16Q17 17 16 30Q15 17 3 16Q15 15 16 2Z M25 3v6m-3-3h6']
-]
 // Keep the two neighbouring works visible at both ends of a collection.
 function showRail(viewer, images, index, direction=0) {
   let track=viewer.querySelector('.track')
@@ -384,7 +449,7 @@ function showRail(viewer, images, index, direction=0) {
 }
 
 function cupSeries(id,edition,preview,thumbs,angle,direction) {
-  const group=Object.hasOwn(drops,id)
+  const group=standard[id]?lines.standard:experiments[id]?Object.keys(experiments):Object.hasOwn(drops,id)
     ? [['jam','trio'],['nook','apricot'],['tide','loop']].find(pair=>pair.includes(id))
     : works[id].kind==='컵' ? ['red','white','snow'] : ['berry','cherry']
   const index=group.indexOf(id)
@@ -468,7 +533,7 @@ function home() {
     <div class="hero-copy">
       <div class="brand"><h1 aria-label="bogri"></h1></div>
       <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
-      <a href="#collection">Shop all　↓</a>
+      <a href="#catalog">Shop all　↓</a>
     </div>
     <div class="slidebar">
       <button data-step="-1" aria-label="이전 사진">←</button>
@@ -478,29 +543,28 @@ function home() {
     </div>
     <a class="feature" href="?product=glaze">고임잔 찾기　↗</a>
   </section>
-  <section id="collection">
-    <div class="row"><h2>Shop</h2><button class="all">전체</button></div>
-    <nav aria-label="작품 종류">${categories.map(([kind,title,path])=>`<button data-kind="${kind}">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg>${title}<small>${kind}</small></button>`).join('')}</nav>
-    <section id="drops">
-      <p>bogri　/　Table Series 01</p>
-      <h2>방울 식탁</h2>
-      <p>작은 동그라미 하나가 잼을 담는 자리도, 손가락을 거는 고리도 돼요.</p>
-      <div class="grid">${Object.keys(drops).map(card).join('')}</div>
-      <p class="note">디자인 시안 · AI 연출 이미지 · 가격과 치수는 기획안입니다.</p>
-    </section>
-    <h2 class="classic">Stacking Cups</h2>
-    <div class="grid first"></div>
-    <section class="palette" aria-label="시유 잔 고르기"></section>
-    <div class="more"><h2>Studio Objects</h2><div class="grid"></div></div>
+  <section id="catalog">
+    <div class="lines">
+      <button data-line="standard"><span>Standard</span><small>매일 쓰는 기본형</small><img src="mug.webp" alt=""></button>
+      <button data-line="lab"><span>Lab</span><small>형태와 유약 실험</small><img src="dew.webp" alt=""></button>
+    </div>
+    <div class="catalog-tools">
+      <nav aria-label="품목"></nav>
+      <div class="row"><span class="results" aria-live="polite"></span>
+        <select aria-label="상품 정렬"><option value="default">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select>
+      </div>
+    </div>
+    <div class="grid listing"></div>
+    <p class="note">AI 연출 이미지 · 가격과 규격은 기획안입니다.</p>
+    <section class="palette" aria-label="고임잔 고르기"></section>
     <section class="journal">
       <h2>bogri Journal</h2>
       <div>
         <a href="?product=snow#story"><img src="snow-life.webp" alt="눈사람 잔의 앞과 뒤"><h3>반 바퀴의 비밀 ↗</h3><p>두 잔의 입구를 맞대고 아래 잔만 돌려 보세요. 눈과 코가 있던 자리에 단추 세 개가 나타나요.</p></a>
-        <a href="?product=glaze&piece=PB-01#story"><img src="pb1-basic-inside.webp" alt="고임잔 안쪽의 호박빛 유약"><h3>잔 안쪽의 색 ↗</h3><p>겉은 피스타치오빛인데 안은 호박빛이에요. 고임잔을 위에서 들여다보면 보이는 작은 차이예요.</p></a>
+        <a href="?product=glaze&piece=PB-01&view=inside"><img src="pb1-basic-inside.webp" alt="고임잔 안쪽의 호박빛 유약"><h3>잔 안쪽의 색 ↗</h3><p>겉은 피스타치오빛인데 안은 호박빛이에요. 고임잔의 안쪽 사진에서 확인해 보세요.</p></a>
       </div>
     </section>
-    <p class="note">AI 연출 이미지 · 가격은 예시입니다.</p>
+
   </section>`
   startSlides()
   palette()
@@ -508,26 +572,52 @@ function home() {
   const syncHeader=()=>header.classList.toggle("solid",scrollY>32)
   window.addEventListener("scroll",syncHeader,{passive:true})
   syncHeader()
-  const filters = main.querySelectorAll('nav button')
-  const all=main.querySelector('.all')
-  const ids=['glaze', ...Object.keys(works).filter(id=>id!=='glaze')]
-  function filter(kind) {
-    filters.forEach(button => button.setAttribute('aria-pressed',button.dataset.kind===kind))
-    main.querySelector('.first').innerHTML = (kind ? ids.filter(id=>works[id].kind===kind) : ids.slice(0,4)).map(card).join('')
-    main.querySelector('#drops').hidden=!!kind
-    main.querySelector('.classic').hidden=!!kind
-    main.querySelector('.more').hidden=!!kind
-    main.querySelector('.palette').hidden=!!kind && kind!=='컵'
-    main.querySelector('.journal').hidden=!!kind
-    all.disabled=!kind
+  const section=main.querySelector('#catalog')
+  const nav=section.querySelector('nav')
+  const sort=section.querySelector('select')
+  let line,kind
+  function render() {
+    const ids=lines[line]
+    const types=['전체',...new Set(ids.map(id=>works[id].kind))]
+    if (!types.includes(kind)) kind='전체'
+    section.querySelectorAll('[data-line]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.line===line))
+    nav.innerHTML=types.map(t=>`<button aria-pressed="${kind===t}">${t}</button>`).join('')
+    const list=ids.filter(id=>kind==='전체'||works[id].kind===kind)
+    const price=id=>works[id].price??Math.min(...Object.values(works[id].sizes))
+    if (sort.value!=='default') list.sort((a,b)=>(price(a)-price(b))*(sort.value==='low'?1:-1))
+    section.querySelector('.results').textContent=(line==='lab'?'Lab':'Standard')+' · '+list.length+'개'
+    section.querySelector('.listing').innerHTML=list.map(card).join('')
+    section.querySelector('.journal').hidden=line!=='lab'||kind!=='전체'
+    section.querySelector('.palette').hidden=line!=='lab'||!['전체','컵'].includes(kind)
   }
-  main.querySelector('.more .grid').innerHTML=ids.slice(4).filter(key=>!Object.hasOwn(drops,key)).map(card).join('')
-  filters.forEach(button => button.onclick = () => filter(button.dataset.kind))
-  all.onclick=()=>filter()
-  document.querySelectorAll('a[href$="#collection"]').forEach(link=>link.onclick=()=>filter())
-  filter()
+  function readRoute() {
+    const [slug,type,order]=location.hash.slice(1).split('/')
+    line=['lab','drops'].includes(slug)?'lab':'standard'
+    kind=['전체','접시','볼','컵','머그','다기','오브제'].find(t=>encodeURIComponent(t)===type)||'전체'
+    sort.value=['low','high'].includes(order)?order:'default'
+    render()
+    if (['lab','standard','drops','collection','catalog'].includes(slug)) section.scrollIntoView()
+  }
+  function update(){
+    history.replaceState(null,'','#'+line+'/'+encodeURIComponent(kind)+'/'+sort.value)
+    render()
+  }
+  section.querySelectorAll('[data-line]').forEach(el=>el.onclick=()=>{
+    line=el.dataset.line
+    kind='전체'
+    update()
+  })
+  nav.onclick=e=>{
+    if(e.target.tagName!=='BUTTON') return
+    kind=e.target.textContent
+    update()
+    if(section.getBoundingClientRect().top<0) section.scrollIntoView()
+    nav.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
+  sort.onchange=update
+  window.addEventListener('hashchange',readRoute)
+  readRoute()
 }
-
 function rotationDemo() {
   return `<div class="demo"><div class="model" role="img">
     <div class="cup top"><b class="face"></b></div><div class="cup bottom"><b class="dots"></b></div>
@@ -658,7 +748,7 @@ function detail(id,angle=0,direction=0) {
   const edition=linked?.size || (params.get('size')==='Mini'?'Mini':'Basic')
   const other=edition==='Mini'?'Basic':'Mini'
   document.title = item.name+(item.sizes?' '+edition:'')+' · bogri'
-  const care = item.care ?? (id==='incense' ?
+  const care = standard[id] ? '은빛 테두리는 디자인 시안입니다. 금속 성분이 포함된 경우 전자레인지에 넣지 마세요. 부드러운 수세미로 손세척해 주세요.' : item.care ?? (id==='incense' ?
     '불이 붙은 향은 자리를 비우지 말고 환기해 주세요. 가연물과 어린이, 반려동물에게서 떨어진 평평한 곳에서 사용하고 재가 완전히 식은 뒤 치워 주세요.' :
     '부드러운 수세미로 하나씩 씻고 급격한 온도 변화를 피해주세요.' +
     (item.kind==='컵' && item.sizes ? ' 두 잔은 비우고 물기를 닦은 뒤 평평한 곳에서 같은 크기끼리만 포개세요. 옮길 때는 한 점씩 들어주세요.' : ''))
@@ -668,7 +758,7 @@ function detail(id,angle=0,direction=0) {
   ]
   if (item.mark) views.push({src:item.base || id+'-base.webp', alt:item.name+' 바닥의 작은 bogri 각인'})
   main.innerHTML = `<article>
-    <a href="./#${drops[id]?'drops':'collection'}" class="back">←　${drops[id]?'방울 식탁':'작품 목록'}</a>
+    <a href="./#${lineOf(id)}" class="back">←　bogri ${lineName(id)}</a>
     <section class="product">
       <div><div class="preview"><img id="photo" src="${item.photo}" alt="${views[0].alt}">
         <button aria-label="이전 사진">←</button><button aria-label="다음 사진">→</button>
@@ -677,11 +767,11 @@ function detail(id,angle=0,direction=0) {
       </div>
       <div class="info"><h1>${item.title}</h1>
         <div class="row"><h2>${item.name}</h2><span id="price" aria-live="polite">${item.sizes ? "" : money(item.price)}</span></div>
-        <p>${item.intro}</p>
+        <p>${item.intro}</p>${standard[id]?'<p class="finish">오프화이트　·　은빛 테두리</p>':''}
         <div id="configure"></div>
         <button class="action" id="add">장바구니 담기</button>
         ${item.sizes?`<a class="other-size" href="${cupUrl(id,other)}">${item.name} ${other} 보러 가기　↗</a>`:''}
-        <p class="note">${drops[id]?'제작 전 디자인 시안 · AI 연출 이미지입니다. 가격, 치수와 용량은 예상값이며 실물 테스트 전입니다.':'AI 연출 이미지 · 가격과 구성은 예시입니다.'}</p>
+        <p class="note">${(standard[id]||experiments[id]||drops[id])?'제작 전 디자인 시안 · AI 연출 이미지입니다. 가격, 치수와 용량은 예상값이며 실물 테스트 전입니다.':'AI 연출 이미지 · 가격과 구성은 예시입니다.'}</p>
         <details open><summary>제품 구성</summary><p id="spec">${item.spec || '도자기 머그 1점'}</p></details>
         <details><summary>사용과 관리</summary><p>${care}</p></details>
         <details><summary>배송과 교환</summary><p>시안에서는 주문과 배송이 진행되지 않습니다. 발송 일정과 교환 기준은 판매 시작 전에 안내할 예정입니다.</p></details>
@@ -696,7 +786,7 @@ function detail(id,angle=0,direction=0) {
       <div><h2>바닥에 남긴 작은 서명</h2><p>${item.mark}</p></div>
     </section>` : ''}
     <section class="related"><h2>함께 쓰기 좋은 작품</h2>
-      <div class="grid">${Object.keys(works).filter(key=>key!==id)
+      <div class="grid">${lines[lineOf(id)].filter(key=>key!==id)
         .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
         .slice(0,4).map(card).join('')}</div></section>
     <a class="back" href="./#collection">←　다른 작품 보기</a>
@@ -717,6 +807,10 @@ function detail(id,angle=0,direction=0) {
       thumbs.forEach(other=>other.setAttribute('aria-pressed',button===other))
     }
   })
+  if(id!=='glaze') thumbs.forEach((button,i)=>{
+    button.querySelector('img').alt=''
+    button.append(['제품','사용 모습','바닥'][i])
+  })
   if (id==='snow') bindRotation()
   if (id==='glaze') {
     main.querySelector('article').classList.add('goim')
@@ -725,6 +819,7 @@ function detail(id,angle=0,direction=0) {
     title.textContent='고임잔'
     info.querySelector('h2').textContent=edition
     info.querySelector('.row').prepend(title)
+    main.querySelector('.story').hidden=true
     const intro=info.querySelector('p')
     main.querySelector('#add').after(intro)
     thumbs.forEach((thumb,i)=>{
@@ -734,13 +829,20 @@ function detail(id,angle=0,direction=0) {
     })
     preview.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-label',i?'다음 무늬':'이전 무늬'))
     move=selectPiece(views,thumbs,edition)
+    if(params.get('view')==='inside') thumbs[1].click()
+    thumbs.forEach((btn,i)=>btn.addEventListener('click',()=>{
+      const url=new URL(location.href)
+      if(i) url.searchParams.set('view','inside')
+      else url.searchParams.delete('view')
+      history.replaceState(null,'',url)
+    }))
   }
   else if (item.sizes) {
     main.querySelector('.info h2').textContent=item.name+' · '+edition
     configure(id,item,edition)
   }
   else document.querySelector('#add').onclick = () => change(id,1)
-  if (id!=='glaze' && ['컵','머그','접시','볼'].includes(item.kind)) {
+  if (id!=='glaze' && (experiments[id] || ['컵','머그','접시','볼'].includes(item.kind))) {
     move=cupSeries(id,edition,preview,thumbs,angle,direction)
   }
 }
