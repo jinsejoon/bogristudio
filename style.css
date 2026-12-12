@@ -815,3 +815,17 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .pair-link img {-webkit-user-drag:none}
 [data-pair=white] {--glaze:#f7eddf}
 [data-pair=red] {--glaze:#cb191e}
+
+.chips [data-shade^=glaze] i,.tones [data-tone^=glaze] i {background:linear-gradient(132deg,var(--wash),var(--pool) 48%,var(--wash) 95%)}
+[data-finish="쪽빛"] {--wash:#ebf2fc;--pool:#214c9a}
+[data-finish="청옥"] {--wash:#f6cd86;--pool:#348478}
+[data-finish="비취"] {--wash:#d5ebc6;--pool:#13635e}
+[data-finish="자두"] {--wash:#f7b09e;--pool:#763458}
+[data-finish="산딸기"] {--wash:#ffd5c7;--pool:#ba3656}
+[data-finish="살구"] {--wash:#ffe0c2;--pool:#da712f}
+[data-finish="이끼"] {--wash:#d9e2a7;--pool:#455e32}
+[data-finish="올리브"] {--wash:#e9d694;--pool:#636935}
+[data-finish="물빛"] {--wash:#d1e2ff;--pool:#396dbc}
+[data-finish="캐러멜"] {--wash:#f1bc79;--pool:#903f0c}
+[data-finish="연보라"] {--wash:#f0b6d2;--pool:#98639f}
+[data-finish="꿀빛"] {--wash:#ffe5a6;--pool:#cb8215}

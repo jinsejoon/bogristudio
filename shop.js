@@ -135,21 +135,50 @@ function payment(total, item) {
 const archivedCups=['PB-01','PB-02','CC-01','CC-02','PB-03','PB-04','CC-03','CC-04']
 const glazed={}
 const formerGlaze={}
-for(const [id,name,kind,title,price,intro,legacy,selected] of [
- ['duo','두마디 컵','컵','쪽빛',35000,'흰 바탕에 쪽빛이 두 번 부풀어 올라요.','duo',1],
- ['petal','꽃잎 접시','접시','산딸기',37000,'가운데 맺힌 진분홍이 여섯 갈래로 번져요.','petal',1],
- ['tri','세모 볼','볼','물빛',32000,'세 모서리 사이에 푸른 물빛이 차올라요.','tri',1],
- ['fan','부채 머그','머그','비취',39000,'부채꼴 몸통을 따라 비취색 아래로 짙은 청록빛이 번져요.','fan',3],
- ['coupe','높은 굽잔','컵','캐러멜',38000,'캐러멜빛이 넓은 잔 아래에 맺혀요.','coupe',4],
- ['flute','꽃결 컵','컵','연보라',33000,'분홍빛이 세로로 번지고 안쪽은 연보라색으로 물들어요.','flute',3],
- ['tulip','튤립 머그','머그','살구',36000,'살구색 위로 호박빛 유약이 방울져 흘러요.','tulip',3],
- ['low','낮은 머그','머그','올리브',32000,'넓은 올리브색 띠 한가운데로 숲빛 선이 지나가요.','low',3]
-]){
-  const image=legacy+selected
+// The first finish retains the existing product URL and bag key.
+const glazeMenu={
+  duo:['두마디 컵','컵',35000,[
+    [1,'쪽빛','흰 바탕에 쪽빛이 두 번 부풀어 올라요.'],
+    [2,'청옥','잘록한 허리를 따라 꿀빛과 옥빛이 만나요.'],
+    [3,'자두','자줏빛과 복숭앗빛이 아랫마디까지 흘러요.']]],
+  petal:['꽃잎 접시','접시',37000,[
+    [1,'산딸기','가운데 맺힌 진분홍이 여섯 갈래로 번져요.'],
+    [2,'쪽빛','꽃잎 끝으로 갈수록 푸른빛이 옅어져요.'],
+    [4,'이끼','짙은 이끼색 중심에서 연둣빛 꽃잎이 펼쳐져요.']]],
+  tri:['세모 볼','볼',32000,[
+    [1,'물빛','세 모서리 사이에 푸른 물빛이 차올라요.'],
+    [2,'살구','살구빛 바탕에 붉은색이 세 갈래로 퍼져요.'],
+    [4,'비취','청록빛 사이로 옅은 연두색이 스며들어요.']]],
+  fan:['부채 머그','머그',39000,[
+    [3,'비취','비취색 아래로 짙은 청록빛이 번져요.'],
+    [1,'산딸기','둥근 손잡이 옆으로 분홍과 귤빛이 겹쳐요.'],
+    [2,'쪽빛','남빛 물결이 잔 안쪽까지 이어져요.']]],
+  coupe:['높은 굽잔','컵',38000,[
+    [4,'캐러멜','캐러멜빛이 넓은 잔 아래에 맺혀요.'],
+    [1,'산딸기','우윳빛 굽 위로 산딸기빛 유약이 짧게 흘러요.'],
+    [2,'이끼','짙은 초록 아래로 연둣빛이 비쳐요.']]],
+  flute:['꽃결 컵','컵',33000,[
+    [3,'연보라','분홍빛이 세로로 번지고 안쪽은 연보라색으로 물들어요.'],
+    [1,'쪽빛','꽃잎처럼 굽은 입구에서 쪽빛이 길게 내려와요.'],
+    [2,'꿀빛','노란 유약이 골 사이에 모여 호박빛으로 짙어져요.']]],
+  tulip:['튤립 머그','머그',36000,[
+    [3,'살구','살구색 위로 호박빛 유약이 방울져 흘러요.'],
+    [2,'쪽빛','우윳빛 사이로 파란 물길이 굽까지 이어져요.'],
+    [4,'자두','짙은 자줏빛이 연보라와 섞여 흘러내려요.']]],
+  low:['낮은 머그','머그',32000,[
+    [3,'올리브','넓은 올리브색 띠 한가운데로 숲빛 선이 지나가요.'],
+    [2,'쪽빛','짙은 파란 띠 위로 옅은 하늘색이 포개져요.'],
+    [4,'캐러멜','꿀빛과 갈색이 겹쳐 테두리 아래로 짧게 흘러요.']]]
+}
+const glazeColors={}
+for(const [id,[name,kind,price,finishes]] of Object.entries(glazeMenu)){
+  const [selected,title,intro]=finishes[0]
+  const image=id+selected
+  glazeColors[id]=Object.fromEntries(finishes.map(([n,label])=>['glaze'+n,label]))
   glazed[id]={name,kind,title,price,intro,photo:image+'.webp',life:image+'-life.webp',
-    alt:name+' · '+title,scene:name+' 위에서 본 모습',spec:name+' · '+title+' · 단품 1개'}
+    alt:name+' · '+title,scene:name+' 위에서 본 모습',spec:name+' · 단품 1개'}
   for(let n=1;n<=4;n++){
-    const key=n===1&&id==='tulip'?'berry':n===1&&id==='low'?'cherry':legacy+n
+    const key=n===1&&id==='tulip'?'berry':n===1&&id==='low'?'cherry':id+n
     formerGlaze[key]={id,name:name+' 0'+n,photo:({berry:'0',cherry:'2'}[key]||key)+'.webp',
       label:'번호별 판매 종료 · 다시 선택해 주세요',price:0,retired:true}
   }
@@ -460,9 +489,9 @@ const signatureLine={
 }
 const signatureTones={mist:'안개 하늘',butter:'버터',sage:'세이지'}
 const standardTones={ivory:'오프화이트',celadon:'청자빛',navy:'잉크 네이비',ink:'먹빛',haze:'안개 블루',clay:'테라코타'}
-const colorsFor=id=>standard[id]?standardTones:signatureLine[id]?signatureTones:null
+const colorsFor=id=>standard[id]?standardTones:signatureLine[id]?signatureTones:glazeColors[id]||null
 // Keep the original off-white cart keys for returning customers.
-const variantKey=(id,tone)=>tone==='ivory'?id:id+'-'+tone
+const variantKey=(id,tone)=>(tone==='ivory'||(glazed[id]&&tone===Object.keys(glazeColors[id])[0]))?id:id+'-'+tone
 const lineCopy={bogri:'둥근 손잡이와 흙빛 굽',standard:'얇은 은빛 선을 두른 식기',glaze:'같은 색으로 빚어도, 번지는 무늬는 저마다 달라요.',lab:'형태와 쓰임을 실험하는 그릇',season:'계절마다 꺼내는 작은 장면'}
 function visits(key){
   try {return Number(localStorage.getItem('bogri.views.'+key))||0} catch {return 0}
@@ -471,9 +500,21 @@ function tonePicker(id,preview,thumbs,views) {
   const tones=colorsFor(id)
   const names=Object.keys(tones)
   const box=main.querySelector('#configure')
-  box.innerHTML=`<div class="tones">${names.map(t=>`<button data-tone="${t}"><i></i>${tones[t]}</button>`).join('')}</div>`
+  box.innerHTML=`<div class="tones">${names.map(t=>`<button data-tone="${t}"><i data-finish="${tones[t]}"></i>${tones[t]}</button>`).join('')}</div>`
   const buttons=box.querySelectorAll('button')
   let active=0
+  let angle=0
+  function display(step=0){
+    const field=angle?'life':'photo'
+    const view=views[angle]
+    const photo=preview.querySelector('#photo')
+    photo.src=view.src
+    photo.alt=view.alt
+    thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',i===angle))
+    preview.querySelector('span').textContent=tones[names[active]]+' · '+(active+1)+' / '+names.length
+    showRail(preview,names.map(t=>options[variantKey(id,t)][field]),active,step)
+  }
+  if(glazed[id]) thumbs.forEach((button,i)=>button.onclick=()=>{angle=i;display()})
   function choose(index,step=0){
     active=(index+names.length)%names.length
     const tone=names[active]
@@ -481,9 +522,16 @@ function tonePicker(id,preview,thumbs,views) {
     const choice=options[key]
     views[0].src=choice.photo
     views[0].alt=choice.name+' · '+choice.label
-    thumbs[0].click()
-    preview.querySelector('span').textContent=choice.label+' · '+(active+1)+' / '+names.length
-    showRail(preview,names.map(t=>options[variantKey(id,t)].photo),active,step)
+    if(glazed[id]){
+      views[1]={src:choice.life,alt:views[0].alt+' 위에서 본 모습'}
+      views[0].alt+=' 옆에서 본 모습'
+      const scene=main.querySelector('#scene')
+      scene.src=views[1].src
+      scene.alt=views[1].alt
+      main.querySelector('.info h2').textContent=choice.label
+      main.querySelector('.info .feel').textContent=impressions[id]+' '+choice.intro
+    }
+    display(step)
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===active))
     bindPurchase(key)
     main.querySelector('#spec').textContent=choice.label+' · '+works[id].spec
@@ -493,8 +541,8 @@ function tonePicker(id,preview,thumbs,views) {
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>choose(i,Math.sign(i-active)))
   preview.querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-label',i?'다음 색상':'이전 색상'))
-  main.querySelector('.thumbnails').hidden=true
-  main.querySelector('#story').textContent+=' 사진은 '+Object.values(tones)[0]+' 색상이에요.'
+  main.querySelector('.thumbnails').hidden=!glazed[id]
+  if(!glazed[id]) main.querySelector('#story').textContent+=' 사진은 '+Object.values(tones)[0]+' 색상이에요.'
   choose(Math.max(0,names.indexOf(new URLSearchParams(location.search).get('tone'))))
   return step=>choose(active+step,step)
 }
@@ -540,14 +588,14 @@ const impressions={
   "puffbowl": "오므린 입구 안에 제철 과일이 소복이 모여요.",
   "puffmug": "통통한 손잡이까지 둥글어서 한결 포근한 머그예요.",
   "puffcup": "길쭉한 잔에 손가락이 머물 작은 굴곡을 남겼어요.",
-  "duo": "두 번 부푼 곡선에 푸른 물감이 번진 듯해요.",
-  "petal": "디저트를 한 입씩 덜어낼수록 분홍 꽃이 피어나요.",
+  "duo": "두 번 부푼 곡선에 물감이 번진 듯해요.",
+  "petal": "디저트를 한 입씩 덜어낼수록 꽃 한 송이가 피어나요.",
   "tri": "둥글게 다듬은 세 모서리 안에 작은 연못이 보여요.",
   "fan": "활짝 펼친 부채처럼 입구가 시원하게 열려요.",
   "coupe": "가는 굽 위에 올린 아이스크림 한 알이 돋보여요.",
-  "flute": "잔을 돌리면 꽃잎 사이로 보랏빛 그림자가 흘러요.",
-  "tulip": "봉긋한 꽃 한 송이를 닮은 따뜻한 색의 머그예요.",
-  "low": "낮게 깔린 초록 띠가 차분한 숲을 닮았어요.",
+  "flute": "잔을 돌리면 꽃잎 사이로 유약이 길게 흘러요.",
+  "tulip": "봉긋한 꽃 한 송이를 닮은 머그예요.",
+  "low": "잔을 따라 흐르는 띠가 먼 수평선 같아요.",
   "white": "우윳빛 두 잔을 포개면 작은 달 두 개가 맞닿아요.",
   "whitemini": "작은 흰 잔 두 개가 찻상 위에 사뿐히 놓여요.",
   "red": "선명한 빨강 두 개가 무채색 식탁을 깨워요.",
@@ -587,12 +635,17 @@ for (const [id, work] of Object.entries(works)) {
   const tones=colorsFor(id)
   if (tones) {
     for (const [tone,label] of Object.entries(tones)){
+      if(glazed[id]){
+        const [n,,intro]=glazeMenu[id][3].find(([n])=>tone==='glaze'+n)
+        options[variantKey(id,tone)]={...work,label,intro,photo:id+n+'.webp',life:id+n+'-life.webp'}
+        continue
+      }
       options[variantKey(id,tone)]={...work,label,photo:tone===Object.keys(tones)[0]?work.photo:id+'-'+tone+'.webp'}
     }
     continue
   }
   if (!work.sizes) {
-    options[id] = {...work, label:work.pair?'2개 한 세트':glazed[id]?work.title:''}
+    options[id] = {...work, label:work.pair?'2개 한 세트':''}
     continue
   }
   for (const [size,price] of Object.entries(work.sizes)) {
@@ -704,10 +757,10 @@ function card(id) {
   const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'ink',plate:'clay',mug:'haze',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const choice=tones && options[variantKey(id,first)]
   const href=item.sizes?cupUrl(id,'Basic'):'?product='+id+(tones?'&tone='+first:'')
-  const description=choice?.label || (item.pair?'2개 한 세트':glazed[id]?item.title:'')
+  const description=choice?.label || (item.pair?'2개 한 세트':'')
   const photo=choice?.photo||item.photo
   const chips=tones?`<div class="chips" role="group" aria-label="${item.name} 색상">
-    ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i></i></button>`).join('')}</div>`:''
+    ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i data-finish="${label}"></i></button>`).join('')}</div>`:''
   return `<div class="card ${tones?'color-card':''}" data-id="${id}">
     <div class="photos"><a href="${href}"><img src="${photo}" alt="${item.name} ${description}" loading="lazy">
     ${tones?'':`<img class="alternate" loading="lazy" src="${item.life}" alt="">`}</a>${chips}</div>
@@ -1067,14 +1120,14 @@ const sampleQuotes={
   puffbowl:["아침마다 바나나 반 개 썰고 요거트 한 국자 담아요.", "밥상에선 나물 한 가지 담아 둘 때 제일 자주 꺼내요."],
   puffmug:["둥근 손잡이 옆에 작게 찍힌 이름을 설거지할 때 처음 발견했어요.", "아침에 마실 커피를 한 잔만 내리는 날 손이 가요. 얼음을 많이 넣기엔 아담해요."],
   puffcup:["컵을 집으면 손이 잘록한 쪽으로 자연스럽게 가요.", "얼음 서너 알 넣고 보리차 따라 놓는 게 요즘 제 여름 루틴이에요."],
-  duo:["아이스티를 따를 때마다 가운데 잘록한 부분을 잡게 돼요.", "두 잔을 나란히 놓으니 쪽빛이 더 길게 내려온 쪽이 제 잔이 됐어요."],
+  duo:["아이스티를 따를 때마다 가운데 잘록한 부분을 잡게 돼요.", "두 잔을 나란히 놓으니 유약이 더 길게 내려온 쪽이 제 잔이 됐어요."],
   petal:["딸기 세 알만 올려도 꽃 한 송이가 다 피는 것 같아요.", "가운데 물든 색이 예뻐서 쿠키를 한쪽에만 놓게 되네요."],
-  tri:["오이무침을 담으니까 초록색 사이로 물빛이 살짝 올라와요.", "모서리 쪽으로 그래놀라를 모아서 한 숟갈씩 떠먹어요."],
+  tri:["오이무침을 담으니까 초록색 사이로 유약이 살짝 올라와요.", "모서리 쪽으로 그래놀라를 모아서 한 숟갈씩 떠먹어요."],
   fan:["우유 거품 위에 시나몬을 넓게 뿌려 마시는 날 꺼내요.", "잔 안쪽까지 색이 이어져서 커피를 따르기 전에 한 번씩 들여다봐요."],
-  coupe:["아이스크림 한 스쿱에 올리브유 몇 방울. 집에서도 디저트 가게 기분이 나요.", "굽 아래로 내려온 갈색이 커피 같아서 아포가토 잔으로 골랐어요."],
-  flute:["위를 내려다보면 입구가 꽃 같아요. 탄산수에 레몬 한 조각 띄워 마셔요.", "사진보다 제 잔은 분홍빛이 길게 내려와 있어요. 돌려 보면 한쪽은 거의 보라색이에요."],
-  tulip:["살구색이 진하게 모인 쪽을 앞으로 두고 아침마다 홍차를 마셔요.", "같이 고른 두 개 중에 작은 방울이 손잡이 옆에 맺힌 쪽이 제 거예요."],
-  low:["낮은 잔에 커피를 따르니 초록 띠가 눈에 더 잘 들어와요.", "잔 입구가 넓어서 저는 커피보다 수프를 조금씩 담을 때 더 좋아요."],
+  coupe:["아이스크림 한 스쿱에 올리브유 몇 방울. 집에서도 디저트 가게 기분이 나요.", "굽 아래로 흐른 무늬가 예뻐서 아포가토 잔으로 골랐어요."],
+  flute:["위를 내려다보면 입구가 꽃 같아요. 탄산수에 레몬 한 조각 띄워 마셔요.", "사진보다 제 잔은 유약이 길게 내려와 있어요. 돌려 보면 한쪽은 거의 흰색이에요."],
+  tulip:["색이 진하게 모인 쪽을 앞으로 두고 아침마다 홍차를 마셔요.", "같이 고른 두 개 중에 작은 방울이 손잡이 옆에 맺힌 쪽이 제 거예요."],
+  low:["낮은 잔에 커피를 따르니 유약의 띠가 눈에 더 잘 들어와요.", "잔 입구가 넓어서 저는 커피보다 수프를 조금씩 담을 때 더 좋아요."],
   white:["친구가 놀러 오면 포개 둔 잔을 나눠서 보리차를 따라요.", "두 잔이 한 세트라 신혼집 선물로 골랐어요. 포개는 방법도 카드에 그려 줬어요."],
   whitemini:["떡 한 조각 옆에 작은 잔 두 개를 놓고 차를 나눴어요.", "베이직이랑 고민하다 미니로 골랐는데 여러 번 우려 마시는 차에 잘 맞아요."],
   red:["크리스마스에 쓰려고 골랐는데 여름에도 아이스 매실차를 담아 마셔요.", "빨간 잔 둘을 나란히 두면 체리 같고 포개면 작은 조각 같아요."],
