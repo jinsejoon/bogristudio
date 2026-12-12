@@ -293,7 +293,6 @@ button.action {background:var(--ink);border-radius:5px}
  #configure .pieces {margin:10px 0;gap:4px}
  #configure .pieces span {font-size:12px;padding:2px}
  .pieces img {margin:0 auto 2px;width:min(100%,9svh)}
- .goim #add {margin-top:4px}
  .goim .selection {min-height:62px}
 }
 .palette .preview {scroll-margin-top:66px}
@@ -419,7 +418,6 @@ article:not(.goim) .thumbnails {justify-content:center;gap:6px}
 article:not(.goim) .thumbnails img {display:none}
 article:not(.goim) .thumbnails button {border-radius:25px;min-height:40px;width:auto;padding:4px 16px;font-size:13px;opacity:1;background:#f0f2f0}
 article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);color:white;outline:0}
-.goim .thumbnails {position:static;transform:none;justify-content:center;margin:6px auto}
 .goim .thumbnails button {height:40px;width:72px}
 @media(max-width:900px) {
 }
@@ -429,7 +427,6 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
  .product .series {padding:8px 0}
  .info h1 {font-size:32px}
  .info .row {margin:10px 0}
- .goim .thumbnails {margin-bottom:0}
 }
 .series img {transform:none;object-fit:cover}
 @media(max-width:900px){
@@ -463,4 +460,40 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 @media(max-width:520px) {
  .lines button {font-size:clamp(15px,4.3vw,19px);gap:5px;min-height:44px;padding-bottom:12px}
  .lines svg {width:1em}
+}
+
+/* Product selection and checkout */
+.goim .thumbnails {bottom:12px;padding:3px;margin:0;background:#fffffff2;box-shadow:0 1px 8px #0002}
+.goim .thumbnails button {width:61px;height:34px;font-size:13px}
+.goim #configure .pieces {margin:20px auto 16px;gap:18px}
+.goim #configure .pieces span {width:clamp(48px,14vw,64px);height:auto;aspect-ratio:1}
+.goim #configure .pieces img {transform:none}
+.goim .selection {display:grid;gap:6px;justify-items:center;margin:0 auto;max-width:420px}
+.goim .selection strong {font:650 19px/1.4 Pretendard,sans-serif;margin:0}
+.goim .selection>span {border:0!important;padding:0 6px!important;color:#646a67;font-size:14px!important;line-height:1.65;min-height:3.3em;text-wrap:balance}
+.purchase {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+.goim .purchase {margin-top:14px}
+.purchase button {border:1px solid var(--ink);border-radius:7px;min-height:54px;font-weight:600;font-size:15px;color:var(--ink)}
+.purchase #buy {background:var(--ink);color:white}
+.info .other-size {border:0;padding:16px 0 0;font-size:13px;color:#525e5c}
+.product-guide {margin-top:42px}
+.product-guide h3 {font:650 18px/1.4 Pretendard,sans-serif;margin-bottom:14px}
+.product-guide summary {display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dcdedb;padding:18px 0;list-style:none;font-size:15px;font-weight:500}
+.product-guide summary::-webkit-details-marker {display:none}
+.product-guide summary:after {content:'+';font:400 22px/1 DM}
+.product-guide details[open] summary:after {content:'−'}
+.product-guide details:last-of-type {border-bottom:1px solid #dcdedb}
+.product-guide details p {margin:0 0 20px;line-height:1.85;color:#525b58;max-width:42em}
+.product-guide .note {margin:16px 0 0;color:#737773}
+.goim .related {border-top:0;margin-top:52px;padding-top:0}
+.checkout-total {display:flex;justify-content:space-between;margin:20px 0 12px;font-size:16px}
+.checkout-item img {width:80px;border-radius:6px}
+@media(max-width:700px) {
+ .goim .thumbnails {bottom:10px}
+ .goim #configure .pieces {gap:14px}
+ .goim .selection strong {font-size:17px}
+ .goim .selection>span {font-size:13px!important}
+ .purchase button {font-size:14px;min-height:50px}
+ .product-guide {margin-top:34px}
+ .goim .related h2 {font-size:20px}
 }
