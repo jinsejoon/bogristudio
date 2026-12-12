@@ -53,7 +53,7 @@ function findWork(){
     const ids=q?Object.values(lines).flat().filter(id=>{
       const w=works[id]
       return normalize([w.name,w.kind,w.title,lineName(id),...Object.values(colorsFor(id)||{})].join(' ')).includes(q)
-    }):['duo1','petal1','meadow','pot','white']
+    }):['white','snow','puffmug','plate','tulip']
     list.innerHTML=`<p>${q?'검색 결과 '+ids.length+'개':'추천 상품'}</p>`+ids.map(id=>{
       const w=works[id]
       const tone=Object.entries(colorsFor(id)||{}).find(([,label])=>q&&normalize(label).includes(q))?.[0]
@@ -390,9 +390,6 @@ const experiments={
   }
 }
 const signatureLine={
-  pedestal:{name:'동글 굽접시',title:'Petit Stand',kind:'접시',price:45000,
-    spec:'굽접시 1개 · 지름 16 × 높이 9 cm',intro:'동그란 공 위에 접시를 얹었어요. 작은 케이크 하나에도 자리를 내어 주고 싶어서요.',
-    heading:'한 조각만큼 높게',story:'케이크를 잘라 한 조각씩 올려 보세요. 옆에 둔 커피잔과 높이가 달라 작은 식탁에서도 디저트가 잘 보여요.',scene:'딸기 케이크를 올린 굽접시'},
   pot:{name:'동그라미 찻주전자',title:'Round Pot',kind:'다기',price:68000,
     spec:'주전자와 뚜껑 각 1개 · 높이 12 cm · 목표 용량 420 mL',intro:'둥근 몸통 한쪽에 손가락이 들어갈 작은 원을 붙였어요. 뚜껑 꼭지도 같은 모양이에요.',
     heading:'한 잔씩 나란히',story:'둘이서 차를 나눠 마실 때를 생각한 크기예요. 뚜껑을 내려놓으면 주둥이와 손잡이가 한 줄에 놓여요.',scene:'작은 찻잔과 둥근 주전자',
@@ -500,14 +497,86 @@ function tonePicker(id,preview,thumbs,views) {
 }
 Object.assign(works,additions,drops,experiments,standard,signatureLine,glazed,pairs,holiday,vases)
 const lineLabels={bogri:'Bogri',standard:'Standard',lab:'Lab',glaze:'Glaze',season:'Season'}
+const impressions={
+  "snow": "잔을 돌리면 당근 코 대신 동그란 단추가 보여요.",
+  "incense": "빨간 모자 곁으로 가느다란 향 연기가 피어올라요.",
+  "matcha": "연둣빛 말차 옆에 작은 눈사람이 앉아 있어요.",
+  "post": "여행지 엽서 한 장이면 책상이 작은 우체국이 돼요.",
+  "moon": "남색 밤하늘에 반지 하나가 달의 궤도를 그려요.",
+  "hills": "노란 언덕 두 개에 아침 식탁이 환해져요.",
+  "meadow": "푸른 수평선 위로 꽃 다섯 송이가 나란히 서요.",
+  "toast": "둥근 아치 사이로 노릇한 빵이 고개를 내밀어요.",
+  "herb": "연둣빛 테두리에 크고 작은 구멍이 리듬을 만들어요.",
+  "taco": "잔잔한 물결 두 줄이 타코를 살짝 받쳐 줘요.",
+  "quill": "종이를 접은 듯한 주름마다 옅은 그림자가 져요.",
+  "beak": "쪼르르 따를 때마다 작은 새가 고개를 숙여요.",
+  "peanut": "동글동글 이어진 두 자리에 간식 두 가지를 담아요.",
+  "arch": "남색 아치 아래로 작은 해가 지는 책장이에요.",
+  "jam": "빵 한 조각 옆에 빨간 잼 한 방울이 콕 찍혀요.",
+  "trio": "완두콩 세 알처럼 굽이치는 긴 접시예요.",
+  "nook": "테두리가 살짝 낮아진 곳에 숟가락이 쉬어 가요.",
+  "apricot": "노란 볼 양옆에 봉긋한 살구 두 알이 달렸어요.",
+  "tide": "넓게 퍼진 우유 거품 아래로 허리가 쏙 들어가요.",
+  "loop": "연분홍 몸통에 빨간 고리 하나가 선명해요.",
+  "eclipse": "푸른 종지가 쏙 들어가면 보름달이 돼요.",
+  "dew": "작은 발로 서 있는 볼에 알록달록한 열매가 어울려요.",
+  "breaktime": "분홍 접시 위 빨간 잔 옆에 과자 한 조각이 어울려요.",
+  "pour": "우윳빛 몸통에 싱그러운 초록 손잡이가 돋아나요.",
+  "oval": "길게 뻗은 은빛 선을 따라 한입거리가 나란히 놓여요.",
+  "square": "둥글린 네 귀퉁이가 네모난 선을 부드럽게 풀어 줘요.",
+  "plate": "얇은 은빛 테두리 안에 아침 한 끼가 정갈하게 담겨요.",
+  "mug": "반듯한 몸통과 둥근 손잡이가 차분하게 어울려요.",
+  "rice": "낮은 굽 위에 따뜻한 밥 한 공기가 오롯이 담겨요.",
+  "tumbler": "아래가 살짝 부푼 곡선이 손안에 포근히 들어와요.",
+  "pot": "동그란 뚜껑 꼭지가 차를 따를 때마다 살짝 기울어요.",
+  "cloud": "구름을 닮은 곡선이 과일 한 조각을 감싸요.",
+  "bird": "버터 위에 작은 새 한 마리가 잠시 내려앉았어요.",
+  "leaf": "끝이 살짝 말린 잎 한 장에 수저를 내려놓아요.",
+  "twins": "키가 다른 두 송이가 어깨를 맞대고 서요.",
+  "bogripitcher": "통통한 몸통에서 부리만 살짝 뾰족해요.",
+  "bogrisoup": "두 귀가 달린 듯한 볼을 양손으로 감싸 보세요.",
+  "bogrisugar": "큰 동그라미 위에 작은 동그라미가 올라앉았어요.",
+  "puffplate": "빵처럼 부푼 테두리가 디저트를 둥글게 감싸요.",
+  "puffbowl": "오므린 입구 안에 제철 과일이 소복이 모여요.",
+  "puffmug": "통통한 손잡이까지 둥글어서 한결 포근한 머그예요.",
+  "puffcup": "길쭉한 잔에 손가락이 머물 작은 굴곡을 남겼어요.",
+  "duo": "두 번 부푼 곡선에 푸른 물감이 번진 듯해요.",
+  "petal": "디저트를 한 입씩 덜어낼수록 분홍 꽃이 피어나요.",
+  "tri": "둥글게 다듬은 세 모서리 안에 작은 연못이 보여요.",
+  "fan": "활짝 펼친 부채처럼 입구가 시원하게 열려요.",
+  "coupe": "가는 굽 위에 올린 아이스크림 한 알이 돋보여요.",
+  "flute": "잔을 돌리면 꽃잎 사이로 보랏빛 그림자가 흘러요.",
+  "tulip": "봉긋한 꽃 한 송이를 닮은 따뜻한 색의 머그예요.",
+  "low": "낮게 깔린 초록 띠가 차분한 숲을 닮았어요.",
+  "white": "우윳빛 두 잔을 포개면 작은 달 두 개가 맞닿아요.",
+  "whitemini": "작은 흰 잔 두 개가 찻상 위에 사뿐히 놓여요.",
+  "red": "선명한 빨강 두 개가 무채색 식탁을 깨워요.",
+  "redmini": "작은 빨간 잔을 나란히 두면 체리 두 알 같아요.",
+  "cane": "사탕 지팡이 두 개가 연말 식탁에 장난기를 더해요.",
+  "cottage": "붉은 지붕 아래 네 칸 창에 따뜻한 불빛이 번져요.",
+  "ribbon": "빨간 리본을 잡으면 매일 아침이 선물 같아요.",
+  "fir": "별 하나를 들어 올리면 트리 속 간식이 보여요.",
+  "stardish": "빨간 선을 따라가면 둥근 별 하나가 그려져요.",
+  "orbit": "비워 둔 동그라미 옆으로 파란 행성이 떠 있어요.",
+  "crescent": "초승달 한쪽 끝에서 가느다란 가지가 뻗어요.",
+  "swell": "아래로 갈수록 커지는 파문이 꽃 한 송이를 받쳐요.",
+  "fold": "잎이 겹치듯 접힌 입구에 빛과 그늘이 나뉘어요."
+}
+// Keep the original pieces first unless the shopper selects a sort.
 const lines={
+  bogri:['puffplate','puffbowl','puffmug','puffcup','bogripitcher','bogrisoup','bogrisugar','bird','leaf','twins','pot','cloud'],
+  standard:['plate','mug','rice','tumbler','oval','square'],
+  lab:[...Object.keys(pairs),'matcha','post','moon',...Object.keys(drops),...Object.keys(experiments),...Object.keys(vases),'beak','peanut','arch','hills','meadow','toast','herb','taco','quill'],
+  glaze:['tulip','low','coupe','flute','duo','petal','tri','fan'],
+  season:['snow','incense',...Object.keys(holiday)]
+}
+const newest={
   bogri:Object.keys(signatureLine),
   standard:Object.keys(standard),
-  lab:[...Object.keys(additions),...Object.keys(pairs),...Object.keys(vases),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
+  lab:[...Object.keys(additions),...Object.keys(vases),...Object.keys(pairs),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon'],
   glaze:Object.keys(glazed),
   season:[...Object.keys(holiday),'snow','incense']
 }
-const latestLab=[...Object.keys(additions),...Object.keys(vases),...Object.keys(pairs),...Object.keys(experiments),...Object.keys(drops),'matcha','post','moon']
 const lineOf=id=>Object.keys(lines).find(line=>lines[line].includes(id))
 const lineName=id=>lineLabels[lineOf(id)]
 
@@ -541,6 +610,10 @@ try {
   if (saved) {
     for (const key in cart) {
       if (Number.isInteger(saved[key]) && saved[key] >= 0 && saved[key] <= 99) cart[key] = saved[key]
+    }
+    if (['pedestal','pedestal-mist','pedestal-butter','pedestal-sage'].some(key=>saved[key]>0)){
+      cart.pedestal=1
+      options.pedestal={name:'이전 상품',label:'판매 종료 · 장바구니에서 삭제해 주세요',photo:'pedestal.webp',price:0,retired:true}
     }
     // Each former pairing contained one Mini above one Basic.
     for (const [key,n] of Object.entries(saved)) {
@@ -623,14 +696,15 @@ function card(id) {
   const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'ink',plate:'clay',mug:'haze',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const choice=tones && options[variantKey(id,first)]
   const href=item.sizes?cupUrl(id,'Basic'):'?product='+id+(tones?'&tone='+first:'')
-  const description=choice?.label || (item.pair?'2개 한 세트':item.title)
+  const description=choice?.label || (item.pair?'2개 한 세트':glazed[id]?item.title:'')
   const photo=choice?.photo||item.photo
   const chips=tones?`<div class="chips" role="group" aria-label="${item.name} 색상">
     ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i></i></button>`).join('')}</div>`:''
   return `<div class="card ${tones?'color-card':''}" data-id="${id}">
     <div class="photos"><a href="${href}"><img src="${photo}" alt="${item.name} ${description}" loading="lazy">
     ${tones?'':`<img class="alternate" loading="lazy" src="${item.life}" alt="">`}</a>${chips}</div>
-    <a href="${href}" class="caption"><h3>${item.name}</h3><small aria-live="polite">${description}</small>
+    <a href="${href}" class="caption"><h3>${item.name}</h3><p class="feel">${impressions[id]}</p>
+    ${description?`<small aria-live="polite">${description}</small>`:''}
     ${item.sizes?'':`<span>${money(item.price)}</span>`}</a>
     ${item.sizes?Object.keys(item.sizes).map(size=>`<a class="size-link" href="${cupUrl(id,size)}">${size}<span>${money(item.sizes[size])} ↗</span></a>`).join(''):''}
     </div>`
@@ -769,7 +843,7 @@ function home() {
     <div class="catalog-tools">
       <nav aria-label="품목"></nav>
       <div class="row"><span class="results" aria-live="polite"></span>
-        <select aria-label="상품 정렬"><option value="base" hidden>정렬</option><option value="new">최신순</option><option value="popular">인기순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select>
+        <select aria-label="상품 정렬"><option value="base">기본순</option><option value="new">최신순</option><option value="popular">인기순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select>
       </div>
     </div>
     <div class="grid listing"></div>
@@ -785,7 +859,7 @@ function home() {
   const sort=section.querySelector('select')
   let line,kind
   function render() {
-    const ids=sort.value==='new'&&line==='lab'?latestLab:lines[line]
+    const ids=sort.value==='new'?newest[line]:lines[line]
     nav.classList.toggle('many',line==='lab'||line==='bogri')
     nav.setAttribute('aria-label','품목')
     const types=line==='glaze'?['전체','접시','머그','볼','컵']:['전체',...new Set(ids.map(id=>works[id].kind))]
@@ -921,7 +995,6 @@ const sampleQuotes={
   mug:["아침에 드립백 하나 걸쳐서 커피 내려 마시는 잔이에요.", "창가 자리에서 보면 컵 가장자리에 가느다랗게 빛이 돌아요."],
   rice:["콩밥 위에 깨를 솔솔 뿌리면 얇은 테두리랑 잘 어울려요.", "밥공기로 골랐는데 요즘은 저녁에 아이스크림도 여기 퍼 먹어요."],
   tumbler:["물 한 잔 마시려고 꺼냈다가 하루 종일 책상에 두고 써요.", "손잡이가 없어서 작은 쟁반에 두 개를 나란히 놓기 좋아요."],
-  pedestal:["생일에 조각 케이크 하나만 올렸는데도 제법 분위기가 났어요.", "굽이 있어서 찬장 맨 아래 칸보다는 위쪽에 따로 두고 있어요."],
   pot:["저녁 먹고 둘이 차 한 잔씩 나누는 시간이 생겼어요.", "주둥이 씻을 작은 솔을 하나 마련해 두니 편하네요."],
   cloud:["납작복숭아를 얇게 썰어서 곡선을 따라 늘어놓았어요.", "사진 찍을 때 접시를 조금씩 돌려 보게 돼요. 양쪽 끝 모양이 달라요."],
   bird:["버터 먹는 날엔 제가 먼저 작은 새를 들어 올려요.", "뚜껑을 옆에 내려놓고 비스킷 몇 개 올리면 또 다른 접시 같아요."],
@@ -973,7 +1046,6 @@ function detail(id,angle=0,direction=0) {
     glazed[id]?'도자기 · 겹쳐 바른 유약이 굴곡을 따라 흐르면서 색이 짙어지거나 옅어져요.':'도자기 · 손으로 다듬은 가장자리와 유약이 고인 부분은 빛에 따라 색과 광택이 달라 보여요.'
   const usage=item.usage|| (item.pair?'수량 1은 잔 2개, 수량 2는 잔 4개예요. 두 잔의 입구를 맞대어 포갤 수 있어요.':
     glazed[id]?'한 개씩 판매해요. 여러 개를 주문하시면 같은 색 안에서 서로 다른 무늬를 만나실 수 있어요.':{
-    pedestal:'지름은 바깥 테두리까지 잰 값이에요. 무게가 한쪽에 쏠리지 않게 음식을 가운데 놓아 주세요.',
     pot:'높이는 뚜껑을 포함해요. 물을 따를 때는 뚜껑을 잡고 천천히 기울여 주세요.',
     cloud:'가장 넓은 두 곳을 기준으로 잡은 길이예요. 가장자리 굴곡만큼 안쪽은 작아요.',
     beak:'입구가 열려 있는 소스병이에요. 한 끼 분량을 덜어 쓰고 남은 소스는 따로 보관해 주세요.',
@@ -1054,7 +1126,7 @@ function detail(id,angle=0,direction=0) {
       <div class="info${item.pair?" pair-info":""}">
         <h1>${item.name}</h1>
         <div class="row"><h2>${item.pair?"2개 한 세트":item.title}</h2><span id="price" aria-live="polite">${item.sizes ? "" : money(item.price)}</span></div>
-        ${item.pair?'':`<p>${item.intro}</p>`}
+        <p class="feel">${impressions[id]}${item.pair?'': ' '+item.intro}</p>
         ${glazed[id]?'<div class="glaze-note"><strong>같은 색, 저마다 다른 무늬</strong><p>가마 안에서 유약이 흐르는 길은 매번 조금씩 달라요. 사진은 대표 예시로, 받아보실 제품은 색의 농도와 번진 자리가 다를 수 있어요.</p><p>나란히 놓으면 둘 중 내 것을 금방 알아볼 수 있을 거예요.</p></div>':''}
         <div id="configure"></div>
         ${sizeGuide(id,edition)}
@@ -1148,7 +1220,8 @@ if(product==='glaze'||(['red','white'].includes(product)&&route.searchParams.has
   route.searchParams.set('product',product)
   history.replaceState(null,'',route)
 }
-if(Object.hasOwn(formerGlaze,product)) location.replace('?product='+formerGlaze[product].id)
+if(product==='pedestal') location.replace('./#bogri')
+else if(Object.hasOwn(formerGlaze,product)) location.replace('?product='+formerGlaze[product].id)
 else if (product==='palette'||archivedCups.includes(product)) location.replace('./#glaze')
 else if (Object.hasOwn(works,product)) detail(product)
 else if (route.searchParams.has('about')) about()
