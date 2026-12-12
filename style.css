@@ -777,3 +777,21 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .card .photos:has([data-shade=ink]) {background:transparent}
 .card .photos:has([data-shade=ink]) img {border-radius:13px}
 .card .photos:has([data-shade=ink]) + .caption {margin-top:5px}
+
+.detail-links {display:flex;gap:24px;justify-content:center;margin-top:10px}
+.detail-links a {font:500 14px/44px Pretendard;color:#495851}
+.product-guide,.samples {scroll-margin-top:92px;margin:0 auto 64px;max-width:940px;word-break:keep-all}
+.product-guide h2,.samples h2 {font:620 clamp(21px,2.3vw,30px)/1.35 Pretendard;letter-spacing:-.04em;margin:0 0 12px}
+.product-guide #spec,.product-guide .metric,.samples>p {font-size:15px;line-height:1.7;color:#49544d;margin:0 0 5px}
+.product-guide details:first-of-type {margin-top:22px}
+.sample-list {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.sample-list blockquote {display:flex;flex-direction:column;justify-content:space-between;background:#f4f3ec;border-radius:15px;margin:0;padding:26px}
+.sample-list p {font-size:16px;line-height:1.8;letter-spacing:-.02em;margin:0 0 20px}
+.sample-list small {font-size:13px;color:#596560}
+@media(max-width:700px){
+ .samples,.product-guide {scroll-margin-top:74px;margin-bottom:44px}
+ .sample-list {grid-template-columns:1fr;gap:10px;margin-top:16px}
+ .sample-list blockquote {padding:19px}
+ .sample-list p {font-size:15px;margin-bottom:12px}
+ .samples>p,.product-guide #spec,.product-guide .metric {font-size:14px}
+}
