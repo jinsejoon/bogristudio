@@ -29,7 +29,7 @@ function show(title, content) {
   panel.scrollTop = 0
 }
 function openMenu() {
-  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 형태 실험',season:'계절의 도자기'}
+  const descriptions={bogri:'시그니처',standard:'기본 식기',glaze:'유약의 번짐',lab:'포개잔 · 딤플',season:'계절의 도자기'}
   show('bogri',`<nav class="drawer" aria-label="전체 메뉴">
     <p>쓰고 나서도 곁에 두고 싶은 모양</p><button class="find-menu" onclick="findWork()">상품 검색 <span>↗</span></button>
     <div class="menu-lines">${Object.entries(lineLabels).map(([key,label])=>
@@ -252,13 +252,13 @@ const works = {
   ...Object.fromEntries(['Basic','Mini'].map(size=>{
     const id=size==='Mini'?'snowmini':'snow'
     return [id,{
-      name:'눈사람 잔 – '+size,title:'단품 1개',kind:'컵',snow:true,size,price:size==='Mini'?20000:28000,
-      photo:id+'-face.webp',life:id+'-back.webp',base:'snow-base.webp',spec:'눈사람 잔 · '+size+' · 단품 1개',
-      intro:'한 잔씩 판매해요. 같은 크기의 잔 두 개를 포개면 눈사람이 완성돼요.',
+      name:'눈사람 잔 – '+size,title:'2개 한 세트',kind:'컵',snow:true,size,price:size==='Mini'?40000:56000,
+      photo:id+'-set.webp',life:'snow.webp',base:'snow-base.webp',spec:'눈사람 잔 · '+size+' · 2개 한 세트',
+      intro:'같은 크기의 두 잔이 한 세트예요. 입구를 맞대면 눈사람이 완성돼요.',
       heading:'얼굴 하나, 단추 세 개',story:'윗잔을 뒤집고 아래 잔은 반 바퀴 돌려 보세요. 얼굴 아래로 단추가 쪼르르 나타나요.',
       mark:'위쪽 잔을 뒤집어 눈사람을 완성하면 머리 꼭대기에 숨겨 둔 이름이 보여요.',
-      alt:size+' 눈사람 잔 앞면',scene:size+' 눈사람 잔 뒷면의 단추 세 개',
-      usage:'같은 크기의 잔 두 개를 따로 구매해야 포갤 수 있어요. 표시 가격은 잔 하나 기준이에요.'
+      alt:size+' 눈사람 잔 두 개를 나란히 놓은 모습',scene:'같은 크기의 잔 두 개를 포개 만든 눈사람',
+      usage:'수량 1은 잔 2개, 수량 2는 잔 4개예요. 각 잔의 앞면에는 얼굴, 뒷면에는 단추 세 개가 있어요.'
     }]
   })),
   incense: {
@@ -622,7 +622,7 @@ const impressions={
 const originals={
   bogri:['puffplate','puffbowl','puffmug','puffcup'],
   standard:['plate','mug','rice','tumbler'],
-  lab:[...Object.keys(pairs),'matcha','post','moon'],
+  lab:[...Object.keys(pairs),'dimplecup','dimplebowl','dimplemug','matcha','post','moon'],
   glaze:['tulip','low'],
   season:['snow','snowmini','incense']
 }
@@ -660,8 +660,8 @@ for (const [id, work] of Object.entries(works)) {
     }
     continue
   }
-  const key=work.snow?'snow-'+work.size:id
-  options[key]={...work,label:work.snow?'단품 1개':''}
+  const key=work.snow?'snow-set-'+work.size:id
+  options[key]={...work,label:work.snow?work.title:''}
 }
 
 const cart = Object.fromEntries(Object.keys(options).map(key => [key,0]))
@@ -712,8 +712,9 @@ try {
           photo:glaze[1]+'.webp', retired:true
         }
         cart[key] = n
-      } else if(key==='snow') {
-        for(const size of ['Mini','Basic']) cart['snow-'+size]=Math.min(99,cart['snow-'+size]+n)
+      } else if(['snow','snow-Basic','snow-Mini'].includes(key)) {
+        options[key]={name:'이전 눈사람 잔 구성',label:'단품 판매 종료 · 세트를 다시 선택해 주세요',price:0,photo:key==='snow-Mini'?'snowmini-face.webp':'snow-face.webp',retired:true}
+        cart[key]=1
       }
     }
   } else {
@@ -761,7 +762,7 @@ function card(id) {
   const first=({pot:'butter',cloud:'sage',rice:'navy',tumbler:'celadon',square:'ink',plate:'clay',mug:'haze',bogrisoup:'butter',leaf:'sage',puffplate:'sage',puffcup:'butter'})[id]||Object.keys(tones||{})[0]
   const choice=tones && options[variantKey(id,first)]
   const href='?product='+id+(tones?'&tone='+first:'')
-  const description=choice?.label || (item.snow?'단품 1개':'')
+  const description=choice?.label || (item.snow?item.title:'')
   const photo=choice?.photo||item.photo
   const chips=tones?`<div class="chips" role="group" aria-label="${item.name} 색상">
     ${Object.entries(tones).map(([key,label])=>`<button data-shade="${key}" aria-label="${label}" title="${label}" aria-pressed="${key===first}"><i data-finish="${label}"></i></button>`).join('')}</div>`:''
@@ -1004,7 +1005,7 @@ function home() {
 function rotationDemo() {
   return `<div class="demo"><div class="model" role="img">
     <div class="cup top"><b class="face"></b></div><div class="cup bottom"><b class="dots"></b></div>
-  </div><div class="choices"><strong>같은 크기 두 점 · 별도 구매</strong>
+  </div><div class="choices"><strong>같은 크기 2개 한 세트</strong>
     ${['위쪽','아래쪽'].map(size => `<div><span>${size}</span><button class="turn">반 바퀴 돌리기 ↻</button></div>`).join('')}
     <small aria-live="polite"></small></div></div>`
 }
@@ -1048,7 +1049,7 @@ function sizeGuide(id,edition){
     <img src="${photo}.webp" alt="${order}"><p>${order} · 비교용 사진</p>
     <table><caption>잔 1개 기준 · 제작 목표치</caption><thead><tr><th>사이즈</th><th>최대 지름</th><th>높이</th><th>용량</th></tr></thead>
     <tbody>${sizes.map(([d,h,v],i)=>`<tr class="${names[i]===edition?'current':''}"><th scope="row">${names[i]}</th><td>${d} cm</td><td>${h} cm</td><td>${v} mL</td></tr>`).join('')}</tbody></table>
-    <p>${item.pair?'같은 크기 2개가 한 세트예요. 두 크기를 섞어 판매하지 않아요.':'사진은 크기 비교용이며 판매 구성은 잔 1개예요.'}</p><a href="${url}">${other} 상품 보기　↗</a></details>`
+    <p>같은 크기 2개가 한 세트예요. 두 크기를 섞어 판매하지 않아요.</p><a href="${url}">${other} 상품 보기　↗</a></details>`
 }
 const sampleQuotes={
   snowmini:["에스프레소 한 잔을 따르니 작은 당근 코가 더 귀여워요.","미니 두 잔을 포개서 커피 도구 옆에 세워 뒀어요."],
@@ -1270,15 +1271,15 @@ function detail(id,angle=0,direction=0) {
   })
   thumbs.forEach((button,i)=>{
     button.querySelector('img').alt=''
-    button.append(item.snow?['앞면','뒷면','바닥'][i]:item.pair?['나란히','포개서'][i]:glazed[id]?['옆에서','위에서'][i]:['제품','사용 모습','바닥'][i])
+    button.append(item.snow?['나란히','포개서','바닥'][i]:item.pair?['나란히','포개서'][i]:glazed[id]?['옆에서','위에서'][i]:['제품','사용 모습','바닥'][i])
   })
   if(item.snow){
     bindRotation()
-    main.querySelector('.choices strong').textContent=edition+' 두 잔 · 별도 구매'
+    main.querySelector('.choices strong').textContent=edition+' 2개 한 세트'
     main.querySelector('.model').classList.toggle('mini',edition==='Mini')
   }
   if(colorsFor(id)) move=tonePicker(id,preview,thumbs,views)
-  else bindPurchase(item.snow?'snow-'+edition:id)
+  else bindPurchase(item.snow?'snow-set-'+edition:id)
   function zoom(){
     show(photo.alt,`<button class="zoom-view" aria-label="사진 확대 또는 축소"><img src="${photo.getAttribute('src')}" alt="${photo.alt}"></button>`)
     const zoomer=panel.querySelector('.zoom-view')
