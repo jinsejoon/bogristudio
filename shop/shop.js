@@ -227,7 +227,19 @@ function basket() {
 countItems()
 
 const main = document.querySelector('main')
+function cupUrl(id,size) {
+  return '?product='+id+'&size='+size
+}
 function card(id) {
+  if (works[id].sizes) {
+    const item=works[id]
+    return `<div class="card duo">
+      <a href="${cupUrl(id,'Basic')}"><div class="photos"><img src="${id==='glaze'?'glaze.webp':item.photo}" alt="${item.name}">
+      <img class="alternate" src="${item.life}" alt=""></div>
+      <div class="row"><h3>${item.title}</h3></div>${item.name}</a>
+      ${['Basic','Mini'].map(size=>`<a class="size-link" aria-label="${item.name} ${size}" href="${cupUrl(id,size)}">${size}<span>${money(item.sizes[size])} ↗</span></a>`).join('')}
+    </div>`
+  }
   const item = works[id]
   return `<a class="card" href="?product=${id}">
     <div class="photos"><img src="${item.photo}" alt="${item.alt || item.name}">
@@ -256,15 +268,6 @@ function startSlides() {
       photo.classList.toggle('active',index===i)
       photo.setAttribute('aria-hidden',index!==i)
     })
-    const link=hero.querySelector('.feature')
-    const id=['white','moon','glaze'][index]
-    hero.querySelector('.hero-copy p').innerHTML=[
-      '한 잔씩 쓰고,<br>둘을 포개면 오브제.',
-      '반지를 걸어 두는<br>작은 초승달.',
-      '유약이 고인 자리에<br>저마다 다른 무늬.'
-    ][index]
-    link.href='?product='+id
-    link.textContent=works[id].name+'　↗'
     hero.querySelector('.slidebar span').textContent = String(index+1).padStart(2,'0')
   }
   hero.querySelectorAll('[data-step]').forEach(button => {
@@ -278,7 +281,6 @@ function startSlides() {
     schedule()
   }
   swipe(hero,step=>{advance(step); schedule()})
-  advance(0)
   motion.onchange = () => {
     paused = motion.matches
     schedule()
@@ -344,30 +346,38 @@ function home() {
   document.body.classList.add('home')
   main.innerHTML = `<section class="hero" aria-label="보그리 이야기" aria-roledescription="슬라이드">
     <div class="slides">
-      <img class="active" src="white-life.webp" alt="같은 크기의 하하 두 점을 포갠 모습">
-      <img src="moon-life.webp" alt="반지를 걸어 둔 초승달 접시" aria-hidden="true">
-      <img src="pb1-basic-inside.webp" alt="고임잔 안쪽에 모인 호박빛 유약" aria-hidden="true">
+      <picture><source media="(max-width:700px)" srcset="blue-m.webp">
+        <img class="active" src="blue.webp" alt="하늘색 바탕에 포개 놓은 빨빨과 하얀 잔, 체리"></picture>
+      <picture><source media="(max-width:700px)" srcset="pink-m.webp">
+        <img src="pink.webp" alt="분홍색 바탕의 시유 잔과 산딸기" aria-hidden="true"></picture>
     </div>
     <div class="hero-copy">
       <div class="brand"><h1 aria-label="bogri"></h1></div>
-      <p>한 잔씩 쓰고,<br>둘을 포개면 오브제.</p>
-      <a href="#collection">작품 둘러보기　↓</a>
+      <p>좋아하는 것을 담으면, 행복이 보글보글 .ᐟ</p>
+      <a href="#collection">Shop all　↓</a>
     </div>
     <div class="slidebar">
       <button data-step="-1" aria-label="이전 사진">←</button>
-      <span>01</span><i></i>03
+      <span>01</span><i></i>02
       <button data-step="1" aria-label="다음 사진">→</button>
       <button class="pause" aria-label="자동 재생 멈추기">Ⅱ</button>
     </div>
-    <a class="feature" href="?product=white">하하　↗</a>
+    <a class="feature" href="?product=glaze">고임잔 찾기　↗</a>
   </section>
   <section id="collection">
-    <div class="row"><h2>Shop</h2><button class="all">전체 보기 ↗</button></div>
+    <div class="row"><h2>Shop</h2><button class="all">전체</button></div>
     <nav aria-label="작품 종류">${categories.map(([kind,title,path])=>`<button data-kind="${kind}">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg>${title}<small>${kind}</small></button>`).join('')}</nav>
     <div class="grid first"></div>
     <section class="palette" aria-label="시유 잔 고르기"></section>
     <div class="more"><h2>Studio Objects</h2><div class="grid"></div></div>
+    <section class="journal">
+      <h2>bogri Journal</h2>
+      <div>
+        <a href="?product=snow#story"><img src="snow-life.webp" alt="눈사람 잔의 앞과 뒤"><h3>반 바퀴의 비밀 ↗</h3><p>두 잔의 입구를 맞대고 아래 잔만 돌려 보세요. 눈과 코가 있던 자리에 단추 세 개가 나타나요.</p></a>
+        <a href="?product=glaze&piece=PB-01#story"><img src="pb1-basic-inside.webp" alt="고임잔 안쪽의 호박빛 유약"><h3>잔 안쪽의 색 ↗</h3><p>겉은 피스타치오빛인데 안은 호박빛이에요. 고임잔을 위에서 들여다보면 보이는 작은 차이예요.</p></a>
+      </div>
+    </section>
     <p class="note">AI 연출 이미지 · 가격은 예시입니다.</p>
   </section>`
   startSlides()
@@ -384,6 +394,7 @@ function home() {
     main.querySelector('.first').innerHTML = (kind ? ids.filter(id=>works[id].kind===kind) : ids.slice(0,4)).map(card).join('')
     main.querySelector('.more').hidden=!!kind
     main.querySelector('.palette').hidden=!!kind && kind!=='컵'
+    main.querySelector('.journal').hidden=!!kind
     all.disabled=!kind
   }
   main.querySelector('.more .grid').innerHTML=ids.slice(4).map(card).join('')
@@ -418,11 +429,11 @@ function bindRotation() {
   describe()
 }
 
-function configure(id,item) {
+function configure(id,item,edition) {
   const box = main.querySelector('#configure')
   const labels = {Basic:'Basic · 큰 잔', Mini:'Mini · 작은 잔'}
-  box.innerHTML = `<fieldset><legend>크기와 구성</legend>
-    ${Object.keys(item.sizes).map((size,i) => `<label>
+  box.innerHTML = `<fieldset><legend>구성</legend>
+    ${Object.keys(item.sizes).filter(key=>key.startsWith(edition)).map((size,i) => `<label>
       <input type="radio" name="size" value="${size}" ${i===0?'checked':''}>
       <span>${labels[size] || size+' · 세트'}</span></label>`).join('')}</fieldset>`
   function update() {
@@ -450,12 +461,13 @@ function updatePieceButton() {
   add.textContent = cart[key] ? key+' · 장바구니에서 보기' : key+' · 한 점 담기'
   add.onclick = () => cart[key] ? basket() : change(key,1)
 }
-function selectPiece(views,thumbs) {
+function selectPiece(views,thumbs,edition) {
+  const available=pieces.filter(piece=>piece.size===edition)
   const box = main.querySelector('#configure')
   box.innerHTML = `<fieldset class="pieces"><legend>무늬 고르기　·　번호마다 한 점</legend>
-    ${pieces.map(piece=>`<label>
+    ${available.map(piece=>`<label>
       <input type="radio" name="piece" value="${piece.number}" aria-label="${options[piece.number].label}">
-      <span><img src="${piece.photo}" alt="">${piece.number}<small>${piece.size}</small></span>
+      <span><img src="${piece.photo}" alt="">${piece.number}</span>
     </label>`).join('')}</fieldset>
     <div class="selection" aria-live="polite"></div>`
   function choose(piece) {
@@ -480,26 +492,36 @@ function selectPiece(views,thumbs) {
     main.querySelector('#add').dataset.piece = key
     updatePieceButton()
     const url = new URL(location.href)
+    url.searchParams.set('size',edition)
     url.searchParams.set('piece',key)
-    history.replaceState(null,'',url)
+    history.replaceState(history.state,'',url)
   }
   const requested = new URLSearchParams(location.search).get('piece')
-  const selected = pieces.find(piece => piece.number===requested) || pieces[0]
+  const selected = available.find(piece => piece.number===requested) || available[0]
   box.querySelectorAll('input').forEach((input,i) => {
     input.checked = input.value===selected.number
     input.onchange = () => {
-      choose(pieces[i])
+      choose(available[i])
       const preview=main.querySelector('.product .preview')
       const rect=preview.getBoundingClientRect()
       if (rect.top<0 || rect.bottom>innerHeight) preview.scrollIntoView({block:'start'})
     }
   })
   choose(selected)
+  const inputs=[...box.querySelectorAll('input')]
+  return step=>{
+    const at=inputs.findIndex(input=>input.checked)
+    inputs[(at+step+inputs.length)%inputs.length].click()
+  }
 }
 
 function detail(id) {
   const item = works[id]
-  document.title = item.name+' · bogri'
+  const params=new URLSearchParams(location.search)
+  const linked=id==='glaze' && pieces.find(piece=>piece.number===params.get('piece'))
+  const edition=linked?.size || (params.get('size')==='Mini'?'Mini':'Basic')
+  const other=edition==='Mini'?'Basic':'Mini'
+  document.title = item.name+(item.sizes?' '+edition:'')+' · bogri'
   const care = item.care ?? (id==='incense' ?
     '불이 붙은 향은 자리를 비우지 말고 환기해 주세요. 가연물과 어린이, 반려동물에게서 떨어진 평평한 곳에서 사용하고 재가 완전히 식은 뒤 치워 주세요.' :
     '부드러운 수세미로 하나씩 씻고 급격한 온도 변화를 피해주세요.' +
@@ -522,6 +544,7 @@ function detail(id) {
         <p>${item.intro}</p>
         <div id="configure"></div>
         <button class="action" id="add">장바구니 담기</button>
+        ${item.sizes?`<a class="other-size" href="${cupUrl(id,other)}">${item.name} ${other} 보러 가기　↗</a>`:''}
         <p class="note">AI 연출 이미지 · 가격과 구성은 예시입니다.</p>
         <details open><summary>제품 구성</summary><p id="spec">${item.spec || '도자기 머그 1점'}</p></details>
         <details><summary>사용과 관리</summary><p>${care}</p></details>
@@ -546,8 +569,8 @@ function detail(id) {
   const thumbs = main.querySelectorAll('.thumbnails button')
   const preview=main.querySelector('.preview')
   let current=0
-  const move=step=>thumbs[(current+step+views.length)%views.length].click()
-  swipe(preview,move)
+  let move=step=>thumbs[(current+step+views.length)%views.length].click()
+  swipe(preview,step=>move(step))
   preview.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>move(i?1:-1))
   thumbs.forEach((button,i) => {
     button.onclick = () => {
@@ -564,7 +587,7 @@ function detail(id) {
     const info=main.querySelector('.info')
     const title=info.querySelector('h1')
     title.textContent='고임잔'
-    info.querySelector('h2').textContent='Goim'
+    info.querySelector('h2').textContent=edition
     info.querySelector('.row').prepend(title)
     const intro=info.querySelector('p')
     main.querySelector('#add').after(intro)
@@ -573,9 +596,13 @@ function detail(id) {
       thumb.setAttribute('aria-label',text)
       thumb.append(text)
     })
-    selectPiece(views,thumbs)
+    preview.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-label',i?'다음 무늬':'이전 무늬'))
+    move=selectPiece(views,thumbs,edition)
   }
-  else if (item.sizes) configure(id,item)
+  else if (item.sizes) {
+    main.querySelector('.info h2').textContent=item.name+' · '+edition
+    configure(id,item,edition)
+  }
   else document.querySelector('#add').onclick = () => change(id,1)
 }
 const product = new URLSearchParams(location.search).get('product')
