@@ -533,3 +533,29 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
  .color-card small {display:block;margin:1px 0 0}
  .line-copy {margin-top:16px;font-size:13px}
 }
+.specimen .row small {font-size:13px;color:#56635c}
+.specimen h3 {line-height:1.4;font-size:clamp(15px,1.3vw,21px)}
+.pair-info h1 {font:650 clamp(21px,2.2vw,32px)/1.35 DM,Pretendard,sans-serif}
+.compare {margin:18px 0 8px;background:#f0f3ef;border-radius:10px;padding:0 16px;font-size:14px}
+.compare summary {cursor:pointer;padding:13px 0;font-weight:600;border:none}
+.compare img {border-radius:6px;max-height:310px;object-fit:cover}
+.info .compare p {text-align:center;font-size:13px;line-height:1.65;margin:0;padding:8px 0 14px}
+.compare table {border-collapse:collapse;text-align:center;width:100%;font-size:13px}
+.compare caption {text-align:left;margin-bottom:8px;font-weight:600}
+.compare :is(th,td) {padding:7px 1px}
+.compare .current {background:var(--ink);color:white}
+@media(max-width:700px){
+ .lines button {flex-direction:column;gap:6px;font-size:clamp(12px,3.58vw,18px)}
+ .lines svg {width:21px}
+ .goim .compare {margin-top:8px}
+ .compare {padding:0 10px}
+ .compare table {font-size:12px}
+}
+.dimensions {margin-top:16px;font-size:12px;line-height:1.9;color:#626b65}
+.dimensions b {font-size:14px;font-weight:550;color:var(--ink)}
+.goim .dimensions {text-align:center}
+.compare a {display:block;text-align:center;padding:10px 0 14px;border-top:1px solid #d9dfdb}
+@media(max-width:414px) {
+ .catalog-tools nav.many {display:grid;grid-template-columns:repeat(4,1fr)}
+ .catalog-tools nav.many button {min-height:36px}
+}
