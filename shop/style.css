@@ -528,8 +528,8 @@ article:not(.goim) .thumbnails button[aria-pressed=true] {background:var(--ink);
 .pair-info h1 {font:650 clamp(21px,2.2vw,32px)/1.35 DM,Pretendard,sans-serif}
 .compare {margin:18px 0 8px;background:#f0f3ef;border-radius:10px;padding:0 16px;font-size:14px}
 .compare summary {cursor:pointer;padding:13px 0;font-weight:600;border:none}
-.compare img {border-radius:6px;max-height:310px;object-fit:cover}
-.info .compare p {text-align:center;font-size:13px;line-height:1.65;margin:0;padding:8px 0 14px}
+.compare img {border-radius:6px;max-height:350px;width:auto;max-width:100%;margin:auto;object-fit:contain}
+.product-guide .compare p {text-align:center;font-size:13px;line-height:1.65;margin:0;padding:8px 0 14px}
 .compare table {border-collapse:collapse;text-align:center;width:100%;font-size:13px}
 .compare caption {text-align:left;margin-bottom:8px;font-weight:600}
 .compare :is(th,td) {padding:7px 1px}
@@ -784,6 +784,11 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .product-guide h2,.samples h2 {font:620 clamp(21px,2.3vw,30px)/1.35 Pretendard;letter-spacing:-.04em;margin:0 0 12px}
 .product-guide #spec,.product-guide .metric,.samples>p {font-size:15px;line-height:1.7;color:#49544d;margin:0 0 5px}
 .product-guide details:first-of-type {margin-top:22px}
+.product-guide .compare {margin-bottom:18px}
+.product-guide .compare summary {border-top:0}
+.product-guide .glaze-note {margin:18px 0 22px;border:0;padding:18px 20px;background:#f4f3ec;border-radius:12px}
+.product-guide .glaze-note p {margin-bottom:0;max-width:42em}
+.detail-links {flex-wrap:wrap;column-gap:16px;row-gap:0}
 .sample-list {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .sample-list blockquote {display:flex;flex-direction:column;justify-content:space-between;background:#f4f3ec;border-radius:15px;margin:0;padding:26px}
 .sample-list p {font-size:16px;line-height:1.8;letter-spacing:-.02em;margin:0 0 20px}

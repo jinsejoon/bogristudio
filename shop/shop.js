@@ -958,7 +958,7 @@ function sizeGuide(id,edition){
   const other=edition==='Mini'?'Basic':'Mini'
   const url=item.pair?'?product='+item.color+(other==='Mini'?'mini':''):cupUrl(id,other)
   return `<div class="dimensions">잔 1개 기준 · 제작 목표<br><b>지름 ${diameter} cm　높이 ${height} cm　${capacity} mL</b></div>
-    <details class="compare"><summary>Basic · Mini 크기 비교</summary>
+    <details class="compare" name="product-guide"><summary>Basic · Mini 크기 비교</summary>
     <img src="${photo}.webp" alt="${order}"><p>${order} · 비교용 사진</p>
     <table><caption>잔 1개 기준 · 제작 목표치</caption><thead><tr><th>사이즈</th><th>최대 지름</th><th>높이</th><th>용량</th></tr></thead>
     <tbody>${sizes.map(([d,h,v],i)=>`<tr class="${names[i]===edition?'current':''}"><th scope="row">${names[i]}</th><td>${d} cm</td><td>${h} cm</td><td>${v} mL</td></tr>`).join('')}</tbody></table>
@@ -1127,15 +1127,13 @@ function detail(id,angle=0,direction=0) {
         <h1>${item.name}</h1>
         <div class="row"><h2>${item.pair?"2개 한 세트":item.title}</h2><span id="price" aria-live="polite">${item.sizes ? "" : money(item.price)}</span></div>
         <p class="feel">${impressions[id]}${item.pair?'': ' '+item.intro}</p>
-        ${glazed[id]?'<div class="glaze-note"><strong>같은 색, 저마다 다른 무늬</strong><p>가마 안에서 유약이 흐르는 길은 매번 조금씩 달라요. 사진은 대표 예시로, 받아보실 제품은 색의 농도와 번진 자리가 다를 수 있어요.</p><p>나란히 놓으면 둘 중 내 것을 금방 알아볼 수 있을 거예요.</p></div>':''}
         <div id="configure"></div>
-        ${sizeGuide(id,edition)}
         <div class="purchase">
           <button id="buy">구매하기</button>
           <button id="add">장바구니에 추가</button>
         </div>
         <nav class="detail-links" aria-label="상세 정보 바로가기">
-          <a href="#guide">상품 안내 ↓</a><a href="#samples">가상 사용 후기 ↓</a>
+          <a href="#guide">상품 안내${item.pair||item.sizes?' · 크기':glazed[id]?' · 유약':''} ↓</a><a href="#samples">가상 사용 후기 ↓</a>
         </nav>
       </div>
     </section>
@@ -1151,6 +1149,8 @@ function detail(id,angle=0,direction=0) {
       <h2 id="guide-title">상품 안내</h2>
       <p id="spec">${item.spec || (item.sizes?'':item.name+' 1점')}</p>
       ${measures?`<div class="metric">${measures}</div>`:''}
+      ${sizeGuide(id,edition)}
+      ${glazed[id]?'<div class="glaze-note"><strong>같은 색, 저마다 다른 무늬</strong><p>가마 안에서 유약이 흐르는 길은 매번 조금씩 달라요. 사진은 대표 예시로, 받아보실 제품은 색의 농도와 번진 자리가 다를 수 있어요.</p><p>나란히 놓으면 둘 중 내 것을 금방 알아볼 수 있을 거예요.</p></div>':''}
       <details name="product-guide"><summary>구성과 크기</summary><p>${usage||item.heading}</p>
       <p>표시된 크기와 용량은 제작 목표치예요. 사진 속 연출 소품은 포함되지 않아요.</p></details>
       <details name="product-guide"><summary>소재와 마감</summary><p>${material}</p>
