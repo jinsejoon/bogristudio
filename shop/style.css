@@ -231,3 +231,94 @@ summary {cursor:pointer;border-top:1px solid #d7cec4;padding:14px 0}
 .card .row {flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:0}
 .card .row span {font-weight:550}
 @media(max-width:360px){.solid .logo {width:60px}.home header.solid {font-size:13px}}
+
+/* Studio identity */
+:root {--ink:#233b38;--mist:#e2ebe6;--paper:#fcfcf9}
+body {background:var(--paper);color:#242e2e}
+h1,h2,h3,#collection nav button {font-family:DM,Pretendard,sans-serif;font-weight:550}
+header,.home header,.home header.solid {height:66px;color:var(--ink);background:var(--paper);border-bottom:1px solid #233b381f;font-weight:500}
+.logo,.solid .logo {width:76px}
+.home:not(:has(.solid)) header {background:var(--mist);border:none}
+.hero {height:clamp(480px,53vw,860px);background:var(--mist);color:var(--ink);margin-top:66px}
+.slides {left:47%;width:53%}
+.hero-copy {left:6%;text-align:left}
+.brand {transform:none;margin:0}
+.brand:before,.brand:after {display:none}
+.hero h1 {width:clamp(148px,17vw,300px);background-image:linear-gradient(110deg,#193632,#44776c,#263950,#326459,#193632)}
+.hero-copy p {margin:28px 0;font:500 clamp(24px,2.6vw,45px)/1.4 Pretendard,sans-serif;letter-spacing:-.055em}
+.hero-copy a,.pick a {padding:6px 0;border:0;border-bottom:1px solid;border-radius:0;color:var(--ink);background:none;font-size:14px}
+.hero-copy a:hover {background:none}
+.slidebar {left:5%}
+.feature {color:white;right:3%;font-weight:550;text-shadow:0 1px 5px #24211f}
+.slides:after {content:'';background:linear-gradient(transparent 78%,#17110d60)}
+#collection nav button:nth-child(1) {background:#dae7e1}
+#collection nav button:nth-child(2) {background:#eae5df}
+#collection nav button:nth-child(3) {background:#e5e9d9}
+#collection nav button:nth-child(4) {background:#dfe6ed}
+#collection nav button {border-radius:5px;color:var(--ink)}
+.photos,.palette:not([hidden]),.action {border-radius:4px}
+.palette:not([hidden]),.story,.demo {background:var(--mist)}
+.pick h2 {font-size:clamp(28px,3vw,44px);color:var(--ink)}
+.card,.card .row,.selection {color:inherit}
+.card h3 {font-size:clamp(17px,1.7vw,26px)}
+button.action {background:var(--ink);border-radius:5px}
+#configure input:checked + span {background:var(--mist);border-color:var(--ink)}
+@media(max-width:700px) {
+ .hero {margin-top:56px;height:calc(100vw + 238px);max-height:none}
+ .home header,.home header.solid,header {height:56px}
+ .hero-copy {top:20px;left:6%;transform:none}
+ .hero h1 {width:115px}
+ .hero-copy p {margin:14px 0;font-size:24px;line-height:1.32}
+ .hero-copy a {font-size:13px}
+ .slides {inset:238px 0 0;width:100%;height:100vw}
+ .slidebar,.feature {color:white;bottom:10px}
+ .feature {right:5%}
+ .related h2 {font-size:23px}
+}
+
+/* Keep the glaze viewer next to its controls */
+.goim .info .row {justify-content:start;align-items:baseline;gap:10px;margin:0 0 18px}
+.goim .info h1 {font:600 32px/1.2 Pretendard,sans-serif;letter-spacing:-.045em}
+.goim .info h2 {font:450 18px DM;color:#566963}
+.goim #price {margin-left:auto;font-size:17px;font-weight:550}
+.goim .thumbnails {position:absolute;bottom:14px;left:50%;transform:translateX(-50%);margin:0;gap:0;padding:3px;background:#fffdf7ee;border-radius:28px}
+.goim .thumbnails button {width:62px;height:32px;opacity:1;outline:none;font-size:13px;border-radius:20px}
+.goim .thumbnails [aria-pressed=true] {color:white;background:var(--ink)}
+.goim .thumbnails img,.goim .preview span {display:none}
+.goim .preview {scroll-margin-top:6px}
+#configure .pieces span {padding:3px;border-color:transparent;font:500 13px/1.35 DM}
+#configure .pieces label:has(:checked) span {border-color:var(--ink);background:var(--mist);box-shadow:none}
+.pieces label:has(:checked) img {outline:0}
+.pieces small {color:#45574f}
+.goim .selection {font-size:13px;line-height:1.55;min-height:65px;padding:0}
+.selection strong {font-size:15px;color:var(--ink)}
+@media(min-width:701px) {
+ .goim #photo {max-height:88svh}
+ .goim .info {padding:0}
+}
+@media(max-width:700px) {
+ .goim {padding:8px 4% 20px}
+ .goim>.back:first-child {margin:0 0 8px;font-size:12px}
+ .goim .product {display:grid;grid-template-columns:100%;gap:0}
+ .goim .info {display:contents}
+ .goim .info .row {grid-row:1;align-items:center;margin:0 0 12px}
+ .goim .info h1 {font-size:23px}
+ .goim .info h2,.goim #price {font-size:15px}
+ .goim .product>div:first-child {position:relative;top:0}
+ .goim #photo {height:min(86vw,41svh);object-position:center 52%}
+ .goim .thumbnails {bottom:8px}
+ .goim .thumbnails button {height:26px;width:53px;font-size:12px}
+ #configure .pieces {margin:10px 0;gap:4px}
+ #configure .pieces span {font-size:12px;padding:2px}
+ .pieces img {margin:0 auto 2px;width:min(100%,9svh)}
+ .goim #add {margin-top:4px}
+ .goim .selection {min-height:62px}
+}
+.palette .preview {scroll-margin-top:66px}
+@media(max-width:700px){
+ .palette .preview img {height:min(92vw,55svh)}
+}
+@media(max-width:360px){
+ .logo {width:60px}
+ header {font-size:13px}
+}
