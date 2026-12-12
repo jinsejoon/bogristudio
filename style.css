@@ -795,3 +795,10 @@ dialog:has(.zoom-view) h2 {font-size:16px}
  .sample-list p {font-size:15px;margin-bottom:12px}
  .samples>p,.product-guide #spec,.product-guide .metric {font-size:14px}
 }
+
+.card .caption .feel {grid-column:1/-1;grid-row:2;margin:2px 0 0;font:400 14px/1.55 Pretendard,sans-serif;letter-spacing:-.02em;color:#505953;word-break:keep-all;text-wrap:pretty}
+.card .caption small {grid-row:3}
+@media(max-width:760px){
+ .card .caption .feel {font-size:13px}
+ .card .caption small {margin-top:2px}
+}
