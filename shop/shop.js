@@ -268,21 +268,62 @@ function startSlides() {
     paused = !paused
     schedule()
   }
-  let x
-  hero.addEventListener('touchstart',e=>{x=e.touches[0].clientX},{passive:true})
-  hero.addEventListener('touchend',e=>{
-    const distance = x-e.changedTouches[0].clientX
-    if (Math.abs(distance)>65) {
-      advance(Math.sign(distance))
-      schedule()
-    }
-  })
+  swipe(hero,step=>{advance(step); schedule()})
   motion.onchange = () => {
     paused = motion.matches
     schedule()
   }
   document.addEventListener('visibilitychange',schedule)
   schedule()
+}
+
+function swipe(element, move) {
+  let start
+  element.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true})
+  element.addEventListener('touchend',e=>{
+    if (!start) return
+    const end = e.changedTouches[0]
+    const dx = start.clientX-end.clientX
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(start.clientY-end.clientY)) move(Math.sign(dx))
+    start=null
+  })
+}
+const categories = [
+  ['컵','Cups','M9 7C1 14 3 29 16 29S31 14 23 7 M9 7a7 2 0 1 0 14 0a7 2 0 1 0-14 0 M10 15l1-1'],
+  ['머그','Mugs','M3 8v14q0 6 10 6t10-6V8 M3 8a10 3 0 1 0 20 0a10 3 0 1 0-20 0 M23 12C33 10 32 22 23 22'],
+  ['다기','Tea','M2 12Q4 25 16 25T30 12 M2 12a14 4 0 1 0 28 0a14 4 0 1 0-28 0 M10 25v3h12v-3'],
+  ['오브제','Objects','M16 2Q17 15 29 16Q17 17 16 30Q15 17 3 16Q15 15 16 2Z M25 3v6m-3-3h6']
+]
+function palette() {
+  const area=main.querySelector('.palette')
+  area.innerHTML=`<div class="preview">
+    <img alt="">
+    <button aria-label="이전 작품">←</button><button aria-label="다음 작품">→</button>
+    </div>
+    <div class="pick">
+      <h2>Glaze Palette</h2>
+      <p>같은 모양에 하나뿐인 무늬. 마음에 드는 한 점을 골라보세요.</p>
+      <div class="swatches">${pieces.map(p=>`<button aria-label="${options[p.number].label}"><img src="${p.photo}" alt=""></button>`).join('')}</div>
+      <div aria-live="polite"><strong></strong><p></p></div>
+      <a>이 잔 자세히 보기　↗</a>
+    </div>`
+  let index=0
+  const dots=area.querySelectorAll('.swatches button')
+  function select(i) {
+    index=(i+pieces.length)%pieces.length
+    const piece=pieces[index]
+    const image=area.querySelector('.preview img')
+    image.src=piece.photo
+    image.alt=options[piece.number].label
+    area.querySelector('strong').textContent=image.alt
+    area.querySelector('strong + p').textContent=piece.description
+    area.querySelector('a').href='?product=glaze&piece='+piece.number
+    dots.forEach((dot,n)=>dot.setAttribute('aria-pressed',n===index))
+  }
+  dots.forEach((dot,i)=>dot.onclick=()=>select(i))
+  area.querySelectorAll('.preview button').forEach((button,i)=>button.onclick=()=>select(index+(i?1:-1)))
+  swipe(area.querySelector('.preview'),step=>select(index+step))
+  select(0)
 }
 
 function home() {
@@ -308,19 +349,35 @@ function home() {
     <a class="feature" href="?product=glaze">내 시유 잔 찾기　↗</a>
   </section>
   <section id="collection">
-    <div class="row"><h2>Shop</h2><nav aria-label="작품 종류">${['전체','컵','다기','오브제','머그'].map(kind => `<button>${kind}</button>`).join('')}</nav></div>
-    <div class="grid"></div>
+    <div class="row"><h2>Shop</h2><button class="all">전체 보기 ↗</button></div>
+    <nav aria-label="작품 종류">${categories.map(([kind,title,path])=>`<button data-kind="${kind}">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg>${title}<small>${kind}</small></button>`).join('')}</nav>
+    <div class="grid first"></div>
+    <section class="palette" aria-label="시유 잔 고르기"></section>
+    <div class="more"><h2>More from bogri</h2><div class="grid"></div></div>
     <p class="note">AI 연출 이미지 · 가격은 예시입니다.</p>
   </section>`
   startSlides()
+  palette()
+  const header=document.querySelector('header')
+  const syncHeader=()=>header.classList.toggle("solid",scrollY>32)
+  window.addEventListener("scroll",syncHeader,{passive:true})
+  syncHeader()
   const filters = main.querySelectorAll('nav button')
+  const all=main.querySelector('.all')
+  const ids=['glaze', ...Object.keys(works).filter(id=>id!=='glaze')]
   function filter(kind) {
-    filters.forEach(button => button.setAttribute('aria-pressed',button.textContent===kind))
-    main.querySelector('.grid').innerHTML = ['glaze', ...Object.keys(works).filter(id=>id!=='glaze')]
-      .filter(id => kind==='전체' || works[id].kind===kind).map(card).join('')
+    filters.forEach(button => button.setAttribute('aria-pressed',button.dataset.kind===kind))
+    main.querySelector('.first').innerHTML = (kind ? ids.filter(id=>works[id].kind===kind) : ids.slice(0,4)).map(card).join('')
+    main.querySelector('.more').hidden=!!kind
+    main.querySelector('.palette').hidden=!!kind && kind!=='컵'
+    all.disabled=!kind
   }
-  filters.forEach(button => button.onclick = () => filter(button.textContent))
-  filter('전체')
+  main.querySelector('.more .grid').innerHTML=ids.slice(4).map(card).join('')
+  filters.forEach(button => button.onclick = () => filter(button.dataset.kind))
+  all.onclick=()=>filter()
+  document.querySelectorAll('a[href$="#collection"]').forEach(link=>link.onclick=()=>filter())
+  filter()
 }
 
 function rotationDemo() {
@@ -437,7 +494,9 @@ function detail(id) {
   main.innerHTML = `<article>
     <a href="./#collection" class="back">←　작품 목록</a>
     <section class="product">
-      <div><img id="photo" src="${item.photo}" alt="${views[0].alt}">
+      <div><div class="preview"><img id="photo" src="${item.photo}" alt="${views[0].alt}">
+        <button aria-label="이전 사진">←</button><button aria-label="다음 사진">→</button>
+        <span aria-live="polite">1 / ${views.length}</span></div>
         <div class="thumbnails">${views.map(({src,alt},i)=>`<button aria-pressed="${i===0}"><img src="${src}" alt="${alt}"></button>`).join('')}</div>
       </div>
       <div class="info"><h1>${item.title}</h1>
@@ -459,12 +518,23 @@ function detail(id) {
       <img src="${views[2].src}" alt="${views[2].alt}">
       <div><h2>바닥에 남긴 작은 서명</h2><p>${item.mark}</p></div>
     </section>` : ''}
+    <section class="related"><h2>Also Recommended</h2>
+      <div class="grid">${Object.keys(works).filter(key=>key!==id)
+        .sort((a,b)=>Number(works[b].kind===item.kind)-Number(works[a].kind===item.kind))
+        .slice(0,4).map(card).join('')}</div></section>
     <a class="back" href="./#collection">←　다른 작품 보기</a>
   </article>`
   const photo = main.querySelector('#photo')
   const thumbs = main.querySelectorAll('.thumbnails button')
+  const preview=main.querySelector('.preview')
+  let current=0
+  const move=step=>thumbs[(current+step+views.length)%views.length].click()
+  swipe(preview,move)
+  preview.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>move(i?1:-1))
   thumbs.forEach((button,i) => {
     button.onclick = () => {
+      current=i
+      preview.querySelector('span').textContent=(i+1)+' / '+views.length
       photo.src = views[i].src
       photo.alt = views[i].alt
       thumbs.forEach(other=>other.setAttribute('aria-pressed',button===other))
