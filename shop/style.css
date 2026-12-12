@@ -811,10 +811,6 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 .color-card .photos>a,.hero,.zoom-view,.gallery .preview {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .color-card .photos>a {overflow:hidden;border-radius:13px}
 .color-card .photos img,.hero img,.zoom-view img,.gallery .preview img {-webkit-user-drag:none}
-.pair-link {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.pair-link img {-webkit-user-drag:none}
-[data-pair=white] {--glaze:#f7eddf}
-[data-pair=red] {--glaze:#cb191e}
 
 .chips [data-shade^=glaze] i,.tones [data-tone^=glaze] i {background:linear-gradient(132deg,var(--wash),var(--pool) 48%,var(--wash) 95%)}
 [data-finish="쪽빛"] {--wash:#ebf2fc;--pool:#214c9a}
@@ -829,3 +825,9 @@ dialog:has(.zoom-view) h2 {font-size:16px}
 [data-finish="캐러멜"] {--wash:#f1bc79;--pool:#903f0c}
 [data-finish="연보라"] {--wash:#f0b6d2;--pool:#98639f}
 [data-finish="꿀빛"] {--wash:#ffe5a6;--pool:#cb8215}
+:is([data-shade=white],[data-tone=white]) {--glaze:#f7eddf}
+:is([data-shade=red],[data-tone=red]) {--glaze:#cb191e}
+:is([data-shade=green],[data-tone=green]) {--glaze:#1e4521}
+:is([data-shade=brown],[data-tone=brown]) {--glaze:#6c3117}
+.tones:has([data-tone=green]) {display:grid;grid-template-columns:1fr 1fr}
+.chips:has([data-shade=green]) button {width:clamp(26px,7vw,34px)}
